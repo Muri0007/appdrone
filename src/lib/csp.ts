@@ -21,6 +21,8 @@ export function buildCsp({
     "style-src 'self' 'unsafe-inline'",
     `img-src ${img}`,
     "font-src 'self'",
+    // Anti-robô Turnstile (ADR-0016 §3): o widget roda num iframe da Cloudflare.
+    "frame-src https://challenges.cloudflare.com",
     `connect-src 'self'${isDev ? " ws:" : ""}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",

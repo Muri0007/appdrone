@@ -243,12 +243,13 @@
       "web3": 30
     },
 
-    // Configure one of the supported captcha providers: `hcaptcha`, `turnstile`.
-    // "captcha": {
-    //   "enabled": true,
-    //   "provider": "hcaptcha",
-    //   "secret": ""
-    // },
+    // Anti-robô (ADR-0016 §3). Local e CI usam a chave secreta DE TESTE oficial da Cloudflare (sempre aprova;
+    // não é segredo). Staging/produção usam a chave real configurada no painel do Supabase.
+    "captcha": {
+      "enabled": true,
+      "provider": "turnstile",
+      "secret": "1x0000000000000000000000000000000AA"
+    },
 
     "email": {
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.

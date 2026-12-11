@@ -13,6 +13,11 @@ describe("CSP (ADR-0014)", () => {
     expect(csp).toContain("img-src 'self' blob: data: https://x.supabase.co");
     expect(csp).toContain("upgrade-insecure-requests");
   });
+  it("libera só o iframe do Turnstile", () => {
+    const csp = buildCsp({ nonce: "abc", isDev: false });
+    expect(csp).toContain("frame-src https://challenges.cloudflare.com");
+    expect(csp).toContain("default-src 'self'");
+  });
   it("desenvolvimento: libera unsafe-eval (exigido pelo React) e websocket do recarregamento", () => {
     const csp = buildCsp({ nonce: "abc", isDev: true });
     expect(csp).toContain("'unsafe-eval'");
