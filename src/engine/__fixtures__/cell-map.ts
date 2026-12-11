@@ -3,29 +3,22 @@
  * Cada célula de fórmula ou está aqui, ou em `TEXT_ONLY` (montagem de texto dos documentos, F6/F8), com o motivo.
  * Só para testes.
  */
+import type { JobResult } from "@/engine";
 import {
   type Closing,
   EXTRA_CATEGORY_ORDER,
   FINANCIAL_KEYS,
   OPERATION_KEYS,
 } from "@/engine/closing";
-import {
-  FINAL_REPORT_FIGURES,
-  type FinalReportNumbers,
-  type QuoteNumbers,
-} from "@/engine/documents";
-import type { EquipmentCosts } from "@/engine/equipment";
+import { FINAL_REPORT_FIGURES } from "@/engine/documents";
 import type { Pricing } from "@/engine/pricing";
-import type { Productivity } from "@/engine/productivity";
-import type { ScenarioGridRow, Scenarios } from "@/engine/scenarios";
-import type { SettingsDerived } from "@/engine/settings";
+import type { ScenarioGridRow } from "@/engine/scenarios";
 import {
   AFTER_ITEMS,
   BEFORE_ITEMS,
   COST_DRIVERS,
   DURING_ITEMS,
   type StageCosts,
-  type StagesResult,
 } from "@/engine/stages";
 import { type CellValue, goldenBase } from "@/engine/__fixtures__/golden";
 import {
@@ -37,18 +30,8 @@ import {
   SUPPORT_ROWS,
 } from "@/engine/__fixtures__/from-cells";
 
-/** Tudo o que o motor calcula para um caso. Cresce a cada módulo da F3. */
-export interface Computed {
-  settings: SettingsDerived;
-  equipment: EquipmentCosts;
-  productivity: Productivity;
-  stages: StagesResult;
-  pricing: Pricing;
-  scenarios: Scenarios;
-  closing: Closing;
-  quote: QuoteNumbers;
-  finalReport: FinalReportNumbers;
-}
+/** Tudo o que o motor calcula para um caso, com cenários e fechamento. */
+export type Computed = Required<JobResult>;
 
 export type CellPick = (r: Computed) => CellValue;
 

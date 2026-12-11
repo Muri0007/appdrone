@@ -82,6 +82,21 @@
     - 100 só montam texto de documento (F6/F8) e estão listadas uma a uma, com o motivo.
 
     Um teste novo falha se alguma célula ficar de fora.
+- `computeJob` em `engine/index.ts`: calcula o serviço inteiro numa chamada.
+  - Cenários e fechamento são opcionais.
+  - Os testes de ouro passam a usar essa função.
+- T3.9: 10 testes de propriedade com fast-check, cada um com 200 entradas sorteadas dentro dos limites do formulário (um teste em `src/domain/calc` confere que elas passam nos schemas). O que eles garantem:
+  - nenhum número sai NaN ou infinito;
+  - a mesma entrada dá sempre o mesmo resultado;
+  - categorias, direcionadores e cenários refazem o custo direto;
+  - a receita fecha em deduções + custo + piloto + lucro do dono;
+  - o preço sugerido cobre o custo;
+  - os dias de campo cobrem as horas;
+  - a área dividida entre os drones soma a área do serviço;
+  - mais área ou mais distância nunca baixam o custo;
+  - um fechamento sem dados reais repete o previsto;
+  - o cenário personalizado com os dados do serviço dá o preço do Resultado.
+- O CI roda os testes com cobertura e falha se o motor (`src/engine`) ficar abaixo de 95%.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

@@ -1,13 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { computeClosing } from "@/engine/closing";
-import { computeFinalReport, computeQuote } from "@/engine/documents";
-import { computeEquipmentCosts } from "@/engine/equipment";
-import { computePricing } from "@/engine/pricing";
-import { computeProductivity } from "@/engine/productivity";
-import { computeScenarios } from "@/engine/scenarios";
-import { computeSettingsDerived } from "@/engine/settings";
-import { computeStages } from "@/engine/stages";
+import { computeJob } from "@/engine";
 import {
   type CellValue,
   type GoldenCase,
@@ -53,61 +46,12 @@ const HIDDEN_ERRORS: Record<string, (cell: string) => boolean> = {
 
 function compute(c: GoldenCase): Computed {
   const get = inputOf(c);
-  const settings = settingsFromCells(get);
-  const equipment = equipmentFromCells(get);
-  const job = jobFromCells(get);
-  const settingsDerived = computeSettingsDerived(settings);
-  const equipmentCosts = computeEquipmentCosts(equipment, settings);
-  const productivity = computeProductivity(job, equipment, equipmentCosts);
-  const stages = computeStages(
-    job,
-    settings,
-    settingsDerived,
-    equipment,
-    equipmentCosts,
-    productivity,
-  );
-  const pricing = computePricing(job, settings, settingsDerived, equipment, productivity, stages);
-  const closingInput = closingFromCells(get);
-  const closing = computeClosing(
-    closingInput,
-    job,
-    settings,
-    settingsDerived,
-    equipmentCosts,
-    productivity,
-    stages,
-    pricing,
-  );
-  const quote = computeQuote(job, productivity, pricing);
-  return {
-    settings: settingsDerived,
-    equipment: equipmentCosts,
-    productivity,
-    stages,
-    pricing,
-    scenarios: computeScenarios(
-      scenariosFromCells(get),
-      job,
-      settings,
-      settingsDerived,
-      equipmentCosts,
-      productivity,
-      stages,
-      pricing,
-    ),
-    closing,
-    quote,
-    finalReport: computeFinalReport(
-      closingInput,
-      job,
-      productivity,
-      stages,
-      pricing,
-      closing,
-      quote,
-    ),
+  const input = {
+    job: jobFromCells(get),
+    scenarios: scenariosFromCells(get),
+    closing: closingFromCells(get),
   };
+  return computeJob(input, settingsFromCells(get), equipmentFromCells(get)) as Computed;
 }
 
 /** Valor esperado: o da planilha ou, nas células corrigidas de propósito (ADR-0018), o refeito com a regra nova. */
