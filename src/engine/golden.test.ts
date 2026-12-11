@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { computeEquipmentCosts } from "@/engine/equipment";
+import { computePricing } from "@/engine/pricing";
 import { computeProductivity } from "@/engine/productivity";
 import { computeSettingsDerived } from "@/engine/settings";
 import { computeStages } from "@/engine/stages";
@@ -39,11 +40,20 @@ function compute(c: GoldenCase): Computed {
   const settingsDerived = computeSettingsDerived(settings);
   const equipmentCosts = computeEquipmentCosts(equipment, settings);
   const productivity = computeProductivity(job, equipment, equipmentCosts);
+  const stages = computeStages(
+    job,
+    settings,
+    settingsDerived,
+    equipment,
+    equipmentCosts,
+    productivity,
+  );
   return {
     settings: settingsDerived,
     equipment: equipmentCosts,
     productivity,
-    stages: computeStages(job, settings, settingsDerived, equipment, equipmentCosts, productivity),
+    stages,
+    pricing: computePricing(job, settings, settingsDerived, equipment, productivity, stages),
   };
 }
 

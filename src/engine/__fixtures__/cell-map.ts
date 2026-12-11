@@ -4,6 +4,7 @@
  * Só para testes.
  */
 import type { EquipmentCosts } from "@/engine/equipment";
+import type { Pricing } from "@/engine/pricing";
 import type { Productivity } from "@/engine/productivity";
 import type { SettingsDerived } from "@/engine/settings";
 import {
@@ -29,6 +30,7 @@ export interface Computed {
   equipment: EquipmentCosts;
   productivity: Productivity;
   stages: StagesResult;
+  pricing: Pricing;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -222,6 +224,79 @@ map("Compras!H25", (r) => r.stages.purchases.plannedTotal);
   map(`Compras!E${28 + i}`, (r) => r.stages.purchases.byCategory[category].perJob);
 });
 
+// ------------------------------------------------------------------ Parâmetros (frações do preço) e Resultado
+const pr = (r: Computed) => r.pricing;
+map("Parâmetros!B18", (r) => pr(r).factors.pilotsSharePct);
+map("Parâmetros!B56", (r) => pr(r).factors.pilotPriceSharePct);
+map("Parâmetros!B57", (r) => pr(r).factors.pricingMarginPct);
+map("Parâmetros!B58", (r) => pr(r).factors.priceDivisor);
+(["before", "during", "after"] as const).forEach((stageKey, i) => {
+  map(`Resultado!B${6 + i}`, (r) => pr(r).stages[stageKey].cost);
+  map(`Resultado!C${6 + i}`, (r) => pr(r).stages[stageKey].perHa);
+  map(`Resultado!D${6 + i}`, (r) => pr(r).stages[stageKey].shareOfDirect);
+});
+const STATUS_TEXT = {
+  loss: "ALERTA: PREJUÍZO neste preço",
+  below_target: "ALERTA: abaixo da margem desejada",
+  ok: "OK: margem desejada atingida",
+} as const;
+const RESULT_CELLS: Record<string, (p: Pricing) => CellValue> = {
+  B9: (p) => p.directCost,
+  C9: (p) => p.directCostPerHa,
+  B10: (p) => p.contingency,
+  C10: (p) => p.contingencyPerHa,
+  B11: (p) => p.totalCost,
+  C11: (p) => p.totalCostPerHa,
+  B14: (p) => p.minimumPrice,
+  B15: (p) => p.suggestedPrice,
+  B16: (p) => p.minimumPricePerHa,
+  B17: (p) => p.suggestedPricePerHa,
+  B18: (p) => p.suggestedPricePerFlightHour,
+  B19: (p) => p.suggestedPricePerFieldHour,
+  B20: (p) => p.markupPct,
+  B24: (p) => p.adoptedPricePerHa,
+  B25: (p) => p.revenue,
+  B26: (p) => p.deductions,
+  B27: (p) => p.totalCost,
+  B28: (p) => p.pilotEarnings,
+  B29: (p) => p.ownerProfit,
+  B30: (p) => p.ownerMarginPct,
+  B31: (p) => p.ownerProfitPerFieldDay,
+  B32: (p) => STATUS_TEXT[p.status],
+  B35: (p) => p.helpersTotal,
+  B36: (p) => p.perHelper,
+  B37: (p) => p.perPilot,
+  B38: (p) => p.perPilotPerFieldDay,
+  B45: (p) => p.haPerFieldHour,
+  B50: (p) => p.vehicleKm,
+  B51: (p) => p.vehicleDieselL,
+  B52: (p) => p.totalCostPerHa,
+  B79: (p) => p.categoriesTotal.cost,
+  C79: (p) => p.categoriesTotal.perHa,
+  D79: (p) => p.categoriesTotal.shareOfDirect,
+  B80: (p) => p.categoriesCheck,
+};
+for (const [cell, pick] of Object.entries(RESULT_CELLS))
+  map(`Resultado!${cell}`, (r) => pick(pr(r)));
+// Indicadores que repetem números das etapas (bloco 5).
+map("Resultado!B41", (r) => r.productivity.fieldDays);
+map("Resultado!B42", (r) => r.productivity.fieldHours);
+map("Resultado!B43", (r) => r.productivity.flightHours);
+map("Resultado!B44", (r) => r.productivity.haPerDay);
+map("Resultado!B46", (r) => r.productivity.sorties);
+map("Resultado!B47", (r) => r.stages.sprayVolumeL);
+map("Resultado!B48", (r) => r.productivity.rechargeEnergyKwh);
+map("Resultado!B49", (r) => r.productivity.generatorDieselL);
+map("Resultado!B53", (r) => r.stages.purchases.plannedTotal);
+// Categorias (linhas 57 a 78) e motor de cenários (84 a 90).
+for (let i = 0; i < 22; i++) {
+  map(`Resultado!B${57 + i}`, (r) => pr(r).categories[i]!.cost);
+  map(`Resultado!C${57 + i}`, (r) => pr(r).categories[i]!.perHa);
+  map(`Resultado!D${57 + i}`, (r) => pr(r).categories[i]!.shareOfDirect);
+}
+COST_DRIVERS.forEach((driver, i) => map(`Resultado!B${84 + i}`, (r) => pr(r).costByDriver[driver]));
+
+/** Células que só montam texto de documento (F6/F8) ou repetem texto digitado: ficam fora da comparação. */
 export const TEXT_ONLY = new Map<string, string>();
 const textOnly = (cell: string, reason: string) => {
   if (TEXT_ONLY.has(cell)) throw new Error(`célula listada duas vezes: ${cell}`);

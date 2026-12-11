@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { divIfPositive, roundUp, sum } from "@/engine/math";
+import { divIfPositive, round, roundUp, sum } from "@/engine/math";
 
 describe("roundUp (ROUNDUP do Excel)", () => {
   it("arredonda para cima, inclusive frações pequenas", () => {
@@ -20,6 +20,19 @@ describe("roundUp (ROUNDUP do Excel)", () => {
 
   it("aceita casas decimais", () => {
     expect(roundUp(1.231, 2)).toBe(1.24);
+  });
+});
+
+describe("round (ROUND do Excel)", () => {
+  it("meio vai para longe do zero, inclusive com ruído (1,005 vira 1,01)", () => {
+    expect(round(2.5)).toBe(3);
+    expect(round(-2.5)).toBe(-3);
+    expect(round(1.005, 2)).toBe(1.01);
+  });
+
+  it("diferença desprezível vira 0, nunca −0", () => {
+    expect(Object.is(round(-1e-12, 2), 0)).toBe(true);
+    expect(round(0.004, 2)).toBe(0);
   });
 });
 

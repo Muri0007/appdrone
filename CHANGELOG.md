@@ -43,6 +43,18 @@
     o rateio dos custos fixos, o previsto da lista de compras e os totais por categoria.
   - Todas as fórmulas de 1-ANTES, 2-DURANTE e 3-APÓS, e o previsto de Compras, batem com a planilha nos 59 casos.
   - As células em branco das tabelas de resumo dão 0 no motor.
+- T3.5: `engine/pricing` calcula a aba Resultado.
+  - Preço: custo direto, contingência, preço mínimo e sugerido "por dentro" (divisor mínimo de 5%), por ha, por hora
+    de voo e por hora de campo.
+  - Preço adotado: o sugerido arredondado para cima quando o preço de mercado é 0 (ADR-0010).
+  - Ganho do piloto nas três bases e lucro do dono.
+  - Situação: prejuízo, abaixo da margem ou OK, com a folga de 0,01 ponto da planilha.
+  - Pagamento por pessoa, indicadores e as 22 categorias com a conferência de centavos.
+  - Totais por direcionador, que alimentam os Cenários.
+  - Também calcula as frações do preço que estão em Parâmetros (B18, B56 a B58).
+
+  Resultado e Parâmetros batem inteiros com a planilha nos 59 casos.
+- Correção no mapa de ouro: o comentário de `TEXT_ONLY` tinha sumido numa edição da T3.4 (sem efeito nos testes).
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

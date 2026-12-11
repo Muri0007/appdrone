@@ -22,3 +22,10 @@ export function sum(values: readonly number[]): number {
 export function divIfPositive(a: number, b: number): number {
   return b > 0 ? a / b : 0;
 }
+
+/** `ROUND` do Excel: meio vai para longe do zero, com a mesma tolerância de ruído de `roundUp`. */
+export function round(x: number, digits = 0): number {
+  const f = 10 ** digits;
+  const rounded = (Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9)) / f;
+  return rounded === 0 ? 0 : rounded; // nunca devolve −0
+}
