@@ -62,7 +62,6 @@ Ao adicionar um serviço externo (Sentry, PostHog, Stripe), inclua o domínio em
 4. Nada pago é criado sem confirmação do dono (CLAUDE.md §9).
 
 ## Problemas conhecidos
-- **Pasta no OneDrive:** o projeto está dentro do OneDrive. A sincronização de `node_modules` e `.next` deixa tudo mais lento e pode travar o
-  Turbopack ("waiting for the filesystem to settle"). Recomendado: mover o repositório para fora do OneDrive (ex.: `C:\dev\agrocusto`)
-  ou marcar a pasta como "sempre manter neste dispositivo".
+- **Local do projeto:** `C:\dev\agrocusto` (movido para fora do OneDrive em 10/12/2026: a sincronização de `node_modules`
+  e `.next` travava o Turbopack). Não coloque o repositório em pasta sincronizada (OneDrive, Dropbox).
 - `pnpm` avisa que `eslint-config-next` pede ESLint ≤ 9; o projeto usa ESLint 10 (padrão do `create-next-app` 16.5). Sem efeito prático.
