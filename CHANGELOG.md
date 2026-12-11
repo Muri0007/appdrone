@@ -1,7 +1,7 @@
 # Changelog
 
 ## [Não lançado]
-### F2 – Autenticação e multiempresa (11/12/2026) · aguardando "ok" do dono
+### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
 - T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,
   todas com RLS; funções `create_organization`, `accept_invitation`, `rate_limit_hit`, `my_sessions`; bucket privado de logotipos;

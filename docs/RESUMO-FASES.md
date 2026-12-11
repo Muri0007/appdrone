@@ -18,7 +18,7 @@
 - Capturas: `docs/capturas/F1/` (aprovadas). Contraste: `docs/CONTRASTE.md`.
 - Fica para depois: staging (Vercel + Supabase na nuvem) só com confirmação do dono; 8 PRs do Dependabot a revisar (TypeScript 7 falha no CI).
 
-## F2 – Autenticação e multiempresa (11/12/2026) · aguardando "ok" do dono
+## F2 – Autenticação e multiempresa (11/12/2026) · concluída (aprovada pelo dono)
 - Login no servidor com cookie `httpOnly` (e-mail+senha, código/link por e-mail; Google pronto e oculto), cadastro com aceite
   dos termos, recuperação de senha, onboarding em 3 passos, equipe e convites (envio desligado: "Copiar link"), Minha conta
   (aparelhos, exportar dados, excluir conta), auditoria, limite de tentativas e Turnstile (chaves de teste).
