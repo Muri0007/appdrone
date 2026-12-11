@@ -48,6 +48,283 @@ export type Database = {
           },
         ];
       };
+      batteries: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          cycle_use_pct: number;
+          cycles_per_year: number;
+          drone_id: string;
+          example_fields: string[];
+          extra: NonNullable<Json>;
+          id: string;
+          life_years: number;
+          organization_id: string;
+          price: number;
+          quantity: number;
+          rated_cycles: number;
+          source_note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          cycle_use_pct: number;
+          cycles_per_year: number;
+          drone_id: string;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          id?: string;
+          life_years: number;
+          organization_id: string;
+          price: number;
+          quantity: number;
+          rated_cycles: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          cycle_use_pct?: number;
+          cycles_per_year?: number;
+          drone_id?: string;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          id?: string;
+          life_years?: number;
+          organization_id?: string;
+          price?: number;
+          quantity?: number;
+          rated_cycles?: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "batteries_drone_fk";
+            columns: ["organization_id", "drone_id"];
+            isOneToOne: false;
+            referencedRelation: "drones";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "batteries_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      clients: {
+        Row: {
+          city: string | null;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          email: string | null;
+          id: string;
+          name: string;
+          notes: string | null;
+          organization_id: string;
+          phone: string | null;
+          search_name: string;
+          state: string | null;
+          tax_id: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          city?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          email?: string | null;
+          id?: string;
+          name: string;
+          notes?: string | null;
+          organization_id: string;
+          phone?: string | null;
+          search_name?: string;
+          state?: string | null;
+          tax_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          city?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          email?: string | null;
+          id?: string;
+          name?: string;
+          notes?: string | null;
+          organization_id?: string;
+          phone?: string | null;
+          search_name?: string;
+          state?: string | null;
+          tax_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "clients_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      drones: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          extra: NonNullable<Json>;
+          field_efficiency: number;
+          ground_time_min: number;
+          hours_per_year: number;
+          id: string;
+          life_hours: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          preset_key: string | null;
+          purchase_price: number;
+          resale_pct: number;
+          slot: number;
+          source_note: string | null;
+          speed_kmh: number;
+          swath_m: number;
+          tank_l: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          field_efficiency: number;
+          ground_time_min: number;
+          hours_per_year: number;
+          id?: string;
+          life_hours: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          preset_key?: string | null;
+          purchase_price: number;
+          resale_pct: number;
+          slot: number;
+          source_note?: string | null;
+          speed_kmh: number;
+          swath_m: number;
+          tank_l: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          field_efficiency?: number;
+          ground_time_min?: number;
+          hours_per_year?: number;
+          id?: string;
+          life_hours?: number;
+          life_years?: number;
+          name?: string;
+          organization_id?: string;
+          preset_key?: string | null;
+          purchase_price?: number;
+          resale_pct?: number;
+          slot?: number;
+          source_note?: string | null;
+          speed_kmh?: number;
+          swath_m?: number;
+          tank_l?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "drones_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      generators: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          extra: NonNullable<Json>;
+          hours_per_year: number;
+          id: string;
+          life_hours: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          hours_per_year: number;
+          id?: string;
+          life_hours: number;
+          life_years: number;
+          name?: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          hours_per_year?: number;
+          id?: string;
+          life_hours?: number;
+          life_years?: number;
+          name?: string;
+          organization_id?: string;
+          purchase_price?: number;
+          resale_pct?: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "generators_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       invitations: {
         Row: {
           accepted_at: string | null;
@@ -127,6 +404,69 @@ export type Database = {
         };
         Relationships: [];
       };
+      mapping_drones: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          extra: NonNullable<Json>;
+          flight_hours_per_year: number;
+          id: string;
+          life_hours: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          flight_hours_per_year: number;
+          id?: string;
+          life_hours: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          flight_hours_per_year?: number;
+          id?: string;
+          life_hours?: number;
+          life_years?: number;
+          name?: string;
+          organization_id?: string;
+          purchase_price?: number;
+          resale_pct?: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mapping_drones_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       memberships: {
         Row: {
           created_at: string;
@@ -152,6 +492,48 @@ export type Database = {
             foreignKeyName: "memberships_organization_id_fkey";
             columns: ["organization_id"];
             isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      org_settings: {
+        Row: {
+          created_at: string;
+          data: NonNullable<Json>;
+          example_flags: NonNullable<Json>;
+          no_generator: boolean;
+          no_mapping_drone: boolean;
+          organization_id: string;
+          schema_version: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          data: NonNullable<Json>;
+          example_flags?: NonNullable<Json>;
+          no_generator?: boolean;
+          no_mapping_drone?: boolean;
+          organization_id: string;
+          schema_version?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          data?: NonNullable<Json>;
+          example_flags?: NonNullable<Json>;
+          no_generator?: boolean;
+          no_mapping_drone?: boolean;
+          organization_id?: string;
+          schema_version?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "org_settings_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: true;
             referencedRelation: "organizations";
             referencedColumns: ["id"];
           },
@@ -194,6 +576,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      ppe_items: {
+        Row: {
+          buy_for_job: boolean;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          id: string;
+          life_days: number;
+          name: string;
+          organization_id: string;
+          price: number;
+          quantity_per_person: number;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          buy_for_job?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          id?: string;
+          life_days: number;
+          name: string;
+          organization_id: string;
+          price: number;
+          quantity_per_person: number;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          buy_for_job?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          id?: string;
+          life_days?: number;
+          name?: string;
+          organization_id?: string;
+          price?: number;
+          quantity_per_person?: number;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ppe_items_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -215,6 +654,196 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      properties: {
+        Row: {
+          area_ha: number | null;
+          city: string | null;
+          client_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          name: string;
+          notes: string | null;
+          organization_id: string;
+          state: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          area_ha?: number | null;
+          city?: string | null;
+          client_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          name: string;
+          notes?: string | null;
+          organization_id: string;
+          state?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          area_ha?: number | null;
+          city?: string | null;
+          client_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          name?: string;
+          notes?: string | null;
+          organization_id?: string;
+          state?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "properties_client_fk";
+            columns: ["organization_id", "client_id"];
+            isOneToOne: false;
+            referencedRelation: "clients";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "properties_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      support_gear: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          id: string;
+          life_years: number;
+          maintenance_per_year: number;
+          name: string;
+          organization_id: string;
+          price: number;
+          resale_pct: number;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          id?: string;
+          life_years: number;
+          maintenance_per_year: number;
+          name: string;
+          organization_id: string;
+          price: number;
+          resale_pct: number;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          id?: string;
+          life_years?: number;
+          maintenance_per_year?: number;
+          name?: string;
+          organization_id?: string;
+          price?: number;
+          resale_pct?: number;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "support_gear_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      vehicles: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          example_fields: string[];
+          extra: NonNullable<Json>;
+          id: string;
+          km_per_l: number;
+          km_per_year: number;
+          life_km: number;
+          life_years: number;
+          name: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          id?: string;
+          km_per_l: number;
+          km_per_year: number;
+          life_km: number;
+          life_years: number;
+          name?: string;
+          organization_id: string;
+          purchase_price: number;
+          resale_pct: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          example_fields?: string[];
+          extra?: NonNullable<Json>;
+          id?: string;
+          km_per_l?: number;
+          km_per_year?: number;
+          life_km?: number;
+          life_years?: number;
+          name?: string;
+          organization_id?: string;
+          purchase_price?: number;
+          resale_pct?: number;
+          source_note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {

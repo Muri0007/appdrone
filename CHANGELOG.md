@@ -1,7 +1,16 @@
 # Changelog
 
 ## [Não lançado]
-### F3 – Motor de cálculo (em andamento)
+### F4 – Cadastros (em andamento)
+- Plano e revisão de design aprovados (`docs/F4-PLANO.md`: 12 decisões, recomendações seguidas).
+- T4.1: migração `cadastros` com `org_settings`, `drones` (até 3, por lugar), `batteries` (kit por drone), `generators`,
+  `vehicles`, `mapping_drones`, `ppe_items`, `support_gear`, `clients` e `properties`:
+  - RLS: todos da empresa leem; titular/admin gravam parâmetros e equipamentos; qualquer membro edita clientes;
+  - sem DELETE pela API (exclusão suave), `CHECK` em todo divisor (nunca zero), limites de 3 drones e 40 EPIs/apoios;
+  - chaves compostas: kit e propriedade nunca apontam para outra empresa;
+  - busca sem acento (`search_name`), auditoria de parâmetros e de remoções (sem nomes), arquivo de desfazer;
+  - `070-cadastros.test.sql` (66 verificações; estragar o limite de drones faz o teste falhar).
+### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
   - o caso padrão;
