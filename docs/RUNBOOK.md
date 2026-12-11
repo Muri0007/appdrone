@@ -48,7 +48,6 @@ pnpm test           # Vitest
 pnpm contrast       # contraste WCAG dos pares de cor; gera docs/CONTRASTE.md
 pnpm format:check   # Prettier
 pnpm build          # build de produção
-pnpm db:test        # testes de RLS e regras do banco (pgTAP); precisa de `pnpm db:start`
 pnpm e2e            # testes ponta a ponta (Playwright, Edge instalado); precisa do banco local; reaproveita `pnpm dev`
 pnpm check          # lint + typecheck + test + contrast
 ```
@@ -59,6 +58,12 @@ Com o app rodando (`pnpm dev`):
 ```bash
 MSYS_NO_PATHCONV=1 node scripts/screenshots.mjs http://localhost:3000 ./capturas /inicio /dev/ui
 TILES=1 MSYS_NO_PATHCONV=1 node scripts/screenshots.mjs http://localhost:3000 ./capturas /dev/ui   # + trechos do tamanho da tela
+```
+Telas da F2 (entrar, cadastro, onboarding, equipe, conta), com login e e-mails pelo Mailpit; use o build de produção
+para não sair o selo do modo de desenvolvimento, e zere o banco antes (limites de tentativa):
+```bash
+pnpm db:reset && pnpm build && pnpm start -p 3100      # em outro terminal
+node scripts/capturas-f2.mjs http://localhost:3100 docs/capturas/F2
 ```
 Usa o Microsoft Edge instalado (Playwright `channel: msedge`). `MSYS_NO_PATHCONV=1` só é necessário no Git Bash.
 

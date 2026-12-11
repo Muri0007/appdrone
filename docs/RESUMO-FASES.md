@@ -17,3 +17,13 @@
 - GitHub: https://github.com/Muri0007/appdrone (público, ADR-0015). CI verde na `main`; proteção da `main` exige o check "CI".
 - Capturas: `docs/capturas/F1/` (aprovadas). Contraste: `docs/CONTRASTE.md`.
 - Fica para depois: staging (Vercel + Supabase na nuvem) só com confirmação do dono; 8 PRs do Dependabot a revisar (TypeScript 7 falha no CI).
+
+## F2 – Autenticação e multiempresa (11/12/2026) · aguardando "ok" do dono
+- Login no servidor com cookie `httpOnly` (e-mail+senha, código/link por e-mail; Google pronto e oculto), cadastro com aceite
+  dos termos, recuperação de senha, onboarding em 3 passos, equipe e convites (envio desligado: "Copiar link"), Minha conta
+  (aparelhos, exportar dados, excluir conta), auditoria, limite de tentativas e Turnstile (chaves de teste).
+- Isolamento entre empresas: 113 testes pgTAP + 4 E2E verdes, no CI como check obrigatório "RLS e E2E" (`docs/relatorios/F2-RLS.md`).
+- Capturas 360/768/1280 e autocrítica: `docs/F2-REVISAO.md`. Decisões: ADR-0016.
+- A F2 foi montada em duas sessões; a segunda restaurou arquivos apagados por engano na pasta (estavam no git) e concluiu T2.7, T2.10 e a revisão.
+- Pendente (com o dono, no staging): chave real do Turnstile, credencial Google, envio real de e-mail (Resend), textos finais
+  de Termos e Privacidade (F12).

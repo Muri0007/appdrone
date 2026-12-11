@@ -1,7 +1,7 @@
 # Changelog
 
 ## [Não lançado]
-### F2 – Autenticação e multiempresa (em andamento)
+### F2 – Autenticação e multiempresa (11/12/2026) · aguardando "ok" do dono
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
 - T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,
   todas com RLS; funções `create_organization`, `accept_invitation`, `rate_limit_hit`, `my_sessions`; bucket privado de logotipos;
@@ -50,6 +50,8 @@
   e-mail no Mailpit → onboarding → sair → entrar → recuperar senha → senha antiga recusada, nova aceita), rotas do app
   exigem login, e isolamento entre empresas visto de fora (cookie de empresa adulterado no app; leitura, alteração e
   inserção na empresa da outra conta pela API). Rodam no job "RLS e E2E" do CI com build de produção.
+- Capturas 360/768/1280 de todas as telas da F2 e do erro mais comum de cada formulário (`docs/capturas/F2/`, script
+  `scripts/capturas-f2.mjs`), autocrítica em `docs/F2-REVISAO.md` e relatório de RLS em `docs/relatorios/F2-RLS.md`.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".
