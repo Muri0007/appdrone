@@ -1,4 +1,11 @@
-/** Motor de cálculo (F3). Versão semântica: toda mudança de regra exige ADR + golden novo (ADR-0004). */
+/**
+ * Motor de cálculo (F3). Versão semântica (ADR-0004, ADR-0017), gravada junto de todo resultado salvo:
+ * - MAJOR: muda algum valor calculado para a mesma entrada (regra nova ou corrigida). Exige ADR, casos de ouro novos
+ *   ou correção registrada (`CORRECTED`) e a impressão digital nova em `__fixtures__/engine-versions.json`.
+ * - MINOR: saída nova ou entrada nova opcional, sem mudar nenhum valor que já existia.
+ * - PATCH: arrumação ou desempenho, com os mesmos resultados.
+ * O teste `version.test.ts` falha se os resultados dos casos de ouro mudarem sem a versão subir.
+ */
 import { type Closing, computeClosing } from "@/engine/closing";
 import {
   computeFinalReport,
@@ -20,7 +27,7 @@ import type {
   ScenarioInput,
 } from "@/engine/types";
 
-export const ENGINE_VERSION = "0.0.0";
+export const ENGINE_VERSION = "1.0.0";
 
 /** O que o serviço precisa para ser calculado. Cenários e fechamento são opcionais. */
 export interface JobCalculationInput {

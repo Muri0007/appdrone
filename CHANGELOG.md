@@ -103,6 +103,23 @@
   - O texto fica em `messages/pt-BR.json` (`calcExplain` e 8 unidades novas).
   - Um teste confere, nos 59 casos de ouro e em 200 entradas sorteadas, que as parcelas refazem o total de cada linha.
   - Outro teste monta o texto do caso padrão em `src/domain/calc/__snapshots__/explicacao-caso-padrao.md`, para revisão.
+- T3.11: motor na versão **1.0.0**.
+  - Tempo do cálculo completo (cenários e fechamento):
+
+    | Onde | Caso padrão | Caso máximo |
+    | --- | --- | --- |
+    | Node | 0,2 ms | 0,4 ms |
+    | Edge | 0,2 ms | 0,4 ms |
+    | Edge com a CPU 6× mais lenta (celular fraco) | 1,4 ms | 2,9 ms |
+
+    O caso máximo tem 3 drones e todas as listas no limite do formulário. O pior lote medido foi 3,1 ms, abaixo do limite de 5 ms.
+  - `pnpm bench:engine` refaz a medição.
+  - No CI, um teste falha se o cálculo passar de 5 ms.
+  - Regra de versão, escrita no `engine/index.ts`:
+    - MAJOR: muda um valor calculado;
+    - MINOR: saída nova;
+    - PATCH: mesmos resultados.
+  - Um teste guarda a impressão digital dos resultados dos 59 casos de ouro para cada versão. Ele falha se um resultado mudar sem a versão subir.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
