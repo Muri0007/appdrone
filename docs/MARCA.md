@@ -24,8 +24,9 @@ Os SVGs usam texto com a fonte do sistema como substituta; na F1 o texto vira co
 | Bricolage Grotesque | SIL Open Font License 1.1 (Google Fonts) | Uso comercial e embutir em PDF permitidos |
 | Atkinson Hyperlegible | SIL Open Font License 1.1 (Google Fonts; originalmente do Braille Institute) | Uso comercial permitido |
 
-**A confirmar na F1:** abrir o `OFL.txt` de cada pacote ao instalar. Verificar também se as duas têm **numerais tabulares** (`tnum`).
-Se alguma não tiver, paro e pergunto (DESIGN.md §5: alternativa Archivo).
+**Confirmado na F1 (10/12/2026)**, lendo os arquivos baixados pelo `next/font`: campo de licença das duas = `https://scripts.sil.org/OFL`.
+**Numerais tabulares:** as duas têm o recurso `tnum`, e com ele os 10 dígitos ficam com a mesma largura (Atkinson 639/632, Bricolage 629).
+Não é preciso usar Archivo.
 
 ## 4. Dúvidas de design
 1. Ícones: proposta **Lucide** (linha, licença ISC, um só conjunto, já usado pelo shadcn/ui). Alternativa: Phosphor.

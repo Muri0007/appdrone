@@ -17,3 +17,4 @@ Todas as ADRs da F0 foram **aceitas pelo dono em 10/12/2026** ("seguir com as re
 | [0010](ADR-0010-preco-adotado-arredondado.md) | Preço/ha adotado arredondado para cima, como na planilha | Aceita |
 | [0011](ADR-0011-area-obrigatoria.md) | Área do serviço obrigatória (> 0) | Aceita |
 | [0012](ADR-0012-uso-de-cores-por-contraste.md) | Uso das cores de função conforme contraste; tokens inalterados | Aceita |
+| [0013](ADR-0013-tokens-tailwind-v4.md) | Tokens em CSS (Tailwind v4), cores padrão removidas | Aceita |

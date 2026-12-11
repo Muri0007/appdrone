@@ -1,0 +1,32 @@
+/*
+ * Tokens do docs/DESIGN.md §4–6 (aprovados). FONTE ÚNICA de cor: scripts/check-contrast.mjs lê este arquivo.
+ * Mudar qualquer valor exige aprovação do dono + ADR (CLAUDE.md §7.2 item 6).
+ * Pares de cor permitidos: scripts/contrast-pairs.json (ADR-0012).
+ */
+:root {
+  /* Marca */
+  --brand-900: #0f3d2a;
+  --brand-700: #1f5c3a;
+  --brand-500: #2e8b57;
+  --brand-50: #eef5f0;
+
+  /* Superfícies e texto */
+  --paper: #ffffff;
+  --paper-2: #f6f9f7;
+  --ink: #10231a;
+
+  /* Funções (cada cor tem um papel) */
+  --input: #ffd400; /* você preenche aqui – faixa e marcador */
+  --input-soft: #fff6bf; /* você preenche aqui – fundo do campo */
+  --drone: #1f8a9e; /* dado vindo do app do drone */
+  --confirm: #f2a900; /* a confirmar / exemplo */
+  --alert: #b3261e; /* alerta, erro, divergência */
+  --ok: #0f6b3a; /* confirmado, salvo */
+
+  /* Forma (DESIGN §6) */
+  --radius-app: 4px;
+  --radius-doc: 2px;
+  --radius-site: 16px;
+  --touch-min: 44px;
+  --touch-field: 56px;
+}

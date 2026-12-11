@@ -1,0 +1,80 @@
+{
+  "$comment": "Pares de cor usados na interface (ADR-0012). kind: text = 4,5:1 · large = 3:1 (≥ 24 px ou ≥ 18,66 px negrito) · ui = 3:1 (bordas, ícones, foco). Cores 'x-soft' são misturas definidas em globals.css.",
+  "derived": {
+    "drone-soft": ["drone", 0.12, "paper"],
+    "confirm-soft": ["confirm", 0.22, "paper"],
+    "alert-soft": ["alert", 0.08, "paper"],
+    "ok-soft": ["ok", 0.1, "paper"],
+    "line-strong-on-paper": ["ink", 0.55, "paper"]
+  },
+  "pairs": [
+    { "fg": "ink", "bg": "paper", "kind": "text", "use": "texto corrido" },
+    { "fg": "ink", "bg": "paper-2", "kind": "text", "use": "texto no topo e na lateral" },
+    { "fg": "ink", "bg": "brand-50", "kind": "text", "use": "linhas alternadas, áreas suaves" },
+    { "fg": "ink", "bg": "input-soft", "kind": "text", "use": "valor digitado no campo amarelo" },
+    { "fg": "ink", "bg": "input", "kind": "text", "use": "texto sobre amarelo forte" },
+    { "fg": "ink", "bg": "confirm", "kind": "text", "use": "badge a confirmar (forte)" },
+    { "fg": "ink", "bg": "confirm-soft", "kind": "text", "use": "badge exemplo / a confirmar" },
+    { "fg": "ink", "bg": "drone-soft", "kind": "text", "use": "badge dado do drone" },
+    { "fg": "ink", "bg": "alert-soft", "kind": "text", "use": "fundo de mensagem de erro" },
+    { "fg": "ink", "bg": "ok-soft", "kind": "text", "use": "fundo de mensagem de sucesso" },
+    { "fg": "brand-900", "bg": "paper", "kind": "text", "use": "títulos" },
+    { "fg": "brand-900", "bg": "paper-2", "kind": "text", "use": "títulos no topo" },
+    { "fg": "brand-700", "bg": "paper", "kind": "text", "use": "links, navegação" },
+    { "fg": "brand-700", "bg": "paper-2", "kind": "text", "use": "navegação ativa na lateral" },
+    { "fg": "brand-700", "bg": "brand-50", "kind": "text", "use": "link em área suave" },
+    { "fg": "paper", "bg": "brand-700", "kind": "text", "use": "botão principal" },
+    {
+      "fg": "paper",
+      "bg": "brand-900",
+      "kind": "text",
+      "use": "botão principal (hover/pressionado)"
+    },
+    { "fg": "alert", "bg": "paper", "kind": "text", "use": "mensagem de erro do campo" },
+    { "fg": "alert", "bg": "alert-soft", "kind": "text", "use": "título de erro" },
+    { "fg": "ok", "bg": "paper", "kind": "text", "use": "estado salvo" },
+    { "fg": "ok", "bg": "paper-2", "kind": "text", "use": "estado salvo no topo" },
+    { "fg": "ok", "bg": "ok-soft", "kind": "text", "use": "texto de sucesso" },
+    { "fg": "paper", "bg": "alert", "kind": "text", "use": "botão destrutivo" },
+    { "fg": "brand-500", "bg": "paper", "kind": "large", "use": "número grande de destaque" },
+    { "fg": "drone", "bg": "paper", "kind": "large", "use": "número grande de dado do drone" },
+    { "fg": "ink", "bg": "paper", "kind": "ui", "use": "contorno de 2 px do campo editável" },
+    { "fg": "brand-700", "bg": "paper", "kind": "ui", "use": "anel de foco" },
+    {
+      "fg": "brand-700",
+      "bg": "input-soft",
+      "kind": "ui",
+      "use": "anel de foco sobre o campo amarelo"
+    },
+    { "fg": "drone", "bg": "paper", "kind": "ui", "use": "ícone e faixa de dado do drone" },
+    { "fg": "brand-500", "bg": "paper", "kind": "ui", "use": "ícones ativos e gráficos" },
+    { "fg": "alert", "bg": "paper", "kind": "ui", "use": "contorno de erro, carimbo" },
+    { "fg": "ok", "bg": "paper", "kind": "ui", "use": "carimbo de status" },
+    {
+      "fg": "line-strong-on-paper",
+      "bg": "paper",
+      "kind": "ui",
+      "use": "contorno de select e controles"
+    }
+  ],
+  "forbidden": [
+    { "fg": "confirm", "bg": "paper", "why": "2,0:1 – usar só como fundo/contorno com texto ink" },
+    {
+      "fg": "input",
+      "bg": "paper",
+      "why": "1,4:1 – amarelo nunca é contorno nem texto sobre branco"
+    },
+    {
+      "fg": "drone",
+      "bg": "paper",
+      "why": "4,05:1 – só texto grande ou ícone (ADR-0012)",
+      "kind": "text"
+    },
+    {
+      "fg": "brand-500",
+      "bg": "paper",
+      "why": "4,25:1 – só texto grande ou ícone (ADR-0012)",
+      "kind": "text"
+    }
+  ]
+}
