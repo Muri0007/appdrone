@@ -16,7 +16,7 @@ pnpm dev            # http://localhost:3000
 ## Banco local (Supabase)
 ```bash
 pnpm db:start       # sobe Postgres, Auth, Storage e o Studio (http://127.0.0.1:54323)
-pnpm db:status      # mostra URL e chaves locais: copie a anon key e a service role para .env.local
+pnpm db:status      # mostra URL e chaves locais: copie PUBLISHABLE_KEY e SECRET_KEY para .env.local
 pnpm db:reset       # recria o banco: aplica supabase/migrations e supabase/seed.sql
 pnpm db:test        # testes pgTAP de RLS e regras (supabase/tests)
 pnpm db:types       # gera src/server/db/types.ts a partir do banco local (o CI confere se está em dia)
@@ -67,7 +67,7 @@ GitHub CLI: `"/c/Program Files/GitHub CLI/gh.exe"` (já logado). Ver CI: `gh run
 ## Staging (pendente – última tarefa da F1)
 1. Criar projeto Supabase "agrocusto-staging" (região São Paulo, `sa-east-1`) e aplicar as migrações (`supabase link` + `supabase db push`).
 2. Criar projeto na Vercel ligado ao repositório, região de funções `gru1`.
-3. Variáveis na Vercel (Preview): `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+3. Variáveis na Vercel (Preview): `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
 4. Nada pago é criado sem confirmação do dono (CLAUDE.md §9).
 
 ## Problemas conhecidos

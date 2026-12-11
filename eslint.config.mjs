@@ -43,6 +43,41 @@ const eslintConfig = defineConfig([
       "no-restricted-globals": ["error", "fetch", "window", "document", "localStorage"],
     },
   },
+  {
+    // ADR-0016: a chave secreta (ignora a RLS) só pode ser usada dentro de src/server.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/server/**", "src/engine/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/server/supabase/admin", "@/server/env"],
+              message: "Chave secreta só dentro de src/server (ADR-0016).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Componentes de interface não acessam dados direto: recebem por props ou chamam server actions.
+    files: ["src/components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/server/*", "!@/server/actions", "!@/server/actions/*"],
+              message: "Componentes não importam src/server (só server actions).",
+            },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "reference/**", "coverage/**"]),
 ]);
 

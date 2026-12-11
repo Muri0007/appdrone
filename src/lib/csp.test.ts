@@ -8,7 +8,9 @@ describe("CSP (ADR-0014)", () => {
     expect(script).toBe("script-src 'self' 'nonce-abc' 'strict-dynamic'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
-    expect(csp).toContain("connect-src 'self' https://x.supabase.co wss://x.supabase.co");
+    // O navegador não fala com o Supabase (ADR-0016): só imagens (logotipos) vêm de lá.
+    expect(csp).toContain("connect-src 'self'; ");
+    expect(csp).toContain("img-src 'self' blob: data: https://x.supabase.co");
     expect(csp).toContain("upgrade-insecure-requests");
   });
   it("desenvolvimento: libera unsafe-eval (exigido pelo React) e websocket do recarregamento", () => {

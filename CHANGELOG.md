@@ -6,6 +6,9 @@
 - T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,
   todas com RLS; funções `create_organization`, `accept_invitation`, `rate_limit_hit`, `my_sessions`; bucket privado de logotipos;
   89 testes pgTAP (cobertura de RLS, isolamento A × B, regras); seed com 2 contas locais; job de CI "RLS e E2E".
+- T2.1a: clientes Supabase no servidor com cookie `httpOnly` (verificado), `proxy.ts` renova a sessão, limita a 30 dias e protege
+  as rotas; `requireUser`, `requireMember`, `requireRecentLogin`; `next=` só aceita caminho interno; chaves novas do Supabase;
+  CSP sem o Supabase em `connect-src`; lint impede a chave secreta fora de `src/server`.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".
