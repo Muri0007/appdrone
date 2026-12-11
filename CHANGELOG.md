@@ -29,6 +29,13 @@
   - o motor ganhou `priceFromCost` (mesma conta de antes, só exposta para a tela); versão e casos de ouro não mudaram;
   - testes: unidade (formulário, seções, marcas de exemplo) e 5 de ponta a ponta, entre eles "a conta muda em menos de
     100 ms com a CPU 4× mais lenta"; o motor e o formulário somam 9,8 kB comprimidos no navegador.
+- T4.4: modelos de drone com fonte (`src/domain/presets/`, `docs/PRESETS-FONTES.md`): T70P, T50, T40, T25, Mavic 3 Enterprise e
+  Mavic 3 Multispectral, lidos nas páginas oficiais da DJI em 11/12/2026:
+  - cada número guarda o link, a data e a frase da página que o mostra; tudo "a confirmar com o fabricante";
+  - o modelo preenche só o nome e o tanque; a faixa de pulverização vira dica (o fabricante diz que depende da lavoura);
+    velocidade, autonomia e ciclos da bateria não são publicados e continuam como exemplo; preço nunca entra;
+  - a página do T25 se contradiz na capacidade da bateria (15.000 × 30.000 mAh): fica em branco e registrado;
+  - testes: fonte oficial em https, número com frase da página, nenhum preço, e o formulário aceita o modelo com os exemplos.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
