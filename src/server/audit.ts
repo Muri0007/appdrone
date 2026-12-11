@@ -1,27 +1,10 @@
 import "server-only";
 import { headers } from "next/headers";
 import { clientIp } from "@/server/request";
+import type { AuditAction } from "@/domain/audit-actions";
 import { createAdminClient } from "@/server/supabase/admin";
 
-/** Ações registradas (iguais à lista do banco em supabase/migrations/*_auth_core.sql). */
-export const AUDIT_ACTIONS = [
-  "auth.login",
-  "auth.logout",
-  "auth.password_changed",
-  "auth.email_change_requested",
-  "organization.created",
-  "organization.updated",
-  "invitation.created",
-  "invitation.revoked",
-  "invitation.accepted",
-  "membership.role_changed",
-  "membership.removed",
-  "account.data_exported",
-  "account.deleted",
-  "document.issued",
-  "plan.changed",
-] as const;
-export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+export { AUDIT_ACTIONS, type AuditAction } from "@/domain/audit-actions";
 
 export type AuditEvent = {
   action: AuditAction;
