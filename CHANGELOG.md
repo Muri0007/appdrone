@@ -11,6 +11,10 @@
   CSP sem o Supabase em `connect-src`; lint impede a chave secreta fora de `src/server`.
 - T2.6: limite de tentativas por ação (login, cadastro, código, recuperação, convite, exportação, reautenticação), contado no
   Postgres com e-mail/IP só em hash; Turnstile (invisível, chaves de teste no local/CI) e `frame-src` da Cloudflare na CSP.
+- T2.1b: telas Entrar (senha), Entrar com código (link + 6 dígitos), Criar conta (aceite dos termos gravado com versão),
+  Confira seu e-mail, Recuperar senha, Senha nova, Confirmar link (botão, para robôs de e-mail não gastarem o token),
+  Link vencido, Termos e Privacidade (texto provisório); e-mails do Supabase em pt-BR; política de senha (10+ caracteres e
+  senhas óbvias recusadas); mensagens que não revelam se o e-mail tem conta; Google pronto e oculto até haver credencial.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

@@ -26,6 +26,9 @@ Contas de exemplo do seed (**só no banco local**): `ana@exemplo.local` / `senha
 `bia@exemplo.local` / `senha-local-bia` (empresa "Drone Exemplo GO"). E-mails enviados pelo banco local aparecem no Mailpit:
 http://127.0.0.1:54324 (nada sai para a internet).
 
+Testar o login à mão: `pnpm dev`, abra http://localhost:3000/criar-conta, crie uma conta e abra o e-mail no Mailpit
+(http://127.0.0.1:54324). O Supabase local espera 30 s entre dois e-mails para o mesmo endereço.
+
 Anti-robô (Turnstile, ADR-0016 §3): local e CI usam as **chaves de teste oficiais** da Cloudflare (sempre aprovam):
 site `1x00000000000000000000AA` no `.env.local` e secreta em `supabase/config.jsonc`. Precisa de internet (o Supabase local
 confere o token na Cloudflare). Mudou `supabase/config.jsonc`? Rode `pnpm db:stop && pnpm db:start`.

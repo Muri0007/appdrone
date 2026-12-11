@@ -23,7 +23,7 @@ export function fieldSurface({ invalid, disabled }: { invalid?: boolean; disable
   );
 }
 
-const controlCls =
+export const fieldControlClass =
   "w-full min-w-0 bg-transparent py-2 text-lg text-ink outline-none placeholder:text-ink/60 focus-visible:outline-none md:text-base disabled:cursor-not-allowed";
 
 type FieldProps = {
@@ -97,7 +97,7 @@ type TextFieldProps = Omit<React.ComponentProps<"input">, "className"> & {
 export function TextField({ invalid, disabled, className, ...props }: TextFieldProps) {
   return (
     <div className={cn(fieldSurface({ invalid, disabled }), className)}>
-      <input disabled={disabled} className={controlCls} {...props} />
+      <input disabled={disabled} className={fieldControlClass} {...props} />
     </div>
   );
 }
@@ -191,7 +191,7 @@ export function NumberField({
             if (!invalid) setText(display(value));
           }}
           onChange={(e) => handleChange(e.currentTarget.value)}
-          className={cn(controlCls, "text-right tabular")}
+          className={cn(fieldControlClass, "text-right tabular")}
         />
         {suffix ? (
           <span className="text-lg whitespace-nowrap text-ink md:text-base" aria-hidden>

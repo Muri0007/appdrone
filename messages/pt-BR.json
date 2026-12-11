@@ -80,5 +80,142 @@
     "backHome": "Voltar ao início",
     "errorTitle": "Esta tela não carregou",
     "errorText": "Algo falhou ao montar a tela. O que você já salvou continua salvo. Tente de novo; se repetir, recarregue a página."
+  },
+  "auth": {
+    "fields": {
+      "email": "E-mail",
+      "password": "Senha",
+      "newPassword": "Senha nova",
+      "code": "Código"
+    },
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "or": "ou",
+    "summary": "Não deu para continuar:",
+    "signIn": {
+      "title": "Entrar",
+      "forgot": "Esqueci a senha",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "withCode": "Entrar com código por e-mail",
+      "withGoogle": "Entrar com Google",
+      "noAccount": "Ainda não tem conta?",
+      "createAccount": "Criar conta",
+      "sessionExpired": "Por segurança, entre de novo: faz mais de 30 dias desde o seu último login.",
+      "signedOut": "Você saiu da conta neste aparelho.",
+      "passwordSaved": "Senha nova salva. Entre com ela."
+    },
+    "code": {
+      "requestTitle": "Entrar com código",
+      "requestIntro": "Mandamos um código de 6 dígitos e um link para o seu e-mail. Use o que for mais fácil.",
+      "send": "Mandar código",
+      "sending": "Mandando…",
+      "title": "Digite o código",
+      "sentTo": "Se existir conta com {email}, o código chega em instantes. Ele vale por 1 hora.",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "resend": "Mandar outro código",
+      "resendIn": "Mandar outro código em {seconds} s",
+      "resent": "Mandamos um código novo. Use o mais recente.",
+      "otherEmail": "Usar outro e-mail",
+      "withPassword": "Entrar com senha",
+      "help": "Copie do e-mail e cole aqui. No celular, o teclado pode sugerir o código sozinho."
+    },
+    "signUp": {
+      "title": "Criar conta",
+      "submit": "Criar conta",
+      "submitting": "Criando conta…",
+      "withGoogle": "Criar com Google",
+      "haveAccount": "Já tem conta?",
+      "signIn": "Entrar",
+      "rulesTitle": "A senha precisa ter:",
+      "ruleLength": "Pelo menos 10 caracteres",
+      "ruleCommon": "Algo difícil de adivinhar (não use senha comum nem seu e-mail)",
+      "ruleOk": "atendido",
+      "ruleMissing": "falta",
+      "termsBefore": "Li e aceito os",
+      "terms": "Termos de uso",
+      "termsAnd": "e a",
+      "privacy": "Política de privacidade",
+      "newTab": "abre em nova aba",
+      "passwordHelp": "Dica: uma frase com 3 ou 4 palavras é fácil de lembrar e difícil de adivinhar."
+    },
+    "checkEmail": {
+      "title": "Confira seu e-mail",
+      "sentTo": "Mandamos um link para {email}. Abra o e-mail e toque em “Confirmar e-mail”.",
+      "existing": "Se você já tem conta com este e-mail, use Entrar ou Esqueci a senha.",
+      "notArrived": "Não chegou em alguns minutos? Veja a caixa de spam ou mande de novo.",
+      "resend": "Mandar de novo",
+      "resending": "Mandando…",
+      "resent": "Mandamos de novo. Pode levar alguns minutos.",
+      "otherEmail": "Usar outro e-mail"
+    },
+    "forgot": {
+      "title": "Recuperar senha",
+      "intro": "Digite o e-mail da sua conta. Mandamos um link para criar uma senha nova.",
+      "submit": "Mandar link",
+      "submitting": "Mandando…",
+      "sent": "Se existir conta com {email}, o link chega em alguns minutos. Ele vale por 1 hora e funciona uma vez.",
+      "back": "Voltar para Entrar"
+    },
+    "newPassword": {
+      "title": "Criar senha nova",
+      "intro": "Escolha uma senha que você não usa em outro lugar.",
+      "submit": "Salvar nova senha",
+      "submitting": "Salvando…"
+    },
+    "confirm": {
+      "titleEmail": "Confirmar seu e-mail",
+      "titleLogin": "Entrar na AgroCusto",
+      "titleRecovery": "Criar senha nova",
+      "intro": "Toque no botão para continuar. Este passo evita que o link seja usado por programas que abrem e-mails sozinhos.",
+      "submitEmail": "Confirmar e-mail",
+      "submitLogin": "Entrar",
+      "submitRecovery": "Continuar",
+      "submitting": "Confirmando…"
+    },
+    "expired": {
+      "title": "Este link venceu",
+      "intro": "Links valem por 1 hora e só funcionam uma vez. Peça outro abaixo.",
+      "submit": "Mandar outro link",
+      "submitting": "Mandando…",
+      "sent": "Se existir conta com {email}, o link novo chega em alguns minutos.",
+      "signIn": "Voltar para Entrar"
+    },
+    "errors": {
+      "emailRequired": "Digite seu e-mail.",
+      "emailInvalid": "Este e-mail não parece completo. Confira se tem @ e o final, como .com ou .com.br.",
+      "passwordRequired": "Digite sua senha.",
+      "passwordTooShort": "A senha precisa ter pelo menos 10 caracteres.",
+      "passwordTooLong": "A senha pode ter no máximo 72 caracteres.",
+      "passwordCommon": "Essa senha é fácil de adivinhar. Tente uma frase com 3 ou 4 palavras.",
+      "termsRequired": "Para criar a conta, marque que aceita os Termos de uso e a Política de privacidade.",
+      "codeInvalid": "O código tem 6 números. Confira no e-mail.",
+      "invalidCredentials": "E-mail ou senha não conferem. Confira e tente de novo, ou entre com um código por e-mail.",
+      "emailNotConfirmed": "Falta confirmar seu e-mail. Abra o link que mandamos ou peça outro em Criar conta.",
+      "codeWrong": "Código errado ou vencido. Confira o e-mail mais recente ou peça outro código.",
+      "tooMany": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
+      "captcha": "Não conseguimos confirmar que você não é um robô. Recarregue a página e tente de novo.",
+      "samePassword": "A senha nova precisa ser diferente da atual.",
+      "generic": "Não deu certo agora. Confira sua internet e tente de novo."
+    }
+  },
+  "legal": {
+    "termsTitle": "Termos de uso",
+    "privacyTitle": "Política de privacidade",
+    "draft": "Texto provisório",
+    "draftNote": "Este texto é um rascunho e será trocado pelo texto final antes do lançamento (versão {version}). O aceite fica registrado com a versão e a data.",
+    "termsBody": [
+      "A AgroCusto ajuda empresas de serviço com drone agrícola a calcular custos, preços e a acompanhar serviços.",
+      "Você é responsável pelos dados que digita. Os valores de exemplo servem só como ponto de partida e devem ser trocados pelos seus.",
+      "Você pode exportar e excluir seus dados a qualquer momento em Minha conta."
+    ],
+    "privacyBody": [
+      "Guardamos seu e-mail, os dados da sua empresa e o que você cadastra no app, no Brasil (São Paulo).",
+      "Usamos o Cloudflare Turnstile para proteger o login contra robôs.",
+      "Registramos ações sensíveis (login, troca de senha, convites, exclusão) para a segurança da sua conta.",
+      "Você pode baixar ou apagar seus dados em Minha conta."
+    ],
+    "back": "Voltar"
   }
 }
