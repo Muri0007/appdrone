@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { computeEquipmentCosts } from "@/engine/equipment";
 import { computeProductivity } from "@/engine/productivity";
 import { computeSettingsDerived } from "@/engine/settings";
+import { computeStages } from "@/engine/stages";
 import {
   type CellValue,
   type GoldenCase,
@@ -10,7 +11,7 @@ import {
   goldenCases,
   inputOf,
 } from "@/engine/__fixtures__/golden";
-import { CELL_MAP, type Computed, TEXT_ONLY } from "@/engine/__fixtures__/cell-map";
+import { CELL_MAP, type Computed, MUST_BE_ZERO, TEXT_ONLY } from "@/engine/__fixtures__/cell-map";
 import {
   equipmentFromCells,
   jobFromCells,
@@ -35,11 +36,14 @@ function compute(c: GoldenCase): Computed {
   const settings = settingsFromCells(get);
   const equipment = equipmentFromCells(get);
   const job = jobFromCells(get);
+  const settingsDerived = computeSettingsDerived(settings);
   const equipmentCosts = computeEquipmentCosts(equipment, settings);
+  const productivity = computeProductivity(job, equipment, equipmentCosts);
   return {
-    settings: computeSettingsDerived(settings),
+    settings: settingsDerived,
     equipment: equipmentCosts,
-    productivity: computeProductivity(job, equipment, equipmentCosts),
+    productivity,
+    stages: computeStages(job, settings, settingsDerived, equipment, equipmentCosts, productivity),
   };
 }
 
@@ -86,6 +90,11 @@ describe.each(goldenCases.map((c) => [c.id, c] as const))("motor × planilha: %s
         );
     }
     expect(diffs).toEqual([]);
+  });
+
+  it("direcionador que não se aplica à linha (célula em branco na planilha) dá 0", () => {
+    const nonZero = [...MUST_BE_ZERO].filter(([, pick]) => pick(r) !== 0).map(([cell]) => cell);
+    expect(nonZero).toEqual([]);
   });
 
   it("nenhum número do motor é NaN ou infinito", () => {

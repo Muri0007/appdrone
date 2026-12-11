@@ -41,3 +41,21 @@ export const goldenCases: GoldenCase[] = goldenBase.cases.map((id) => read<Golde
 export function inputOf(c: GoldenCase): (cell: string) => CellValue {
   return (cell) => (cell in c.overrides ? c.overrides[cell] : (goldenBase.inputs[cell] ?? null));
 }
+
+interface SheetModel {
+  sheets: { name: string; cells: Record<string, { a: string; v?: CellValue }> }[];
+}
+let model: SheetModel | undefined;
+/** Texto fixo de uma célula da planilha original (reference/), para conferir rótulos e categorias. */
+export function sheetText(cell: string): string {
+  model ??= JSON.parse(
+    readFileSync(
+      fileURLToPath(new URL("../../../reference/modelo-excel.json", import.meta.url)),
+      "utf8",
+    ),
+  ) as SheetModel;
+  const i = cell.lastIndexOf("!");
+  const sheet = model.sheets.find((s) => s.name === cell.slice(0, i));
+  const found = sheet && Object.values(sheet.cells).find((c) => c.a === cell.slice(i + 1));
+  return found?.v === undefined || found.v === null ? "" : String(found.v);
+}

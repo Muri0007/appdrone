@@ -36,6 +36,13 @@
   - energia, horas e diesel do gerador, e as conferências de potência e de seleção de drones.
 
   As 75 células de 2-DURANTE (blocos 2.2 e 2.3) e as horas de mapeamento batem com a planilha nos 59 casos.
+- T3.4: `engine/stages` calcula os custos das etapas Antes (22 linhas), Durante (12) e Após (9), além de Compras.
+  - Cada linha é dividida pelo que a faz crescer: hectare, hora de campo, dia, viagem, km, fixo ou viagem extra.
+  - Cada linha recebe uma das 22 categorias de Resultado, conferida contra a coluna J da planilha.
+  - Também saem daqui a equipe e o deslocamento, a calda e os produtos, os custos de cada drone, o monitoramento,
+    o rateio dos custos fixos, o previsto da lista de compras e os totais por categoria.
+  - Todas as fórmulas de 1-ANTES, 2-DURANTE e 3-APÓS, e o previsto de Compras, batem com a planilha nos 59 casos.
+  - As células em branco das tabelas de resumo dão 0 no motor.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

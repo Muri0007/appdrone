@@ -6,14 +6,29 @@
 import type { EquipmentCosts } from "@/engine/equipment";
 import type { Productivity } from "@/engine/productivity";
 import type { SettingsDerived } from "@/engine/settings";
-import type { CellValue } from "@/engine/__fixtures__/golden";
-import { DRONE_COLUMNS, PPE_ROWS, SUPPORT_ROWS } from "@/engine/__fixtures__/from-cells";
+import {
+  AFTER_ITEMS,
+  BEFORE_ITEMS,
+  COST_DRIVERS,
+  DURING_ITEMS,
+  type StageCosts,
+  type StagesResult,
+} from "@/engine/stages";
+import { type CellValue, goldenBase } from "@/engine/__fixtures__/golden";
+import {
+  DRONE_COLUMNS,
+  PPE_ROWS,
+  PRODUCT_ROWS,
+  PURCHASE_ROWS,
+  SUPPORT_ROWS,
+} from "@/engine/__fixtures__/from-cells";
 
 /** Tudo o que o motor calcula para um caso. Cresce a cada módulo da F3. */
 export interface Computed {
   settings: SettingsDerived;
   equipment: EquipmentCosts;
   productivity: Productivity;
+  stages: StagesResult;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -122,7 +137,91 @@ map("2-DURANTE!B54", (r) =>
   r.productivity.dronesSelected ? "OK" : "ALERTA: selecione pelo menos um drone",
 );
 
-/** Células que só montam texto de documento (F6/F8) ou repetem texto digitado: ficam fora da comparação. */
+// ------------------------------------------------------------------ Tabelas de resumo das etapas
+/**
+ * Células em branco das tabelas de resumo (direcionador que não se aplica à linha): o motor tem de dar 0 nelas.
+ * Ficam fora do `CELL_MAP` porque não são fórmulas.
+ */
+export const MUST_BE_ZERO = new Map<string, CellPick>();
+const DRIVER_COLUMNS = ["C", "D", "E", "F", "G", "H", "I"] as const;
+const isFormula = (cell: string) => cell in goldenBase.labels;
+/** Uma linha da planilha por item da etapa, a partir de `firstRow`, e a linha de TOTAL logo abaixo. */
+function mapStage(
+  sheet: string,
+  firstRow: number,
+  items: readonly string[],
+  pick: (r: Computed) => StageCosts,
+) {
+  const mapOrZero = (cell: string, value: CellPick) =>
+    isFormula(cell) ? map(cell, value) : MUST_BE_ZERO.set(cell, value);
+  items.forEach((_, i) => {
+    const row = firstRow + i;
+    map(`${sheet}!B${row}`, (r) => pick(r).lines[i]!.total);
+    COST_DRIVERS.forEach((driver, k) =>
+      mapOrZero(`${sheet}!${DRIVER_COLUMNS[k]}${row}`, (r) => pick(r).lines[i]!.byDriver[driver]),
+    );
+  });
+  const totalRow = firstRow + items.length;
+  map(`${sheet}!B${totalRow}`, (r) => pick(r).total);
+  COST_DRIVERS.forEach((driver, k) =>
+    map(`${sheet}!${DRIVER_COLUMNS[k]}${totalRow}`, (r) => pick(r).byDriver[driver]),
+  );
+}
+
+// 1-ANTES: equipe, deslocamento, calda e produtos
+const travel = (r: Computed) => r.stages.travel;
+map("1-ANTES!B14", (r) => travel(r).teamSize);
+map("1-ANTES!B16", (r) => travel(r).paidHelperTravelDays);
+map("1-ANTES!B23", (r) => r.productivity.fieldDays);
+map("1-ANTES!B24", (r) => travel(r).roundTrips);
+map("1-ANTES!B25", (r) => travel(r).roadKm);
+map("1-ANTES!B26", (r) => travel(r).roadHours);
+map("1-ANTES!B27", (r) => travel(r).roundTripCost);
+map("1-ANTES!B32", (r) => travel(r).roundTripCost);
+map("1-ANTES!B33", (r) => travel(r).extraTrips);
+map("1-ANTES!B52", (r) => r.stages.sprayVolumeL);
+rowsOf(PRODUCT_ROWS).forEach((row, i) =>
+  map(`1-ANTES!E${row}`, (r) => r.stages.productCostPerHaByLine[i]!),
+);
+map("1-ANTES!B60", (r) => r.stages.productCostPerHa);
+mapStage("1-ANTES", 64, BEFORE_ITEMS, (r) => r.stages.before);
+
+// 2-DURANTE: custos de cada drone e resumo
+const DRONE_COST_ROWS = {
+  depreciation: 33,
+  capital: 34,
+  maintenance: 35,
+  insuranceReserve: 36,
+  batteryWear: 37,
+} as const;
+for (const [key, row] of Object.entries(DRONE_COST_ROWS) as [
+  keyof typeof DRONE_COST_ROWS,
+  number,
+][]) {
+  DRONE_COLUMNS.forEach((col, i) =>
+    map(`2-DURANTE!${col}${row}`, (r) => r.stages.droneCosts[i]![key]),
+  );
+  map(`2-DURANTE!E${row}`, (r) => r.stages.droneCostsTotal[key]);
+}
+mapStage("2-DURANTE", 58, DURING_ITEMS, (r) => r.stages.during);
+
+// 3-APÓS: monitoramento, custos fixos e resumo
+map("3-APÓS!B22", (r) => r.stages.monitoredAreaHa);
+map("3-APÓS!B23", (r) => r.stages.monitoringFlightHours);
+map("3-APÓS!B26", (r) => r.settings.fixedCostPerFieldHour);
+map("3-APÓS!B27", (r) => r.stages.fixedCostShare);
+mapStage("3-APÓS", 31, AFTER_ITEMS, (r) => r.stages.after);
+
+// Compras: previsto da lista e totais por categoria
+rowsOf(PURCHASE_ROWS).forEach((row, i) =>
+  map(`Compras!H${row}`, (r) => r.stages.purchases.plannedByLine[i]!),
+);
+map("Compras!H25", (r) => r.stages.purchases.plannedTotal);
+(["team_food", "farm_supplies", "drone_cleaning"] as const).forEach((category, i) => {
+  map(`Compras!C${28 + i}`, (r) => r.stages.purchases.byCategory[category].perFieldDay);
+  map(`Compras!E${28 + i}`, (r) => r.stages.purchases.byCategory[category].perJob);
+});
+
 export const TEXT_ONLY = new Map<string, string>();
 const textOnly = (cell: string, reason: string) => {
   if (TEXT_ONLY.has(cell)) throw new Error(`célula listada duas vezes: ${cell}`);
