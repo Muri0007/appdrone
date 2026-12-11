@@ -27,7 +27,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
+      - run: pnpm test:coverage
+      - name: Casos de ouro do motor em dia com a planilha
+        run: pnpm gen:golden --check
       - run: pnpm contrast
       - run: pnpm format:check
       - uses: actions/cache@v4

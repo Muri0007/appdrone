@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "target": "ES2022",
+    "sourceMap": false,
+    "plugins": []
+  },
+  "include": ["../src/engine/*.ts"],
+  "exclude": ["../src/engine/*.test.ts"]
+}

@@ -1,0 +1,85 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import { goldenBase, goldenCases } from "@/engine/__fixtures__/golden";
+import { CELL_MAP, CORRECTED, MUST_BE_ZERO, TEXT_ONLY } from "@/engine/__fixtures__/cell-map";
+import {
+  compute,
+  expectedOf,
+  HIDDEN_ERRORS,
+  isSheetError,
+  sameValue,
+} from "@/engine/__fixtures__/compare";
+
+describe("casos de ouro (planilha como oráculo)", () => {
+  const formulaCells = Object.keys(goldenBase.labels);
+
+  it("tem pelo menos 40 casos (CLAUDE.md §5, fase F3)", () => {
+    expect(goldenCases.length).toBeGreaterThanOrEqual(40);
+  });
+
+  it("o oráculo foi conferido com o próprio Excel nas 1.060 fórmulas das abas originais", () => {
+    expect(goldenBase.excelCheckedCells).toBe(1060);
+  });
+
+  it("cada caso traz o valor de toda célula de fórmula", () => {
+    for (const c of goldenCases) expect(Object.keys(c.outputs), c.id).toEqual(formulaCells);
+  });
+
+  it("só o caso de área zero tem erro de planilha (ADR-0011)", () => {
+    const withErrors = goldenCases.filter((c) => Object.values(c.outputs).some(isSheetError));
+    expect(withErrors.map((c) => c.id)).toEqual(["area-zero"]);
+  });
+
+  it("toda célula de fórmula está no mapa ou é texto de documento com motivo (ADR-0017 §4)", () => {
+    const missing = formulaCells.filter((cell) => !CELL_MAP.has(cell) && !TEXT_ONLY.has(cell));
+    expect(missing).toEqual([]);
+  });
+
+  it("o mapa só usa células de fórmula que existem, e nenhuma está nos dois mapas", () => {
+    const known = new Set(formulaCells);
+    for (const cell of [...CELL_MAP.keys(), ...TEXT_ONLY.keys()])
+      expect(known.has(cell), cell).toBe(true);
+    for (const cell of TEXT_ONLY.keys()) expect(CELL_MAP.has(cell), cell).toBe(false);
+    for (const cell of CORRECTED.keys()) expect(CELL_MAP.has(cell), cell).toBe(true);
+  });
+
+  it("cada correção do ADR-0018 aparece em algum caso (senão o teste não a cobre)", () => {
+    const changed = new Set<string>();
+    for (const c of goldenCases)
+      for (const [cell, { adr }] of CORRECTED)
+        if (!sameValue(expectedOf(c, cell), c.outputs[cell]!)) changed.add(adr);
+    expect([...changed].sort()).toEqual(["ADR-0018 §1", "ADR-0018 §2"]);
+  });
+});
+
+describe.each(goldenCases.map((c) => [c.id, c] as const))("motor × planilha: %s", (_, c) => {
+  const r = compute(c);
+
+  it("toda célula mapeada bate com a planilha (tolerância 1e-9)", () => {
+    const diffs: string[] = [];
+    for (const [cell, pick] of CELL_MAP) {
+      const expected = expectedOf(c, cell);
+      // Erro de propósito da planilha (área 0): o produto bloqueia a entrada.
+      if (isSheetError(expected) || HIDDEN_ERRORS[c.id]?.(cell)) continue;
+      const actual = pick(r);
+      if (!sameValue(actual, expected))
+        diffs.push(
+          `${cell} (${goldenBase.labels[cell]}): motor ${String(actual)} × planilha ${String(expected)}`,
+        );
+    }
+    expect(diffs).toEqual([]);
+  });
+
+  it("direcionador que não se aplica à linha (célula em branco na planilha) dá 0", () => {
+    const nonZero = [...MUST_BE_ZERO].filter(([, pick]) => pick(r) !== 0).map(([cell]) => cell);
+    expect(nonZero).toEqual([]);
+  });
+
+  it("nenhum número do motor é NaN ou infinito", () => {
+    const bad = [...CELL_MAP].filter(([, pick]) => {
+      const v = pick(r);
+      return typeof v === "number" && !Number.isFinite(v);
+    });
+    expect(bad.map(([cell]) => cell)).toEqual([]);
+  });
+});

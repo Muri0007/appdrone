@@ -1,6 +1,138 @@
 # Changelog
 
 ## [Não lançado]
+### F3 – Motor de cálculo (em andamento)
+- Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
+- T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
+  - o caso padrão;
+  - 16 combinações por pares das opções;
+  - 4 extremos de área, distância e vento;
+  - 24 sorteios com semente fixa;
+  - 5 bordas: tanque limita, abaixo da margem, divisor mínimo, zero baterias, sem drone;
+  - 8 de previsto × realizado;
+  - a área zero.
+
+  Os casos guardam o valor de todas as 1.458 fórmulas. Antes de gravar, o gerador confere que o caso padrão bate com o próprio Excel (1.060 células).
+  O CI roda `pnpm gen:golden --check`, e o lint impede o motor de ler disco ou importar os casos de ouro.
+- T3.1: entradas do motor:
+  - tipos em `src/engine/types.ts`: Parâmetros, Equipamentos, serviço (Antes/Durante/Após/Compras), Cenários e
+    fechamento (diário, dados do app, imprevistos);
+  - schemas Zod em `src/domain/calc`: unidade, limites (RISCOS-CALCULO §B), marca de exemplo e de premissa;
+  - valores de exemplo iguais aos da planilha;
+  - rótulos e ajuda de cada campo herdados das notas da planilha (`calcFields`), sem citar Hilux nem T70P;
+  - códigos de erro com texto (`calcErrors`).
+
+  Os testes conferem o seguinte:
+  - os schemas produzem exatamente os tipos do motor;
+  - os 59 casos de ouro passam, menos os 3 que o produto bloqueia de propósito (área 0, nenhum drone, zero baterias).
+- T3.2: `engine/equipment` e `engine/settings`: custo por hora de cada drone, bateria por ciclo, energia por sortie,
+  gerador por hora, veículo por km, drone de mapeamento por hora, EPIs por pessoa/dia e apoio por dia de campo,
+  além do rateio do custo fixo e das deduções do preço. As 99 células de Parâmetros e Equipamentos batem com a planilha
+  nos 59 casos de ouro. O teste de ouro agora compara célula a célula, conforme o mapa `__fixtures__/cell-map.ts`.
+- T3.3: `engine/productivity`: o motor agora calcula:
+  - por drone: tanque × bateria, sorties por hora, gargalo de recarga e produtividade de campo;
+  - a divisão da área entre os drones, proporcional à produtividade de cada um;
+  - horas de campo com paradas por clima e dias de campo (`ROUNDUP` com a mesma tolerância da planilha);
+  - energia, horas e diesel do gerador, e as conferências de potência e de seleção de drones.
+
+  As 75 células de 2-DURANTE (blocos 2.2 e 2.3) e as horas de mapeamento batem com a planilha nos 59 casos.
+- T3.4: `engine/stages` calcula os custos das etapas Antes (22 linhas), Durante (12) e Após (9), além de Compras.
+  - Cada linha é dividida pelo que a faz crescer: hectare, hora de campo, dia, viagem, km, fixo ou viagem extra.
+  - Cada linha recebe uma das 22 categorias de Resultado, conferida contra a coluna J da planilha.
+  - Também saem daqui a equipe e o deslocamento, a calda e os produtos, os custos de cada drone, o monitoramento,
+    o rateio dos custos fixos, o previsto da lista de compras e os totais por categoria.
+  - Todas as fórmulas de 1-ANTES, 2-DURANTE e 3-APÓS, e o previsto de Compras, batem com a planilha nos 59 casos.
+  - As células em branco das tabelas de resumo dão 0 no motor.
+- T3.5: `engine/pricing` calcula a aba Resultado.
+  - Preço: custo direto, contingência, preço mínimo e sugerido "por dentro" (divisor mínimo de 5%), por ha, por hora
+    de voo e por hora de campo.
+  - Preço adotado: o sugerido arredondado para cima quando o preço de mercado é 0 (ADR-0010).
+  - Ganho do piloto nas três bases e lucro do dono.
+  - Situação: prejuízo, abaixo da margem ou OK, com a folga de 0,01 ponto da planilha.
+  - Pagamento por pessoa, indicadores e as 22 categorias com a conferência de centavos.
+  - Totais por direcionador, que alimentam os Cenários.
+  - Também calcula as frações do preço que estão em Parâmetros (B18, B56 a B58).
+
+  Resultado e Parâmetros batem inteiros com a planilha nos 59 casos.
+- Correção no mapa de ouro: o comentário de `TEXT_ONLY` tinha sumido numa edição da T3.4 (sem efeito nos testes).
+- T3.6: `engine/scenarios` calcula a aba Cenários.
+  - Cenário personalizado e teste de integridade (o motor de cenários refaz o custo direto).
+  - Três grades: área × distância, vento × margem e área × preço de mercado.
+  - As 178 células batem com a planilha nos 59 casos, com duas correções aprovadas pelo dono (ADR-0018):
+    - na grade de preço de mercado com a base "Lucro", o prejuízo é todo do dono, como no Resultado;
+    - o lucro do cenário personalizado é o lucro real quando o divisor do preço bate no piso de 5%.
+  - Sem base (área 0 ou zero horas de campo), as taxas dão 0 em vez de erro.
+- T3.7 (1/2): `engine/closing` calcula o fechamento do serviço.
+  - Diário de campo e Imprevistos (por categoria e sem categoria).
+  - Dados do app: calda e produto por aplicação, médias que ignoram campos vazios, vento máximo e conferência dos
+    hectares com o diário.
+  - Realizado de Compras e Previsto × Realizado:
+    - fatores reais;
+    - operação;
+    - as 22 categorias reescalonadas pelos fatores ou pelo valor real digitado;
+    - imprevistos, folga da contingência e resultado financeiro real;
+    - custo de um dia a mais.
+  - As 457 células de fechamento batem com a planilha nos 59 casos.
+- T3.7 (2/2): `engine/documents` calcula os números da proposta (Orçamento) e do Relatório final.
+  - O realizado vem do app, e na falta dele do diário.
+  - Também calcula hectares por hora de voo, as aplicações visíveis e os dias a mais.
+  - O Relatório interno mostra os números do fechamento.
+  - Com isso, todas as 1.458 células de fórmula da planilha estão cobertas:
+    - 1.358 batem com o motor nos 59 casos;
+    - 100 só montam texto de documento (F6/F8) e estão listadas uma a uma, com o motivo.
+
+    Um teste novo falha se alguma célula ficar de fora.
+- `computeJob` em `engine/index.ts`: calcula o serviço inteiro numa chamada.
+  - Cenários e fechamento são opcionais.
+  - Os testes de ouro passam a usar essa função.
+- T3.9: 10 testes de propriedade com fast-check, cada um com 200 entradas sorteadas dentro dos limites do formulário (um teste em `src/domain/calc` confere que elas passam nos schemas). O que eles garantem:
+  - nenhum número sai NaN ou infinito;
+  - a mesma entrada dá sempre o mesmo resultado;
+  - categorias, direcionadores e cenários refazem o custo direto;
+  - a receita fecha em deduções + custo + piloto + lucro do dono;
+  - o preço sugerido cobre o custo;
+  - os dias de campo cobrem as horas;
+  - a área dividida entre os drones soma a área do serviço;
+  - mais área ou mais distância nunca baixam o custo;
+  - um fechamento sem dados reais repete o previsto;
+  - o cenário personalizado com os dados do serviço dá o preço do Resultado.
+- O CI roda os testes com cobertura e falha se o motor (`src/engine`) ficar abaixo de 95%.
+- T3.10: `explainCosts` ("Por que este valor?") dá a receita de cada uma das 43 linhas de custo em dados.
+  - Cada linha é uma soma de parcelas, e cada parcela é um produto de fatores (valor, unidade e o que é).
+  - Quando uma opção do serviço zera a linha, a explicação diz qual opção foi.
+  - O texto fica em `messages/pt-BR.json` (`calcExplain` e 8 unidades novas).
+  - Um teste confere, nos 59 casos de ouro e em 200 entradas sorteadas, que as parcelas refazem o total de cada linha.
+  - Outro teste monta o texto do caso padrão em `src/domain/calc/__snapshots__/explicacao-caso-padrao.md`, para revisão.
+- T3.11: motor na versão **1.0.0**.
+  - Tempo do cálculo completo (cenários e fechamento):
+
+    | Onde | Caso padrão | Caso máximo |
+    | --- | --- | --- |
+    | Node | 0,2 ms | 0,4 ms |
+    | Edge | 0,2 ms | 0,4 ms |
+    | Edge com a CPU 6× mais lenta (celular fraco) | 1,4 ms | 2,9 ms |
+
+    O caso máximo tem 3 drones e todas as listas no limite do formulário. O pior lote medido foi 3,1 ms, abaixo do limite de 5 ms.
+  - `pnpm bench:engine` refaz a medição.
+  - No CI, um teste falha se o cálculo passar de 5 ms.
+  - Regra de versão, escrita no `engine/index.ts`:
+    - MAJOR: muda um valor calculado;
+    - MINOR: saída nova;
+    - PATCH: mesmos resultados.
+  - Um teste guarda a impressão digital dos resultados dos 59 casos de ouro para cada versão. Ele falha se um resultado mudar sem a versão subir.
+- T3.12: `docs/MOTOR.md` explica o motor:
+  - funções com o nome em português;
+  - ordem do cálculo;
+  - regras herdadas da planilha;
+  - as 3 diferenças do ADR-0018;
+  - o que cada um dos 70 `IFERROR` vira;
+  - testes e desempenho;
+  - como mudar uma regra.
+- T3.12: dois documentos gerados e conferidos pelo CI:
+  - `docs/motor/relatorio-ouro.md`: 79.993 comparações nos 59 casos, todas batendo, com diferença máxima de 2,2e-16;
+  - `docs/motor/mapa-celulas.md`: cada uma das 1.458 células de fórmula, com o valor do motor ou o motivo de ficar fora.
+- As regras de comparação dos testes de ouro foram para `__fixtures__/compare.ts`, compartilhadas com o relatório.
+
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
 - T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,

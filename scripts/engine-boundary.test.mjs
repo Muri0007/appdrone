@@ -8,7 +8,8 @@ const lint = async (code, filePath = "src/engine/x.ts") => {
   return result.messages.map((m) => m.ruleId);
 };
 
-describe("fronteira do motor (ADR-0002)", () => {
+// A primeira chamada carrega o ESLint e as regras de tipo: com a máquina ocupada pelos outros testes, passa de 5 s.
+describe("fronteira do motor (ADR-0002)", { timeout: 30_000 }, () => {
   it("proíbe importar react dentro de src/engine", async () => {
     expect(await lint('import { useState } from "react";\nexport const a = useState;\n')).toContain(
       "no-restricted-imports",
