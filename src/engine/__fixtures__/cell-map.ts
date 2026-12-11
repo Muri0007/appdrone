@@ -3,6 +3,12 @@
  * Cada célula de fórmula ou está aqui, ou em `TEXT_ONLY` (montagem de texto dos documentos, F6/F8), com o motivo.
  * Só para testes.
  */
+import {
+  type Closing,
+  EXTRA_CATEGORY_ORDER,
+  FINANCIAL_KEYS,
+  OPERATION_KEYS,
+} from "@/engine/closing";
 import type { EquipmentCosts } from "@/engine/equipment";
 import type { Pricing } from "@/engine/pricing";
 import type { Productivity } from "@/engine/productivity";
@@ -18,6 +24,7 @@ import {
 } from "@/engine/stages";
 import { type CellValue, goldenBase } from "@/engine/__fixtures__/golden";
 import {
+  APPLICATION_ROWS,
   DRONE_COLUMNS,
   PPE_ROWS,
   PRODUCT_ROWS,
@@ -33,6 +40,7 @@ export interface Computed {
   stages: StagesResult;
   pricing: Pricing;
   scenarios: Scenarios;
+  closing: Closing;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -327,6 +335,149 @@ function mapGrid(
 mapGrid(24, 8, 5, (r) => ce(r).areaDistance);
 mapGrid(36, 7, 6, (r) => ce(r).weatherMargin);
 mapGrid(47, 8, 5, (r) => ce(r).marketPrice);
+
+// ------------------------------------------------------------------ Fechamento: Diário, Imprevistos, Dados do app
+const cl = (r: Computed) => r.closing;
+(
+  [
+    ["C", "fieldDays"],
+    ["D", "travelDays"],
+    ["E", "hectares"],
+    ["F", "sprayFlightHours"],
+    ["G", "mappingFlightHours"],
+    ["H", "crewHours"],
+    ["I", "batteryCycles"],
+    ["J", "generatorDieselL"],
+    ["K", "vehicleDieselL"],
+    ["L", "km"],
+  ] as const
+).forEach(([col, key]) => map(`Diário de campo!${col}26`, (r) => cl(r).fieldLog[key]));
+EXTRA_CATEGORY_ORDER.forEach((category, i) =>
+  map(`Imprevistos!C${6 + i}`, (r) => cl(r).extras.byCategory[category]),
+);
+map("Imprevistos!C13", (r) => cl(r).extras.total);
+const app = (r: Computed) => cl(r).applications;
+rowsOf(APPLICATION_ROWS).forEach((row, i) => {
+  map(`Dados do app!H${row}`, (r) => app(r).sprayVolumeLByLine[i]!);
+  map(`Dados do app!I${row}`, (r) => app(r).productUsedByLine[i]!);
+});
+const APP_TOTALS = {
+  F21: (a) => a.averageSprayRateLHa,
+  G21: (a) => a.areaHa,
+  H21: (a) => a.sprayVolumeL,
+  J21: (a) => a.flights,
+  K21: (a) => a.flightHours,
+  L21: (a) => a.averageHeightM,
+  M21: (a) => a.averageSpeedMs,
+  N21: (a) => a.averageSwathM,
+  O21: (a) => a.averageTemperatureC,
+  P21: (a) => a.averageHumidityPct,
+  Q21: (a) => a.maxWindKmh,
+  G24: (a) => a.areaHa,
+  G25: (a) => a.logAreaHa,
+  G26: (a) => a.areaDifferenceHa,
+  A27: (a) =>
+    ({
+      missing: "Preencha esta aba e o Diário de campo para comparar os hectares.",
+      mismatch:
+        "ALERTA: os hectares do app e do diário não batem – confira antes de fechar o relatório",
+      ok: "OK: hectares do app e do diário conferem",
+    })[a.areaCheck],
+} satisfies Record<string, (a: Closing["applications"]) => CellValue>;
+for (const [cell, pick] of Object.entries(APP_TOTALS))
+  map(`Dados do app!${cell}`, (r) => pick(app(r)));
+
+// ------------------------------------------------------------------ Fechamento: realizado de Compras
+const pu = (r: Computed) => cl(r).purchases;
+rowsOf(PURCHASE_ROWS).forEach((row, i) =>
+  map(`Compras!J${row}`, (r) => pu(r).differenceByLine[i]!),
+);
+map("Compras!I25", (r) => pu(r).actualTotal);
+map("Compras!J25", (r) => pu(r).totalDifference);
+(["team_food", "farm_supplies", "drone_cleaning"] as const).forEach((category, i) =>
+  map(`Compras!G${28 + i}`, (r) => pu(r).actualByCategory[category]),
+);
+map("Compras!B35", (r) => pu(r).vehicleDiesel.plannedLiters);
+map("Compras!H35", (r) => pu(r).vehicleDiesel.planned);
+map("Compras!J35", (r) => pu(r).vehicleDiesel.difference);
+map("Compras!B36", (r) => pu(r).generatorDiesel.plannedLiters);
+map("Compras!H36", (r) => pu(r).generatorDiesel.planned);
+map("Compras!J36", (r) => pu(r).generatorDiesel.difference);
+map("Compras!H37", (r) => pu(r).ppe.planned);
+map("Compras!J37", (r) => pu(r).ppe.difference);
+map("Compras!B38", (r) => pu(r).waterProducts.plannedSprayM3);
+map("Compras!H38", (r) => pu(r).waterProducts.planned);
+map("Compras!J38", (r) => pu(r).waterProducts.difference);
+
+// ------------------------------------------------------------------ Previsto x Realizado
+const PR = "Previsto x Realizado";
+map(`${PR}!B7`, (r) =>
+  cl(r).fieldLogFilled
+    ? `Diário preenchido: ${cl(r).fieldLog.fieldDays} dia(s) de campo`
+    : "Diário vazio: o realizado usa os dados previstos",
+);
+(
+  [
+    "areaHa",
+    "fieldDays",
+    "travelDays",
+    "fieldHours",
+    "haFactor",
+    "hourFactor",
+    "dayFactor",
+    "tripFactor",
+  ] as const
+).forEach((key, i) => map(`${PR}!B${11 + i}`, (r) => cl(r).factors[key]));
+const mapComparison = (
+  row: number,
+  pick: (r: Computed) => {
+    planned: number;
+    actual: number;
+    difference: number | null;
+    changePct?: number | null;
+  },
+  withPct = true,
+) => {
+  map(`${PR}!B${row}`, (r) => pick(r).planned);
+  map(`${PR}!C${row}`, (r) => pick(r).actual);
+  map(`${PR}!D${row}`, (r) => pick(r).difference);
+  if (withPct) map(`${PR}!E${row}`, (r) => pick(r).changePct ?? null);
+};
+OPERATION_KEYS.forEach((key, i) => mapComparison(22 + i, (r) => cl(r).operation[key]));
+for (let i = 0; i < 22; i++) {
+  mapComparison(35 + i, (r) => cl(r).categories[i]!);
+  COST_DRIVERS.forEach((driver, k) =>
+    map(
+      `${PR}!${["G", "H", "I", "J", "K", "L", "M"][k]}${35 + i}`,
+      (r) => cl(r).categories[i]!.plannedByDriver[driver],
+    ),
+  );
+}
+mapComparison(57, (r) => cl(r).directCost);
+for (let i = 0; i < 8; i++) {
+  map(`${PR}!C${59 + i}`, (r) => cl(r).extrasByCategory[i]!.actual);
+  map(`${PR}!D${59 + i}`, (r) => cl(r).extrasByCategory[i]!.difference);
+}
+mapComparison(67, (r) => cl(r).extrasTotal, false);
+map(`${PR}!B68`, (r) => cl(r).contingency);
+mapComparison(69, (r) => cl(r).totalCost);
+map(`${PR}!B70`, (r) => cl(r).contingencySlack);
+map(`${PR}!B71`, (r) => cl(r).actualTotalCost);
+FINANCIAL_KEYS.forEach((key, i) =>
+  mapComparison(75 + i, (r) => cl(r).financial[key], key !== "ownerMarginPct"),
+);
+map(
+  `${PR}!B84`,
+  (r) =>
+    ({
+      loss: "ALERTA: PREJUÍZO",
+      below_target: "ALERTA: margem abaixo da desejada",
+      ok: "OK: margem desejada atingida",
+    })[cl(r).status],
+);
+map(`${PR}!B87`, (r) => cl(r).extraDayCost);
+map(`${PR}!B88`, (r) => cl(r).extraDays);
+map(`${PR}!B89`, (r) => cl(r).extraDaysCost);
 
 /**
  * ADR-0018: células em que o motor corrige a planilha de propósito. O valor esperado é refeito a partir das outras

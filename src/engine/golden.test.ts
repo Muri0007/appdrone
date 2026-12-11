@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { computeClosing } from "@/engine/closing";
 import { computeEquipmentCosts } from "@/engine/equipment";
 import { computePricing } from "@/engine/pricing";
 import { computeProductivity } from "@/engine/productivity";
@@ -21,6 +22,7 @@ import {
   TEXT_ONLY,
 } from "@/engine/__fixtures__/cell-map";
 import {
+  closingFromCells,
   equipmentFromCells,
   jobFromCells,
   scenariosFromCells,
@@ -73,6 +75,16 @@ function compute(c: GoldenCase): Computed {
     pricing,
     scenarios: computeScenarios(
       scenariosFromCells(get),
+      job,
+      settings,
+      settingsDerived,
+      equipmentCosts,
+      productivity,
+      stages,
+      pricing,
+    ),
+    closing: computeClosing(
+      closingFromCells(get),
       job,
       settings,
       settingsDerived,

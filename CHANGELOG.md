@@ -62,6 +62,17 @@
     - na grade de preço de mercado com a base "Lucro", o prejuízo é todo do dono, como no Resultado;
     - o lucro do cenário personalizado é o lucro real quando o divisor do preço bate no piso de 5%.
   - Sem base (área 0 ou zero horas de campo), as taxas dão 0 em vez de erro.
+- T3.7 (1/2): `engine/closing` calcula o fechamento do serviço.
+  - Diário de campo e Imprevistos (por categoria e sem categoria).
+  - Dados do app: calda e produto por aplicação, médias que ignoram campos vazios, vento máximo e conferência dos
+    hectares com o diário.
+  - Realizado de Compras e Previsto × Realizado:
+    - fatores reais;
+    - operação;
+    - as 22 categorias reescalonadas pelos fatores ou pelo valor real digitado;
+    - imprevistos, folga da contingência e resultado financeiro real;
+    - custo de um dia a mais.
+  - As 457 células de fechamento batem com a planilha nos 59 casos.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
