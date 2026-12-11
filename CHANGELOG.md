@@ -29,6 +29,13 @@
   gerador por hora, veículo por km, drone de mapeamento por hora, EPIs por pessoa/dia e apoio por dia de campo,
   além do rateio do custo fixo e das deduções do preço. As 99 células de Parâmetros e Equipamentos batem com a planilha
   nos 59 casos de ouro. O teste de ouro agora compara célula a célula, conforme o mapa `__fixtures__/cell-map.ts`.
+- T3.3: `engine/productivity`: o motor agora calcula:
+  - por drone: tanque × bateria, sorties por hora, gargalo de recarga e produtividade de campo;
+  - a divisão da área entre os drones, proporcional à produtividade de cada um;
+  - horas de campo com paradas por clima e dias de campo (`ROUNDUP` com a mesma tolerância da planilha);
+  - energia, horas e diesel do gerador, e as conferências de potência e de seleção de drones.
+
+  As 75 células de 2-DURANTE (blocos 2.2 e 2.3) e as horas de mapeamento batem com a planilha nos 59 casos.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

@@ -4,6 +4,7 @@
  * Só para testes.
  */
 import type { EquipmentCosts } from "@/engine/equipment";
+import type { Productivity } from "@/engine/productivity";
 import type { SettingsDerived } from "@/engine/settings";
 import type { CellValue } from "@/engine/__fixtures__/golden";
 import { DRONE_COLUMNS, PPE_ROWS, SUPPORT_ROWS } from "@/engine/__fixtures__/from-cells";
@@ -12,6 +13,7 @@ import { DRONE_COLUMNS, PPE_ROWS, SUPPORT_ROWS } from "@/engine/__fixtures__/fro
 export interface Computed {
   settings: SettingsDerived;
   equipment: EquipmentCosts;
+  productivity: Productivity;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -65,5 +67,67 @@ rowsOf(SUPPORT_ROWS).forEach((row, i) =>
 );
 map("Equipamentos!B130", (r) => r.equipment.supportDailyCost);
 
+// ------------------------------------------------------------------ 1-ANTES (horas de mapeamento)
+map("1-ANTES!B46", (r) => r.productivity.mappingFlightHours);
+
+// ------------------------------------------------------------------ 2-DURANTE: produtividade e tempo de campo
+const LIMIT_TEXT = { tank: "Tanque", battery: "Bateria" } as const;
+const POWER_TEXT = {
+  grid_only: "Rede (sem gerador)",
+  ok: "OK",
+  chargers_exceed_generator: "ALERTA: carregadores pedem mais que o gerador",
+} as const;
+DRONE_COLUMNS.forEach((col, i) => {
+  const d = (r: Computed) => r.productivity.drones[i]!;
+  map(`2-DURANTE!${col}13`, (r) => d(r).haPerTank);
+  map(`2-DURANTE!${col}14`, (r) => d(r).theoreticalHaPerHour);
+  map(`2-DURANTE!${col}15`, (r) => d(r).effectiveHaPerHour);
+  map(`2-DURANTE!${col}16`, (r) => d(r).tankFlightMin);
+  map(`2-DURANTE!${col}17`, (r) => d(r).sortieFlightMin);
+  map(`2-DURANTE!${col}18`, (r) => LIMIT_TEXT[d(r).limitedBy]);
+  map(`2-DURANTE!${col}19`, (r) => d(r).haPerSortie);
+  map(`2-DURANTE!${col}20`, (r) => d(r).cycleMin);
+  map(`2-DURANTE!${col}21`, (r) => d(r).demandedSortiesPerHour);
+  map(`2-DURANTE!${col}22`, (r) => d(r).rechargeSortiesPerHour);
+  map(`2-DURANTE!${col}23`, (r) => d(r).sortiesPerHour);
+  map(`2-DURANTE!${col}24`, (r) => (d(r).rechargeBottleneck ? "ALERTA: RECARGA" : "Operação"));
+  map(`2-DURANTE!${col}25`, (r) => d(r).haPerFieldHour);
+  map(`2-DURANTE!${col}27`, (r) => d(r).areaHa);
+  map(`2-DURANTE!${col}28`, (r) => d(r).sorties);
+  map(`2-DURANTE!${col}29`, (r) => d(r).flightHours);
+  map(`2-DURANTE!${col}30`, (r) => d(r).rechargeEnergyKwh);
+  map(`2-DURANTE!${col}31`, (r) => d(r).chargerPowerKw);
+});
+map("2-DURANTE!E25", (r) => r.productivity.haPerFieldHour);
+map("2-DURANTE!E27", (r) => r.productivity.dronesAreaHa);
+map("2-DURANTE!E28", (r) => r.productivity.sorties);
+map("2-DURANTE!E29", (r) => r.productivity.flightHours);
+map("2-DURANTE!E30", (r) => r.productivity.rechargeEnergyKwh);
+map("2-DURANTE!E31", (r) => r.productivity.chargerPowerKw);
+map("2-DURANTE!B40", (r) => r.productivity.fieldHoursPerHa);
+map("2-DURANTE!B41", (r) => r.productivity.mappingFlightHours);
+map("2-DURANTE!B42", (r) => r.productivity.goodWeatherFieldHours);
+map("2-DURANTE!B43", (r) => r.productivity.fieldHours);
+map("2-DURANTE!B44", (r) => r.productivity.weatherStopHours);
+map("2-DURANTE!B45", (r) => r.productivity.fieldDays);
+map("2-DURANTE!B46", (r) => r.productivity.haPerDay);
+map("2-DURANTE!B47", (r) => r.productivity.workdayHours);
+map("2-DURANTE!B48", (r) => r.productivity.rechargeEnergyKwh);
+map("2-DURANTE!B49", (r) => r.productivity.generatorEnergyKwh);
+map("2-DURANTE!B50", (r) => r.productivity.gridEnergyKwh);
+map("2-DURANTE!B51", (r) => r.productivity.generatorHours);
+map("2-DURANTE!B52", (r) => r.productivity.generatorDieselL);
+map("2-DURANTE!B53", (r) => POWER_TEXT[r.productivity.powerCheck]);
+map("2-DURANTE!B54", (r) =>
+  r.productivity.dronesSelected ? "OK" : "ALERTA: selecione pelo menos um drone",
+);
+
 /** Células que só montam texto de documento (F6/F8) ou repetem texto digitado: ficam fora da comparação. */
 export const TEXT_ONLY = new Map<string, string>();
+const textOnly = (cell: string, reason: string) => {
+  if (TEXT_ONLY.has(cell)) throw new Error(`célula listada duas vezes: ${cell}`);
+  TEXT_ONLY.set(cell, reason);
+};
+DRONE_COLUMNS.forEach((col) =>
+  textOnly(`2-DURANTE!${col}12`, "repete o nome do drone digitado em Equipamentos"),
+);

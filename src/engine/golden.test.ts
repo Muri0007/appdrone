@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { computeEquipmentCosts } from "@/engine/equipment";
+import { computeProductivity } from "@/engine/productivity";
 import { computeSettingsDerived } from "@/engine/settings";
 import {
   type CellValue,
@@ -10,7 +11,11 @@ import {
   inputOf,
 } from "@/engine/__fixtures__/golden";
 import { CELL_MAP, type Computed, TEXT_ONLY } from "@/engine/__fixtures__/cell-map";
-import { equipmentFromCells, settingsFromCells } from "@/engine/__fixtures__/from-cells";
+import {
+  equipmentFromCells,
+  jobFromCells,
+  settingsFromCells,
+} from "@/engine/__fixtures__/from-cells";
 
 /** Tolerância da comparação (ADR-0017): relativa 1e-9, com piso 1 para valores perto de zero. */
 function sameValue(actual: CellValue, expected: CellValue): boolean {
@@ -29,9 +34,12 @@ function compute(c: GoldenCase): Computed {
   const get = inputOf(c);
   const settings = settingsFromCells(get);
   const equipment = equipmentFromCells(get);
+  const job = jobFromCells(get);
+  const equipmentCosts = computeEquipmentCosts(equipment, settings);
   return {
     settings: computeSettingsDerived(settings),
-    equipment: computeEquipmentCosts(equipment, settings),
+    equipment: equipmentCosts,
+    productivity: computeProductivity(job, equipment, equipmentCosts),
   };
 }
 
