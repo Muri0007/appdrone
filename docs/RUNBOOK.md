@@ -48,6 +48,8 @@ pnpm test           # Vitest
 pnpm contrast       # contraste WCAG dos pares de cor; gera docs/CONTRASTE.md
 pnpm format:check   # Prettier
 pnpm build          # build de produção
+pnpm db:test        # testes de RLS e regras do banco (pgTAP); precisa de `pnpm db:start`
+pnpm e2e            # testes ponta a ponta (Playwright, Edge instalado); precisa do banco local; reaproveita `pnpm dev`
 pnpm check          # lint + typecheck + test + contrast
 ```
 O gancho `pre-commit` (Husky + lint-staged) roda ESLint e Prettier nos arquivos alterados.

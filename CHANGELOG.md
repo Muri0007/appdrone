@@ -43,6 +43,10 @@
   convidado ou aceitado convite não conseguia excluir a conta.
 - Correção: o aviso de erro dos formulários, vazio, abria um vão acima do primeiro campo em todas as telas.
 - Correção: não havia como sair da conta dentro do app. Agora há "Sair da conta" no fim de Mais e "Sair deste aparelho" em Minha conta.
+- T2.10: testes ponta a ponta com Playwright (`pnpm e2e`): jornada completa de conta nova (cadastro → confirmação pelo
+  e-mail no Mailpit → onboarding → sair → entrar → recuperar senha → senha antiga recusada, nova aceita), rotas do app
+  exigem login, e isolamento entre empresas visto de fora (cookie de empresa adulterado no app; leitura, alteração e
+  inserção na empresa da outra conta pela API). Rodam no job "RLS e E2E" do CI com build de produção.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".
