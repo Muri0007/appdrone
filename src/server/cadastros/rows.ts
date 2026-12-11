@@ -11,7 +11,9 @@ export type EquipmentTable =
   | "mapping_drones"
   | "ppe_items"
   | "support_gear";
-export type SoftTable = Exclude<EquipmentTable, "batteries">;
+/** Todas as tabelas dos cadastros que usam estas funções (clientes e propriedades também têm `updated_at` e `deleted_at`). */
+export type CadastroTable = EquipmentTable | "clients" | "properties";
+export type SoftTable = Exclude<CadastroTable, "batteries">;
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 type DbError = { code?: string; hint?: string | null; message?: string };
@@ -22,7 +24,7 @@ export type Row = Record<string, unknown>;
  * tipado do Supabase não aceita um nome de tabela dinâmico. O nome vem sempre da lista fechada acima e as colunas dos
  * payloads vêm de `toRow` (src/domain/cadastros/equipment-rows.ts); os testes pgTAP e os E2E cobrem as gravações.
  */
-const from = (db: Db, table: EquipmentTable) => db.from(table as "drones");
+const from = (db: Db, table: CadastroTable) => db.from(table as "drones");
 
 /** Código de erro da tela para um erro do banco. */
 export function errorCodeOf(error: DbError): CadastroErrorCode {
@@ -39,7 +41,7 @@ export type SaveOutcome =
 /** Grava só se ninguém mudou a linha desde que a tela a leu (`updated_at` igual); senão devolve "conflict". */
 export async function updateVersioned(
   db: Db,
-  table: EquipmentTable,
+  table: CadastroTable,
   orgId: string,
   id: string,
   payload: Row,
@@ -65,7 +67,7 @@ export async function updateVersioned(
   return { ok: true, id: data[0].id, updatedAt: data[0].updated_at };
 }
 
-export async function insertRow(db: Db, table: EquipmentTable, payload: Row): Promise<SaveOutcome> {
+export async function insertRow(db: Db, table: CadastroTable, payload: Row): Promise<SaveOutcome> {
   const { data, error } = await from(db, table)
     .insert(payload as never)
     .select("id, updated_at")

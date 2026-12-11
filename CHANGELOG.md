@@ -51,6 +51,15 @@
   - só titular e administrador editam; membro só vê;
   - o drone de exemplo dá R$ 320,00 por hora e a bateria R$ 11,67 por ciclo, iguais à planilha (teste E2E);
   - teste do banco (070) não depende mais de linhas de outras empresas no registro de auditoria.
+- T4.5: Clientes e propriedades em `/clientes` e `/clientes/[id]`:
+  - lista com busca no servidor, sem diferença de acento e de maiúscula, por nome ou cidade ("joao" acha "João");
+    estados "nenhum cliente ainda" e "nenhum cliente com “busca”" (com "Cadastrar “busca”" já com o nome);
+  - cadastrar cliente só com o nome (telefone, e-mail, CPF/CNPJ, cidade/UF e observações são opcionais; CPF/CNPJ e e-mail
+    validados); editar, remover com desfazer por 10 s; telefone e e-mail viram links de ligar e escrever;
+  - propriedades dentro do cliente: nome, município e UF (já vêm do cliente), área, coordenadas opcionais com "Usar minha
+    localização" (GPS do aparelho, sem serviço externo) e "Ver no mapa" por link `geo:`;
+  - qualquer membro cadastra e edita (decisão 9); a RLS já garantia isso no banco;
+  - a coluna "Último serviço" da lista fica para a F5, quando houver serviço para mostrar.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

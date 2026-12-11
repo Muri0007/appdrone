@@ -33,7 +33,6 @@ type FieldProps = {
   unit?: string;
   /** Ajuda curta (herdada da coluna D da planilha). */
   help?: string;
-  /** Valor de exemplo ainda não confirmado pelo usuário. */
   /** `true` = valor de exemplo; `"toConfirm"` = vem do site do fabricante e ainda não foi confirmado. */
   example?: boolean | "toConfirm";
   /** Com `example`: mostra "Manter este valor" (a pessoa confirma que o exemplo é o valor dela). */
@@ -119,6 +118,25 @@ export function TextField({ invalid, disabled, className, ...props }: TextFieldP
   return (
     <div className={cn(fieldSurface({ invalid, disabled }), className)}>
       <input disabled={disabled} className={fieldControlClass} {...props} />
+    </div>
+  );
+}
+
+type TextAreaProps = Omit<React.ComponentProps<"textarea">, "className"> & {
+  invalid?: boolean;
+  className?: string;
+};
+
+/** Texto de várias linhas (observações), com a mesma superfície dos outros campos. */
+export function TextArea({ invalid, disabled, className, rows = 3, ...props }: TextAreaProps) {
+  return (
+    <div className={cn(fieldSurface({ invalid, disabled }), "items-start", className)}>
+      <textarea
+        rows={rows}
+        disabled={disabled}
+        className={cn(fieldControlClass, "resize-y")}
+        {...props}
+      />
     </div>
   );
 }
