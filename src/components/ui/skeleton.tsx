@@ -1,13 +1,7 @@
 import { cn } from "cn";
+import type * as React from "react";
 
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("rounded-md bg-muted animate-pulse", className)}
-      {...props}
-    />
-  );
+/** Bloco de carregamento com a forma do conteúdo. Sem brilho animado (DESIGN §6). */
+export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+  return <div aria-hidden className={cn("rounded-app bg-brand-50", className)} {...props} />;
 }
-
-export { Skeleton };

@@ -2,5 +2,23 @@
   "app": {
     "name": "AgroCusto",
     "description": "Custo, preço por hectare e relatório de serviços de pulverização com drone."
+  },
+  "ui": {
+    "yes": "Sim",
+    "no": "Não",
+    "close": "Fechar",
+    "retry": "Tentar de novo",
+    "loading": "Carregando",
+    "example": "Exemplo",
+    "toConfirm": "A confirmar",
+    "fromDrone": "Do drone",
+    "ok": "Confirmado",
+    "alert": "Alerta",
+    "invalidNumber": "Digite só números, como 1.234,56.",
+    "editable": "Você preenche",
+    "calculated": "Calculado",
+    "whyThisValue": "Por que este valor?",
+    "selectPlaceholder": "Escolha uma opção",
+    "required": "obrigatório"
   }
 }
