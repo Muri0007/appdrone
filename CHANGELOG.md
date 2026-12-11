@@ -39,6 +39,18 @@
 - T4.3 (1/3): motor 1.1.0 com `explainEquipment` (só leitura): as linhas de cada equipamento com o limite que valeu (uso ou
   tempo; ciclos ou calendário) e a base da conta; as linhas somam o total em todos os 59 casos de ouro; nenhum valor mudou
   (mesma impressão digital da 1.0.0).
+- T4.3 (2/3 e 3/3): tela Equipamentos em `/mais/equipamentos`, com 7 abas que são rotas (Drones, Baterias, Gerador, Veículo,
+  Mapeamento, EPIs, Apoio):
+  - formulário único de equipamento (`EquipmentForm`): valores de exemplo marcados, "Manter este valor", conta ao vivo ao
+    lado (no celular, na barra de baixo), Salvar explícito, aviso ao sair com mudanças e conflito entre aparelhos;
+  - drones: lista com custo por hora e "N valores de exemplo" / "Revisado"; "Cadastrar drone" escolhe o modelo (4 da DJI com
+    fonte e data, ou "Outro modelo"), até 3 drones, remover com desfazer por 10 s; o tanque que veio do modelo mostra
+    "A confirmar" e a faixa do fabricante aparece como dica (aviso se passar dela);
+  - baterias (um kit por drone), gerador e drone de mapeamento com "Não tenho", veículo (obrigatório);
+  - EPIs e Apoio: lista com o custo de cada item, total, limite de 40, "Começar pela lista da planilha";
+  - só titular e administrador editam; membro só vê;
+  - o drone de exemplo dá R$ 320,00 por hora e a bateria R$ 11,67 por ciclo, iguais à planilha (teste E2E);
+  - teste do banco (070) não depende mais de linhas de outras empresas no registro de auditoria.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

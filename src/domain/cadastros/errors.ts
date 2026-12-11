@@ -34,3 +34,17 @@ export type CadastroErrorCode = CalcErrorCode | CadastroOwnErrorCode;
 export function isOwnErrorCode(code: string): code is CadastroOwnErrorCode {
   return (CADASTRO_OWN_ERROR_CODES as readonly string[]).includes(code);
 }
+
+/** Erros do Zod → um código por campo (chave = caminho do campo, ex.: "monthlyFixedCosts.2.amount"). */
+export function fieldErrorsOf(
+  issues: readonly { path: readonly PropertyKey[]; message: string }[],
+): Record<string, CadastroErrorCode> {
+  const out: Record<string, CadastroErrorCode> = {};
+  for (const issue of issues) {
+    const code = (CADASTRO_ERROR_CODES as readonly string[]).includes(issue.message)
+      ? (issue.message as CadastroErrorCode)
+      : "generic";
+    out[issue.path.map(String).join(".")] ??= code;
+  }
+  return out;
+}

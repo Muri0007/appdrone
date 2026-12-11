@@ -74,6 +74,7 @@
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve",
       "activeOrganization": "Empresa ativa",
+      "equipmentDetail": "Drones, baterias, gerador, veículo, EPIs e apoio",
       "parametersDetail": "Combustível, pessoas, custos fixos, impostos e margem",
       "teamDetail": "Pessoas e convites",
       "accountDetail": "Seus dados, senha, aparelhos",
@@ -510,6 +511,174 @@
       "remove": "Remover",
       "removed": "{name} removido.",
       "undo": "Desfazer"
+    },
+    "equipment": {
+      "newDroneName": "Novo drone",
+      "title": "Equipamentos",
+      "intro": "Cadastre uma vez; todo serviço usa estes custos.",
+      "tabsLabel": "Tipos de equipamento",
+      "tabs": {
+        "drones": "Drones",
+        "batteries": "Baterias",
+        "generator": "Gerador",
+        "vehicle": "Veículo",
+        "mapping": "Mapeamento",
+        "ppe": "EPIs",
+        "support": "Apoio"
+      },
+      "nameLabel": "Nome",
+      "sections": {
+        "purchase": "Compra e vida útil",
+        "running": "Custos por hora e por ano",
+        "field": "Desempenho no campo",
+        "charging": "Energia e carregamento",
+        "use": "Uso"
+      },
+      "drones": {
+        "emptyTitle": "Nenhum drone cadastrado",
+        "emptyBody": "Cadastre o primeiro drone para o app calcular o custo por hora de voo. Escolha o modelo e confira os números.",
+        "add": "Cadastrar drone",
+        "addAnother": "Adicionar drone",
+        "canHave": "Você pode ter até {max} drones.",
+        "limit": "Limite de {max} drones. Para trocar, remova um.",
+        "detail": "Tanque de {tank} L, faixa de {swath} m",
+        "perHour": "por hora de voo",
+        "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
+        "reviewed": "Revisado",
+        "listLabel": "Drones de pulverização"
+      },
+      "picker": {
+        "title": "Qual é o modelo?",
+        "intro": "O modelo preenche o nome e o tanque. O resto você confere na tela seguinte.",
+        "detailRange": "Tanque de {tank} L, faixa de {min} a {max} m",
+        "detailMax": "Tanque de {tank} L, faixa até {max} m",
+        "toConfirm": "a confirmar com o fabricante",
+        "other": "Outro modelo",
+        "otherDetail": "Você preenche todos os números",
+        "source": "Fonte: site oficial da DJI, consultado em {date}.",
+        "continue": "Continuar",
+        "creating": "Criando…",
+        "cancel": "Cancelar"
+      },
+      "drone": {
+        "save": "Salvar drone",
+        "saved": "Drone salvo.",
+        "remove": "Remover drone",
+        "removeTitle": "Remover este drone?",
+        "removeBody": "Ele sai da lista e dos serviços novos. Você pode desfazer logo depois.",
+        "removeConfirm": "Remover",
+        "removedToast": "Drone removido.",
+        "kitLink": "Editar o kit de baterias",
+        "swathRange": "O fabricante informa de {min} a {max} m, conforme a lavoura. Use a largura que você realmente aplica.",
+        "swathMax": "O fabricante informa até {max} m, conforme a lavoura. Use a largura que você realmente aplica.",
+        "swathAbove": "Acima do que o fabricante informa ({max} m). Confira.",
+        "back": "Voltar aos drones"
+      },
+      "conta": {
+        "droneTitle": "Custo por hora de voo",
+        "droneTotal": "Custo do drone por hora de voo",
+        "generatorTitle": "Custo por hora ligado",
+        "generatorTotal": "Custo do gerador por hora",
+        "vehicleTitle": "Custo por quilômetro",
+        "vehicleTotal": "Custo do veículo por km",
+        "mappingTitle": "Custo por hora de voo (mapeamento)",
+        "mappingTotal": "Custo do drone de mapeamento por hora de voo",
+        "batteryTitle": "Custo da bateria por ciclo",
+        "batteryTotal": "Custo por ciclo de carga",
+        "batteryPerCycle": "Bateria: {amount} por ciclo",
+        "depreciationNote": "A depreciação usa o maior entre o desgaste pelo uso e pelo tempo.",
+        "batteryNote": "Vale o limite que acabar primeiro: os ciclos aproveitados ou o calendário.",
+        "viewShort": "Custo por hora de voo",
+        "viewShortGenerator": "Custo por hora ligado",
+        "viewShortVehicle": "Custo por km",
+        "viewShortBattery": "Custo por ciclo",
+        "lines": {
+          "depreciation": "Depreciação",
+          "capital": "Custo do capital",
+          "insuranceReserve": "Seguro e reserva de acidente",
+          "insurance": "Seguro",
+          "maintenance": "Manutenção",
+          "consumables": "Consumíveis",
+          "fuel": "Combustível",
+          "batteries": "Baterias"
+        },
+        "formulas": {
+          "depreciationUseHours": "(R$ {price} − {resale} de revenda) ÷ {life} h de vida útil",
+          "depreciationTimeHours": "(R$ {price} − {resale} de revenda) ÷ ({years} anos × {perYear} h por ano)",
+          "depreciationUseKm": "(R$ {price} − {resale} de revenda) ÷ {life} km de vida útil",
+          "depreciationTimeKm": "(R$ {price} − {resale} de revenda) ÷ ({years} anos × {perYear} km por ano)",
+          "capitalHours": "R$ {base} investidos em média × {pct} ao ano ÷ {perYear} h por ano",
+          "capitalKm": "R$ {base} investidos em média × {pct} ao ano ÷ {perYear} km por ano",
+          "insuranceReserve": "(R$ {insurance} de seguro + {reserve} de R$ {price}) por ano ÷ {perYear} h por ano",
+          "insuranceHours": "R$ {insurance} por ano ÷ {perYear} h por ano",
+          "insuranceKm": "R$ {insurance} por ano ÷ {perYear} km por ano",
+          "fuelGenerator": "{liters} L por hora × R$ {price} o litro",
+          "fuelVehicle": "R$ {price} o litro ÷ {kmPerL} km por litro",
+          "batteries": "R$ {price} ÷ {cycles} ciclos, com {min} min de voo por bateria",
+          "batteryCycles": "R$ {price} ÷ {cycles} ciclos aproveitados ({rated} × {use})",
+          "batteryCalendar": "R$ {price} ÷ {cycles} ciclos até vencer pelo calendário ({years} anos × {perYear} por ano)"
+        }
+      },
+      "batteries": {
+        "kitFor": "Kit do {drone}",
+        "detail": "{count, plural, one {# bateria} other {# baterias}}",
+        "perCycle": "por ciclo",
+        "listLabel": "Kits de baterias",
+        "emptyTitle": "Nenhum kit de baterias",
+        "emptyBody": "O kit de baterias nasce junto com o drone. Cadastre um drone primeiro.",
+        "toDrones": "Ir para Drones",
+        "save": "Salvar kit",
+        "saved": "Kit salvo.",
+        "back": "Voltar às baterias"
+      },
+      "single": {
+        "save": "Salvar",
+        "saved": "Equipamento salvo.",
+        "optOut": {
+          "generator": "Não tenho gerador",
+          "mapping": "Não tenho drone de mapeamento"
+        },
+        "optOutHelp": "Se você não usa, o serviço não soma esse custo.",
+        "optedOutTitle": {
+          "generator": "Você marcou que não tem gerador",
+          "mapping": "Você marcou que não tem drone de mapeamento"
+        },
+        "optedOutBody": "O serviço não conta esse custo. Se passar a ter, cadastre os números.",
+        "optedOutUndo": "Passei a ter",
+        "presetsTitle": "Modelos com dados do fabricante",
+        "presetsBody": "Se o seu drone for um destes, escreva o nome exatamente assim e a tela mostra a referência do fabricante: {names}.",
+        "presetHint": "O fabricante informa até {max} min de voo sem vento, em teste. No campo, use o tempo que você consegue por bateria."
+      },
+      "lists": {
+        "ppe": {
+          "listLabel": "EPIs cadastrados",
+          "emptyTitle": "Nenhum EPI cadastrado",
+          "emptyBody": "Liste os equipamentos de proteção que cada pessoa usa no campo. Você pode começar pela lista da planilha e trocar os valores pelos seus.",
+          "total": "EPIs: {amount} por pessoa por dia de campo",
+          "rowUnit": "por pessoa por dia",
+          "add": "Adicionar EPI",
+          "dialogNew": "Novo EPI",
+          "dialogEdit": "Editar EPI"
+        },
+        "support": {
+          "listLabel": "Equipamentos de apoio cadastrados",
+          "emptyTitle": "Nenhum equipamento de apoio cadastrado",
+          "emptyBody": "Liste reboque, tanque de abastecimento e outros itens que ajudam no campo. Você pode começar pela lista da planilha e trocar os valores pelos seus.",
+          "total": "Apoio: {amount} por dia de campo",
+          "rowUnit": "por dia de campo",
+          "add": "Adicionar item de apoio",
+          "dialogNew": "Novo item de apoio",
+          "dialogEdit": "Editar item de apoio"
+        },
+        "seed": "Começar pela lista da planilha",
+        "limit": "Limite de {max} itens. Remova um para adicionar outro.",
+        "save": "Salvar item",
+        "saved": "Item salvo.",
+        "remove": "Remover item",
+        "removedToast": "Item removido.",
+        "name": "Nome",
+        "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
+      }
     },
     "settings": {
       "title": "Parâmetros da empresa",

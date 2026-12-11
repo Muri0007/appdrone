@@ -18,6 +18,13 @@ const isExample = (schema: z.ZodType): boolean => {
   return false;
 };
 
+/** Campos de um formulário que nascem como exemplo da planilha (lidos dos metadados do schema). */
+export function exampleKeysOf(shape: object): string[] {
+  return Object.entries(shape as Record<string, z.ZodType>)
+    .filter(([, schema]) => isExample(schema))
+    .map(([key]) => key);
+}
+
 /** Campos dos Parâmetros que nascem como exemplo da planilha (lidos dos metadados do schema). */
 export const SETTINGS_EXAMPLE_KEYS: readonly string[] = Object.entries(
   companySettingsSchema.shape as Record<string, z.ZodType>,

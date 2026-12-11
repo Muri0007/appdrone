@@ -37,6 +37,8 @@ export default async function Page() {
             <ListRow key={k} title={t(k)} detail={t("teamDetail")} href="/mais/equipe" />
           ) : k === "parameters" ? (
             <ListRow key={k} title={t(k)} detail={t("parametersDetail")} href="/mais/parametros" />
+          ) : k === "equipment" ? (
+            <ListRow key={k} title={t(k)} detail={t("equipmentDetail")} href="/mais/equipamentos" />
           ) : k === "account" ? (
             <ListRow key={k} title={t(k)} detail={t("accountDetail")} href="/mais/conta" />
           ) : (

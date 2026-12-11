@@ -34,7 +34,8 @@ type FieldProps = {
   /** Ajuda curta (herdada da coluna D da planilha). */
   help?: string;
   /** Valor de exemplo ainda não confirmado pelo usuário. */
-  example?: boolean;
+  /** `true` = valor de exemplo; `"toConfirm"` = vem do site do fabricante e ainda não foi confirmado. */
+  example?: boolean | "toConfirm";
   /** Com `example`: mostra "Manter este valor" (a pessoa confirma que o exemplo é o valor dela). */
   onKeepExample?: () => void;
   /** O que este campo muda na conta ao lado (só para leitor de tela; a tela destaca as linhas). */
@@ -86,7 +87,9 @@ export function FieldWithHelp({
         <p id={`${id}-help`} className="flex flex-wrap items-center gap-x-2 text-sm text-ink">
           {help}
           {affects ? <span className="sr-only">{affects}</span> : null}
-          {example ? <Badge role="confirm">{t("example")}</Badge> : null}
+          {example ? (
+            <Badge role="confirm">{t(example === "toConfirm" ? "toConfirm" : "example")}</Badge>
+          ) : null}
           {example && onKeepExample ? (
             <button
               type="button"

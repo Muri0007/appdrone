@@ -67,14 +67,15 @@ export async function saveSettingsAction(input: unknown): Promise<SaveSettingsRe
     return fail("conflict", { currentUpdatedAt: current });
   }
 
-  const storedData = row ? (row.data as Record<string, unknown>) : { ...defaultSettings };
-  const storedFlags = row
-    ? Array.isArray(row.example_flags)
-      ? (row.example_flags as string[])
-      : []
-    : [...SETTINGS_EXAMPLE_KEYS];
+  // Linha criada só pelo "Não tenho" (sem parâmetros salvos): os campos que faltam valem o exemplo e seguem marcados.
+  const rowData = row ? (row.data as Record<string, unknown>) : {};
+  const storedData = { ...defaultSettings, ...rowData } as Record<string, unknown>;
+  const storedFlags = new Set(
+    row && Array.isArray(row.example_flags) ? (row.example_flags as string[]) : [],
+  );
+  for (const key of SETTINGS_EXAMPLE_KEYS) if (!row || !(key in rowData)) storedFlags.add(key);
   const flags = reconcileExampleFlags(
-    storedFlags,
+    [...storedFlags],
     request.data.flags,
     storedData,
     parsed.data as Record<string, unknown>,

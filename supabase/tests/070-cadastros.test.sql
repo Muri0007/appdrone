@@ -189,7 +189,8 @@ select results_eq(
      where action = 'settings.updated' and organization_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' $$,
   $$ values ('["badDebtPct", "no_mapping_drone", "taxPct"]'::jsonb) $$,
   'mudar parâmetros registra só os nomes dos campos que mudaram (e só uma vez)');
-select is((select actor_id::text from public.audit_log where action = 'settings.updated'),
+select is((select actor_id::text from public.audit_log
+           where action = 'settings.updated' and organization_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
   '11111111-1111-1111-1111-111111111111', 'o autor da mudança é quem estava logado');
 select is((select count(*)::int from public.audit_log
            where action = 'equipment.removed' and organization_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 2,
@@ -198,7 +199,8 @@ select is((select count(*)::int from public.audit_log
            where action = 'client.removed' and actor_id = '33333333-3333-3333-3333-333333333333'), 1,
   'remover cliente registra o autor');
 select is((select count(*)::int from public.audit_log
-           where action in ('equipment.removed', 'client.removed') and meta <> '{}'::jsonb), 0,
+           where action in ('equipment.removed', 'client.removed') and meta <> '{}'::jsonb
+             and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 0,
   'o registro de remoção não guarda nomes (nome de cliente é dado pessoal)');
 
 -- Apagar a empresa leva os cadastros junto.
