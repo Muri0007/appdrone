@@ -14,6 +14,17 @@
 
   Os casos guardam o valor de todas as 1.458 fórmulas. Antes de gravar, o gerador confere que o caso padrão bate com o próprio Excel (1.060 células).
   O CI roda `pnpm gen:golden --check`, e o lint impede o motor de ler disco ou importar os casos de ouro.
+- T3.1: entradas do motor:
+  - tipos em `src/engine/types.ts`: Parâmetros, Equipamentos, serviço (Antes/Durante/Após/Compras), Cenários e
+    fechamento (diário, dados do app, imprevistos);
+  - schemas Zod em `src/domain/calc`: unidade, limites (RISCOS-CALCULO §B), marca de exemplo e de premissa;
+  - valores de exemplo iguais aos da planilha;
+  - rótulos e ajuda de cada campo herdados das notas da planilha (`calcFields`), sem citar Hilux nem T70P;
+  - códigos de erro com texto (`calcErrors`).
+
+  Os testes conferem o seguinte:
+  - os schemas produzem exatamente os tipos do motor;
+  - os 59 casos de ouro passam, menos os 3 que o produto bloqueia de propósito (área 0, nenhum drone, zero baterias).
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

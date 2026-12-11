@@ -467,5 +467,778 @@
       "reauth": "Por segurança, confirme que é você de novo: os 10 minutos passaram.",
       "exportLimit": "Você já baixou seus dados várias vezes hoje. Tente amanhã."
     }
+  },
+  "calcFields": {
+    "settings": {
+      "vehicleFuelPrice": {
+        "label": "Combustível do veículo (preço do litro)",
+        "help": "Gasolina, diesel ou etanol: o que o carro usa."
+      },
+      "generatorFuelPrice": {
+        "label": "Combustível do gerador (preço do litro)",
+        "help": "Gasolina ou diesel, conforme o gerador."
+      },
+      "gridEnergyPrice": {
+        "label": "Energia elétrica da rede (tarifa)",
+        "help": "Tarifa total com impostos, da sua conta de luz ou da propriedade."
+      },
+      "helperFieldDailyRate": {
+        "label": "Diária do auxiliar em dia de campo",
+        "help": "Valor pago por dia de trabalho na fazenda."
+      },
+      "helperTravelDailyRate": {
+        "label": "Diária do auxiliar em dia de viagem",
+        "help": "Dia só de deslocamento (ida e volta quando dorme na fazenda). Coloque 0 se não paga."
+      },
+      "helperChargesPct": {
+        "label": "Encargos sobre a diária",
+        "help": "Use 0% se for diarista sem encargo. CLT: 60% a 80%"
+      },
+      "pilotSharePct": {
+        "label": "Porcentagem de ganho de CADA piloto",
+        "help": "Se forem 2 pilotos, cada um recebe esta porcentagem."
+      },
+      "pilotFixedDailyRate": {
+        "label": "Diária fixa garantida ao piloto (além da porcentagem)",
+        "help": "Deixe 0 se ele ganha só a porcentagem"
+      },
+      "officeHourlyRate": {
+        "label": "Valor da hora de trabalho fora do campo (planejamento, visita, relatório)",
+        "help": "Se o planejamento já está pago pela porcentagem do piloto, deixe 0."
+      },
+      "mappingAnalystHourlyRate": {
+        "label": "Custo por hora de quem processa e analisa mapas/imagens",
+        "help": "Se for você mesmo, use o valor da sua hora."
+      },
+      "lodgingPerPersonNight": {
+        "label": "Hospedagem por pessoa por noite",
+        "help": "Use 0 se vocês dormem na fazenda. Alimentação fica na aba Compras. Só entra quando a equipe não volta para a base"
+      },
+      "capitalCostPct": {
+        "label": "Custo de oportunidade do dinheiro investido",
+        "help": "Quanto o dinheiro parado em equipamento renderia aplicado. Entra como custo de capital."
+      },
+      "fieldDaysPerYear": {
+        "label": "Dias de campo previstos por ano (todos os serviços)",
+        "help": "Divide o custo de EPIs e equipamentos de apoio por dia de serviço."
+      },
+      "billableFieldHoursPerMonth": {
+        "label": "Horas de campo (relógio) que você realmente fatura por mês",
+        "help": "Seja realista: média anual, incluindo meses fracos. Quanto menor, mais caro cada hora."
+      },
+      "taxPct": {
+        "label": "Impostos sobre o faturamento (Simples, ISS, etc.)",
+        "help": "Confirme com seu contador."
+      },
+      "badDebtPct": {
+        "label": "Provisão para inadimplência"
+      },
+      "paymentFeesPct": {
+        "label": "Comissões e taxas de meio de pagamento",
+        "help": "Comissão de vendedor, taxa de cartão/boleto"
+      },
+      "paymentTermDays": {
+        "label": "Prazo médio de recebimento",
+        "help": "Dias entre prestar o serviço e receber"
+      },
+      "contingencyPct": {
+        "label": "Contingência e garantia (retrabalho, deriva, imprevistos)",
+        "help": "Colchão sobre o custo direto."
+      },
+      "targetMarginPct": {
+        "label": "Margem de lucro líquida desejada para você (depois de pagar o piloto)",
+        "help": "Lucro que sobra para o dono."
+      },
+      "pilotShareBase": {
+        "label": "Sobre o que a porcentagem é calculada",
+        "help": "Receita bruta = sobre o valor cobrado. Receita sem impostos = depois de descontar impostos. Lucro = sobre o que sobra após todos os custos"
+      },
+      "monthlyFixedCosts": {
+        "label": "Custos fixos mensais do negócio (rateados por hora de campo)",
+        "help": "Coloque aqui só o que você paga mesmo sem voar. Não repita itens que já entram em outro lugar da planilha (ex.: seguro de cada drone fica em Equipamentos)."
+      }
+    },
+    "sprayDrone": {
+      "name": {
+        "label": "Nome / modelo",
+        "help": "Só identificação"
+      },
+      "purchasePrice": {
+        "label": "Valor de compra (com impostos, kit completo)"
+      },
+      "resalePct": {
+        "label": "Valor de revenda ao fim da vida útil",
+        "help": "Quanto ele ainda vale quando você o trocar"
+      },
+      "lifeHours": {
+        "label": "Vida útil em horas de voo",
+        "help": "Horas de voo até trocar ou reformar pesado (veja o contador do app do drone)"
+      },
+      "lifeYears": {
+        "label": "Vida útil em anos (limite por tempo/obsolescência)",
+        "help": "Vale o que vier primeiro: horas ou anos"
+      },
+      "flightHoursPerYear": {
+        "label": "Horas de voo previstas por ano"
+      },
+      "maintenancePerHour": {
+        "label": "Manutenção preventiva e corretiva",
+        "help": "Motores, ESC, bomba, revisões, mão de obra técnica: total gasto no ano ÷ horas voadas"
+      },
+      "consumablesPerHour": {
+        "label": "Consumíveis (hélices, bicos, filtros, mangueiras)"
+      },
+      "insurancePerYear": {
+        "label": "Seguro do drone",
+        "help": "Prêmio anual"
+      },
+      "accidentReservePct": {
+        "label": "Reserva para queda, perda ou acidente",
+        "help": "Provisão para o dia em que o drone cair"
+      },
+      "tankL": {
+        "label": "Capacidade do tanque",
+        "help": "Veja na ficha técnica do fabricante"
+      },
+      "swathM": {
+        "label": "Largura de faixa efetiva de aplicação",
+        "help": "Faixa útil que realmente cobre bem, não a máxima do folheto"
+      },
+      "speedKmh": {
+        "label": "Velocidade de aplicação"
+      },
+      "fieldEfficiencyPct": {
+        "label": "Eficiência de campo",
+        "help": "Perdas com curvas, sobreposição, desvio de obstáculos"
+      },
+      "groundTimeMin": {
+        "label": "Tempo em solo por sortie (troca de bateria + reabastecimento + ida/volta ao ponto de apoio)",
+        "help": "CRONOMETRE no campo: é o número que mais pesa na produtividade"
+      },
+      "enduranceMin": {
+        "label": "Autonomia de voo da bateria com carga cheia de calda",
+        "help": "Tempo real de voo aplicando, não o de folheto"
+      }
+    },
+    "battery": {
+      "price": {
+        "label": "Preço de uma bateria"
+      },
+      "ratedCycles": {
+        "label": "Ciclos de carga de vida útil (nominal do fabricante)"
+      },
+      "cycleUsePct": {
+        "label": "Aproveitamento real dos ciclos",
+        "help": "Na prática a bateria perde desempenho antes do nominal. Use o histórico do seu app"
+      },
+      "lifeYears": {
+        "label": "Vida útil por tempo (calendário)",
+        "help": "A bateria também envelhece parada"
+      },
+      "cyclesPerYear": {
+        "label": "Ciclos que CADA bateria faz por ano",
+        "help": "Sorties no ano ÷ nº de baterias"
+      },
+      "count": {
+        "label": "Quantidade de baterias do kit",
+        "help": "Mínimo 2"
+      },
+      "energyKwh": {
+        "label": "Energia da bateria (capacidade)",
+        "help": "Veja no manual da bateria"
+      },
+      "dischargePct": {
+        "label": "Descarga usada por voo",
+        "help": "Exemplo: usar de 30% a 95% da carga = 65%. Confira o seu uso real"
+      },
+      "chargerEfficiencyPct": {
+        "label": "Eficiência do carregador",
+        "help": "Perdas na carga: a energia puxada da tomada/gerador é maior que a da bateria"
+      },
+      "chargeTimeMin": {
+        "label": "Tempo de carga de uma bateria"
+      },
+      "chargers": {
+        "label": "Carregadores trabalhando ao mesmo tempo",
+        "help": "Limitado pela potência do gerador"
+      },
+      "chargerPowerKw": {
+        "label": "Potência de cada carregador",
+        "help": "Para conferir se o gerador aguenta"
+      }
+    },
+    "generator": {
+      "purchasePrice": {
+        "label": "Valor de compra"
+      },
+      "resalePct": {
+        "label": "Valor de revenda ao fim da vida útil"
+      },
+      "lifeHours": {
+        "label": "Vida útil em horas de motor",
+        "help": "Ver horímetro"
+      },
+      "lifeYears": {
+        "label": "Vida útil em anos"
+      },
+      "hoursPerYear": {
+        "label": "Horas de motor por ano",
+        "help": "Inclui horas em outros usos"
+      },
+      "fuelLPerHour": {
+        "label": "Consumo de combustível sob a carga real dos carregadores",
+        "help": "MEÇA: encha o tanque, rode um dia de campo e divida pelos litros e horas. Consumo de folheto engana"
+      },
+      "maintenancePerHour": {
+        "label": "Manutenção (óleo, vela, filtros, reparos)"
+      },
+      "powerKw": {
+        "label": "Potência nominal contínua",
+        "help": "Para conferir contra a potência dos carregadores"
+      },
+      "runningTimePct": {
+        "label": "Tempo ligado durante o campo",
+        "help": "100% = fica ligado o dia todo"
+      }
+    },
+    "vehicle": {
+      "purchasePrice": {
+        "label": "Valor de compra"
+      },
+      "resalePct": {
+        "label": "Valor de revenda ao fim da vida útil"
+      },
+      "lifeKm": {
+        "label": "Vida útil em km"
+      },
+      "lifeYears": {
+        "label": "Vida útil em anos"
+      },
+      "kmPerYear": {
+        "label": "Km rodados por ano a serviço do negócio",
+        "help": "Só o uso profissional"
+      },
+      "kmPerL": {
+        "label": "Consumo médio (estrada + terra)",
+        "help": "Use o consumo real carregado, não o do fabricante"
+      },
+      "maintenancePerKm": {
+        "label": "Manutenção, pneus, óleo e revisões"
+      },
+      "insurancePerYear": {
+        "label": "Seguro + IPVA + licenciamento"
+      },
+      "averageSpeedKmh": {
+        "label": "Velocidade média de viagem",
+        "help": "Considera estrada de terra e cidade"
+      }
+    },
+    "mappingDrone": {
+      "name": {
+        "label": "Nome / modelo"
+      },
+      "purchasePrice": {
+        "label": "Valor de compra"
+      },
+      "resalePct": {
+        "label": "Valor de revenda ao fim da vida útil"
+      },
+      "lifeHours": {
+        "label": "Vida útil em horas de voo"
+      },
+      "lifeYears": {
+        "label": "Vida útil em anos"
+      },
+      "flightHoursPerYear": {
+        "label": "Horas de voo por ano"
+      },
+      "maintenancePerHour": {
+        "label": "Manutenção e consumíveis"
+      },
+      "insurancePerYear": {
+        "label": "Seguro"
+      },
+      "batteryPrice": {
+        "label": "Preço de uma bateria"
+      },
+      "batteryCycles": {
+        "label": "Ciclos de vida da bateria"
+      },
+      "minutesPerBattery": {
+        "label": "Minutos de voo por bateria"
+      },
+      "haPerHour": {
+        "label": "Produtividade de mapeamento",
+        "help": "Depende da altura de voo e sobreposição. Use o seu histórico"
+      }
+    },
+    "ppeItem": {
+      "name": {
+        "label": "Item"
+      },
+      "price": {
+        "label": "Preço unitário (R$)"
+      },
+      "lifeDays": {
+        "label": "Vida útil (dias de uso)"
+      },
+      "buyForJob": {
+        "label": "Comprar neste serviço?"
+      },
+      "quantityPerPerson": {
+        "label": "Quantidade por pessoa na compra"
+      }
+    },
+    "supportItem": {
+      "name": {
+        "label": "Item"
+      },
+      "price": {
+        "label": "Valor de compra (R$)"
+      },
+      "resalePct": {
+        "label": "Revenda ao fim (%)"
+      },
+      "lifeYears": {
+        "label": "Vida útil (anos)"
+      },
+      "maintenancePerYear": {
+        "label": "Manutenção (R$/ano)"
+      }
+    },
+    "before": {
+      "areaHa": {
+        "label": "Área a aplicar",
+        "help": "Área real aplicada (descontando APP, sedes, reservas)"
+      },
+      "applicationRateLHa": {
+        "label": "Taxa de aplicação (volume de calda)",
+        "help": "Vem da receita agronômica. Quanto maior, mais voos"
+      },
+      "pilots": {
+        "label": "Pilotos (ganham % do serviço)",
+        "help": "1 ou 2"
+      },
+      "helpers": {
+        "label": "Auxiliares (ganham diária)",
+        "help": "De 0 a 2"
+      },
+      "helperTravelDays": {
+        "label": "Dias de viagem pagos ao auxiliar quando dorme na fazenda",
+        "help": "Dia de ida e dia de volta. Se voltam todo dia, não conta"
+      },
+      "distanceKm": {
+        "label": "Distância da base até a propriedade (só ida)"
+      },
+      "inFarmKmPerDay": {
+        "label": "Km rodados dentro da propriedade por dia",
+        "help": "Entre talhões, ponto de abastecimento de água, etc."
+      },
+      "tollsPerTrip": {
+        "label": "Pedágios, balsas ou fretes por viagem de ida e volta"
+      },
+      "visitHoursOnSite": {
+        "label": "Horas de trabalho no local na visita"
+      },
+      "visitPeople": {
+        "label": "Pessoas que vão em visitas e monitoramentos",
+        "help": "Normalmente só o piloto"
+      },
+      "planningHours": {
+        "label": "Horas de planejamento (orçamento, rota, plano de voo, contato com cliente)",
+        "help": "Valorizadas pelo \"valor da hora fora do campo\" de Parâmetros"
+      },
+      "permitsFees": {
+        "label": "Autorizações e taxas por serviço (SARPAS, outras)"
+      },
+      "agronomistFee": {
+        "label": "Receituário agronômico / ART / consultoria técnica",
+        "help": "Valor cobrado pelo agrônomo por este serviço."
+      },
+      "extraInsurance": {
+        "label": "Seguro adicional contratado só para este serviço"
+      },
+      "mappingProcessingHoursPer100Ha": {
+        "label": "Horas de processamento e análise a cada 100 ha",
+        "help": "Gerar mapa, tratar imagem, desenhar a missão"
+      },
+      "mappingDeliveryHours": {
+        "label": "Horas fixas de entrega (relatório do mapa, envio ao cliente)"
+      },
+      "mappingSoftwareLicense": {
+        "label": "Licença de software usada neste mapeamento",
+        "help": "Se a licença for mensal e já estiver nos custos fixos, deixe 0"
+      },
+      "setupHoursPerDay": {
+        "label": "Montagem da base por dia (gerador, carregadores e drone)",
+        "help": "Informativo: entra na jornada do dia. Está coberto pela diária e pela porcentagem"
+      },
+      "sprayWaterCostPerM3": {
+        "label": "Custo da água da calda (captação, frete ou caminhão-pipa)",
+        "help": "0 se o cliente fornece a água. Água de beber fica na aba Compras"
+      },
+      "returnsDaily": {
+        "label": "A equipe volta para a base todo dia?",
+        "help": "Sim = viagem ida e volta a cada dia. Não = dorme na fazenda"
+      },
+      "technicalVisit": {
+        "label": "Fazer visita técnica antes do serviço?",
+        "help": "Reconhecimento da área, obstáculos, pontos de água"
+      },
+      "mapping": {
+        "label": "Fazer mapeamento na fazenda antes da aplicação?",
+        "help": "As horas de voo do mapeamento entram no tempo de campo e nos dias"
+      },
+      "suppliesProducts": {
+        "label": "Você vai fornecer os produtos (defensivos e adjuvantes)?",
+        "help": "Não = o cliente compra os produtos. Sim = entra no custo e no preço"
+      },
+      "ppeMode": {
+        "label": "Como contar os EPIs (máscara, luva, etc.)?",
+        "help": "Rateio = custo por dia de uso. Compra = preço cheio dos itens marcados Sim em Equipamentos"
+      },
+      "products": {
+        "label": "Produtos da calda"
+      }
+    },
+    "product": {
+      "name": {
+        "label": "Produto da calda"
+      },
+      "dosePerHa": {
+        "label": "Dose por ha"
+      },
+      "unit": {
+        "label": "Unidade"
+      },
+      "unitPrice": {
+        "label": "Preço por unidade"
+      }
+    },
+    "during": {
+      "usefulFlightHoursPerDay": {
+        "label": "Horas úteis de voo por dia",
+        "help": "Janela com vento, temperatura e umidade dentro do limite. Já fora o tempo de montagem e limpeza"
+      },
+      "weatherLossPct": {
+        "label": "Perda de tempo por vento, clima e paradas",
+        "help": "Tempo parado esperando condição boa. Aumenta horas do gerador e custo fixo"
+      },
+      "generatorEnergyPct": {
+        "label": "Parte da energia das baterias fornecida pelo gerador",
+        "help": "100% = tudo no gerador a diesel. O resto é carregado na rede elétrica"
+      },
+      "dronesInUse": {
+        "label": "Drones usados neste serviço",
+        "help": "De 1 a 3. A área é dividida entre eles pela produtividade de cada um"
+      }
+    },
+    "after": {
+      "washHoursPerDay": {
+        "label": "Lavagem dos drones e checagem pós-voo, por dia",
+        "help": "Informativo: entra na jornada. Os materiais de limpeza estão na aba Compras"
+      },
+      "ppeWashingPerDay": {
+        "label": "Lavagem e higienização dos EPIs"
+      },
+      "packagesPer100Ha": {
+        "label": "Embalagens vazias geradas a cada 100 ha",
+        "help": "Depende do produto e do tamanho da embalagem"
+      },
+      "packageReturnCost": {
+        "label": "Custo de devolução por embalagem (tríplice lavagem + frete até a central)"
+      },
+      "leftoverDisposalCost": {
+        "label": "Destino de sobras de calda e água de lavagem",
+        "help": "Bioleito, descarte autorizado, material"
+      },
+      "reportHours": {
+        "label": "Horas para relatório de aplicação (mapas, registros, condições climáticas)",
+        "help": "Valorizadas pelo \"valor da hora fora do campo\""
+      },
+      "monitoringAreaPct": {
+        "label": "Parte da área monitorada"
+      },
+      "monitoringProcessingHoursPer100Ha": {
+        "label": "Horas de processamento a cada 100 ha monitorados"
+      },
+      "monitoringDeliveryHours": {
+        "label": "Horas fixas de entrega do monitoramento"
+      },
+      "monitoringSoftwareLicense": {
+        "label": "Licença de software usada no monitoramento"
+      },
+      "monitoring": {
+        "label": "Voltar para monitorar o resultado?",
+        "help": "Voo de acompanhamento para checar cobertura e eficácia"
+      }
+    },
+    "purchase": {
+      "name": {
+        "label": "Item"
+      },
+      "category": {
+        "label": "Categoria"
+      },
+      "basis": {
+        "label": "Base de cálculo"
+      },
+      "quantity": {
+        "label": "Qtd"
+      },
+      "unit": {
+        "label": "Unidade"
+      },
+      "unitPrice": {
+        "label": "Preço unitário"
+      },
+      "include": {
+        "label": "Comprar neste serviço?"
+      },
+      "actualAmount": {
+        "label": "Realizado (R$)"
+      }
+    },
+    "marketPricePerHa": {
+      "label": "Preço por hectare que você pretende cobrar",
+      "help": "Deixe 0 para usar o sugerido arredondado para cima. Digite o preço de mercado para ver se ainda sobra lucro"
+    },
+    "fieldLogDay": {
+      "date": {
+        "label": "Data"
+      },
+      "fieldDay": {
+        "label": "Dia de campo?"
+      },
+      "travelDay": {
+        "label": "Dia de viagem?"
+      },
+      "hectares": {
+        "label": "Hectares aplicados"
+      },
+      "sprayFlightHours": {
+        "label": "Horas de voo pulverização"
+      },
+      "mappingFlightHours": {
+        "label": "Horas de voo mapeamento"
+      },
+      "crewHours": {
+        "label": "Horas da equipe em campo (relógio)"
+      },
+      "batteryCycles": {
+        "label": "Ciclos de bateria"
+      },
+      "generatorDieselL": {
+        "label": "Diesel gerador (L)"
+      },
+      "vehicleDieselL": {
+        "label": "Diesel do veículo (L)"
+      },
+      "km": {
+        "label": "Km rodados"
+      },
+      "note": {
+        "label": "Observação: motivo de parada, imprevisto, etc."
+      }
+    },
+    "application": {
+      "date": {
+        "label": "Data"
+      },
+      "plot": {
+        "label": "Talhão / gleba"
+      },
+      "product": {
+        "label": "Produto / calda"
+      },
+      "dosePerHa": {
+        "label": "Dose do produto (L ou kg/ha)"
+      },
+      "sprayVolumeLHa": {
+        "label": "Calda (L/ha)"
+      },
+      "areaHa": {
+        "label": "Área aplicada (ha)"
+      },
+      "flights": {
+        "label": "Voos / ciclos"
+      },
+      "flightHours": {
+        "label": "Horas de voo"
+      },
+      "heightM": {
+        "label": "Altura de voo (m)"
+      },
+      "speedMs": {
+        "label": "Velocidade (m/s)"
+      },
+      "swathM": {
+        "label": "Largura de faixa (m)"
+      },
+      "temperatureC": {
+        "label": "Temp. (°C)"
+      },
+      "humidityPct": {
+        "label": "Umid. relativa (%)"
+      },
+      "windKmh": {
+        "label": "Vento (km/h)"
+      },
+      "note": {
+        "label": "Observações (parada, clima, imprevisto)"
+      }
+    },
+    "extra": {
+      "date": {
+        "label": "Data"
+      },
+      "description": {
+        "label": "Descrição do gasto"
+      },
+      "category": {
+        "label": "Categoria"
+      },
+      "amount": {
+        "label": "Valor (R$)"
+      },
+      "stage": {
+        "label": "Etapa"
+      },
+      "note": {
+        "label": "Observação"
+      }
+    },
+    "closing": {
+      "actualVehicleDiesel": {
+        "label": "Diesel do veículo – quanto gastou de verdade"
+      },
+      "actualGeneratorDiesel": {
+        "label": "Diesel do gerador – quanto gastou de verdade"
+      },
+      "actualPpe": {
+        "label": "EPIs – quanto gastou de verdade"
+      },
+      "actualWaterProducts": {
+        "label": "Água da calda, produtos e embalagens – quanto gastou de verdade"
+      },
+      "invoicedAmount": {
+        "label": "Valor realmente faturado (opcional)",
+        "help": "Deixe 0 para usar preço por hectare × hectares aplicados"
+      }
+    },
+    "scenario": {
+      "areaHa": {
+        "label": "Área"
+      },
+      "distanceKm": {
+        "label": "Distância até a propriedade (só ida)"
+      },
+      "weatherLossPct": {
+        "label": "Perda por vento e clima"
+      },
+      "targetMarginPct": {
+        "label": "Margem de lucro desejada para o dono"
+      }
+    }
+  },
+  "calcUnits": {
+    "brl": "R$",
+    "brlPerLiter": "R$/L",
+    "brlPerKwh": "R$/kWh",
+    "brlPerDay": "R$/dia",
+    "brlPerHour": "R$/h",
+    "brlPerFlightHour": "R$/h de voo",
+    "brlPerKm": "R$/km",
+    "brlPerMonth": "R$/mês",
+    "brlPerYear": "R$/ano",
+    "brlPerCubicMeter": "R$/m³",
+    "brlPerPersonNight": "R$/pessoa/noite",
+    "brlPerUnit": "R$/un",
+    "brlPerHa": "R$/ha",
+    "percent": "%",
+    "percentPerYear": "% ao ano",
+    "days": "dias",
+    "daysPerYear": "dias/ano",
+    "hours": "h",
+    "hoursPerDay": "h/dia",
+    "hoursPerMonth": "h/mês",
+    "hoursPerYear": "h/ano",
+    "hoursPer100Ha": "h/100 ha",
+    "years": "anos",
+    "minutes": "min",
+    "km": "km",
+    "kmPerDay": "km/dia",
+    "kmPerYear": "km/ano",
+    "kmPerLiter": "km/L",
+    "kmPerHour": "km/h",
+    "liters": "L",
+    "litersPerHa": "L/ha",
+    "litersPerHour": "L/h",
+    "meters": "m",
+    "metersPerSecond": "m/s",
+    "celsius": "°C",
+    "relativeHumidity": "% umidade",
+    "kw": "kW",
+    "kwh": "kWh",
+    "ha": "ha",
+    "haPerHour": "ha/h",
+    "cycles": "ciclos",
+    "cyclesPerYear": "ciclos/ano",
+    "units": "un",
+    "unitsPer100Ha": "un/100 ha",
+    "people": "pessoas"
+  },
+  "calcErrors": {
+    "numberRequired": "Digite um número.",
+    "notNegative": "Use 0 ou mais.",
+    "positive": "Use um valor maior que 0.",
+    "whole": "Use um número inteiro.",
+    "atMost100": "Use no máximo 100%.",
+    "below100": "Use menos de 100%.",
+    "tooLarge": "Valor acima do limite deste campo.",
+    "textTooLong": "Texto longo demais. Encurte um pouco.",
+    "areaRequired": "Informe a área a aplicar.",
+    "dronesRequired": "Escolha pelo menos um drone.",
+    "tooManyDrones": "Use no máximo 3 drones no mesmo serviço.",
+    "droneRepeated": "Este drone já está na lista.",
+    "droneUnknown": "Este drone não está mais no cadastro. Escolha outro.",
+    "listTooLong": "A lista passou do limite de itens.",
+    "choiceRequired": "Escolha uma opção."
+  },
+  "calcChoices": {
+    "pilotShareBase": {
+      "gross_revenue": "Receita bruta",
+      "net_revenue": "Receita sem impostos",
+      "profit": "Lucro"
+    },
+    "ppeMode": {
+      "depreciation": "Rateio pela vida útil",
+      "purchase": "Compra neste serviço"
+    },
+    "purchaseCategory": {
+      "team_food": "Alimentação e água da equipe",
+      "farm_supplies": "Materiais e compras da fazenda",
+      "drone_cleaning": "Materiais de limpeza dos drones"
+    },
+    "purchaseBasis": {
+      "per_person_day": "Por pessoa/dia",
+      "per_day": "Por dia",
+      "per_job": "Por serviço"
+    },
+    "extraCategory": {
+      "water_food": "Água e alimentação",
+      "fuel": "Combustível (extra)",
+      "repairs": "Conserto e peças",
+      "materials": "Materiais",
+      "extra_labor": "Diárias extras e pessoal",
+      "tolls_freight_lodging": "Pedágio / frete / hospedagem",
+      "other": "Outros",
+      "none": "Sem categoria"
+    },
+    "jobStage": {
+      "before": "Antes",
+      "during": "Durante",
+      "after": "Após"
+    }
   }
 }
