@@ -1,0 +1,1 @@
+-- Dados de exemplo para desenvolvimento local (pnpm db:reset). Vazio na F1; preenchido a partir da F2.
