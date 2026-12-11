@@ -42,9 +42,14 @@ export function ResendSignupForm({ siteKey, nonce }: { siteKey?: string; nonce?:
       {state.status === "success" ? <SuccessNote>{t("resent")}</SuccessNote> : null}
       {state.status === "error" ? <ErrorSummary code={state.error} /> : null}
       <Turnstile siteKey={siteKey} nonce={nonce} resetKey={sent} />
-      <Button type="submit" variant="secondary" disabled={pending || left > 0} className="w-full">
-        {pending ? t("resending") : left > 0 ? `${t("resend")} (${left} s)` : t("resend")}
-      </Button>
+      {/* Enquanto conta, é texto comum em ink (botão desabilitado ficava apagado e difícil de ler no sol). */}
+      {left > 0 && !pending ? (
+        <p className="flex min-h-touch items-center text-ink">{t("resendIn", { seconds: left })}</p>
+      ) : (
+        <Button type="submit" variant="secondary" disabled={pending} className="w-full">
+          {pending ? t("resending") : t("resend")}
+        </Button>
+      )}
     </form>
   );
 }
@@ -162,7 +167,12 @@ export function NewPasswordForm({ email }: { email: string }) {
           />
         )}
       </AuthField>
-      <PasswordRules id="password-rules" password={password} email={email} />
+      <PasswordRules
+        id="password-rules"
+        password={password}
+        email={email}
+        invalid={Boolean(f.errorOf("password"))}
+      />
       <SubmitButton
         pending={f.pending}
         label={t("newPassword.submit")}

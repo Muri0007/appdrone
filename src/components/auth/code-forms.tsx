@@ -100,14 +100,16 @@ export function CodeResendForm({ siteKey, nonce }: { siteKey?: string; nonce?: s
       {state.status === "success" ? <SuccessNote>{t("code.resent")}</SuccessNote> : null}
       {state.status === "error" ? <ErrorSummary code={state.error} /> : null}
       <Turnstile siteKey={siteKey} nonce={nonce} resetKey={sent} />
-      <Button
-        type="submit"
-        variant="quiet"
-        disabled={pending || left > 0}
-        className="self-start px-0"
-      >
-        {left > 0 ? t("code.resendIn", { seconds: left }) : t("code.resend")}
-      </Button>
+      {/* Enquanto conta, é texto comum em ink (botão desabilitado ficava apagado e difícil de ler no sol). */}
+      {left > 0 ? (
+        <p className="flex min-h-touch items-center text-ink">
+          {t("code.resendIn", { seconds: left })}
+        </p>
+      ) : (
+        <Button type="submit" variant="quiet" disabled={pending} className="self-start px-0">
+          {t("code.resend")}
+        </Button>
+      )}
     </form>
   );
 }

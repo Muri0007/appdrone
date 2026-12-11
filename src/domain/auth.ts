@@ -54,7 +54,7 @@ function refinePassword(
   password: string,
   email: string | undefined,
   ctx: z.RefinementCtx,
-  path: string,
+  path?: string,
 ) {
   const issues = passwordIssues(password, email);
   const code: AuthErrorCode | null = issues.includes("too-short")
@@ -64,13 +64,23 @@ function refinePassword(
       : issues.includes("common")
         ? "passwordCommon"
         : null;
-  if (code) ctx.addIssue({ code: "custom", path: [path], message: code });
+  if (code) ctx.addIssue({ code: "custom", path: path ? [path] : [], message: code });
 }
+
+/**
+ * Senha com as regras que não dependem do e-mail, conferidas no próprio campo: assim o erro aparece mesmo quando
+ * outro campo também está errado (a regra no formulário inteiro, abaixo, só roda quando o resto está válido e
+ * acrescenta "não use o seu e-mail").
+ */
+const strongPassword = z
+  .string(err("passwordRequired"))
+  .min(1, err("passwordRequired"))
+  .superRefine((p, ctx) => refinePassword(p, undefined, ctx));
 
 export const signUpSchema = z
   .object({
     email: emailSchema,
-    password: z.string(err("passwordRequired")).min(1, err("passwordRequired")),
+    password: strongPassword,
     acceptTerms: z.literal([true, "on"], err("termsRequired")),
     captchaToken,
     next: z.string().optional(),
@@ -93,7 +103,7 @@ export type CodeInput = z.input<typeof codeSchema>;
 
 export const newPasswordSchema = z
   .object({
-    password: z.string(err("passwordRequired")).min(1, err("passwordRequired")),
+    password: strongPassword,
     /** Só para recusar senha feita com o próprio e-mail; o servidor usa o e-mail da sessão. */
     email: z.string().optional(),
   })

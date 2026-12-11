@@ -1,18 +1,23 @@
 "use client";
 
-import { Circle, CircleCheck } from "lucide-react";
+import { Circle, CircleAlert, CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { passwordIssues } from "@/domain/password";
 
-/** Requisitos da senha que vão ficando "ok" enquanto a pessoa digita (ícone + texto, nunca só cor). */
+/**
+ * Requisitos da senha que vão ficando "ok" enquanto a pessoa digita (ícone + texto, nunca só cor).
+ * Depois de uma tentativa com a senha recusada (`invalid`), o que falta ganha o ícone de alerta.
+ */
 export function PasswordRules({
   password,
   email,
   id,
+  invalid = false,
 }: {
   password: string;
   email?: string;
   id: string;
+  invalid?: boolean;
 }) {
   const t = useTranslations("auth.signUp");
   const issues = passwordIssues(password, email);
@@ -36,6 +41,8 @@ export function PasswordRules({
           <li key={r.key} className="flex items-start gap-2 text-ink">
             {r.ok ? (
               <CircleCheck className="mt-0.5 size-5 shrink-0 text-ok" aria-hidden />
+            ) : invalid ? (
+              <CircleAlert className="mt-0.5 size-5 shrink-0 text-alert" aria-hidden />
             ) : (
               <Circle className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden />
             )}

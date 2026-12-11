@@ -65,7 +65,12 @@ export function SignUpForm({
           />
         )}
       </AuthField>
-      <PasswordRules id="password-rules" password={password} email={email} />
+      <PasswordRules
+        id="password-rules"
+        password={password}
+        email={email}
+        invalid={Boolean(f.errorOf("password"))}
+      />
 
       <TermsCheckbox
         registration={f.form.register("acceptTerms")}

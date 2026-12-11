@@ -33,6 +33,9 @@ export function Turnstile({
   const widget = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [token, setToken] = useState("");
+  // Só ocupa lugar na tela quando a Cloudflare mostra um desafio; invisível, fica fora do fluxo
+  // (senão a caixa vazia vira um item a mais na pilha do formulário e abre um vão antes do botão).
+  const [interactive, setInteractive] = useState(false);
 
   useEffect(() => {
     if (!siteKey || !ready || !box.current || !window.turnstile) return;
@@ -45,6 +48,8 @@ export function Turnstile({
       callback: (t: string) => setToken(t),
       "expired-callback": () => setToken(""),
       "error-callback": () => setToken(""),
+      "before-interactive-callback": () => setInteractive(true),
+      "after-interactive-callback": () => setInteractive(false),
     });
     return () => {
       if (widget.current) window.turnstile?.remove(widget.current);
@@ -68,7 +73,10 @@ export function Turnstile({
         strategy="afterInteractive"
         onReady={() => setReady(true)}
       />
-      <div ref={box} />
+      <div
+        ref={box}
+        className={interactive ? undefined : "pointer-events-none absolute size-0 overflow-hidden"}
+      />
       <input type="hidden" name="captchaToken" value={token} />
     </>
   );

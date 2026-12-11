@@ -43,6 +43,9 @@
   convidado ou aceitado convite não conseguia excluir a conta.
 - Correção: o aviso de erro dos formulários, vazio, abria um vão acima do primeiro campo em todas as telas.
 - Correção: não havia como sair da conta dentro do app. Agora há "Sair da conta" no fim de Mais e "Sair deste aparelho" em Minha conta.
+- Revisão de design (capturas): o anti-robô invisível abria um vão antes do botão principal; em Criar conta, a senha
+  fraca só era apontada depois de marcar os termos (agora os dois erros aparecem juntos, com alerta nos requisitos que
+  faltam); as contagens "mandar de novo em N s" viraram texto comum em vez de botão apagado, difícil de ler no sol.
 - T2.10: testes ponta a ponta com Playwright (`pnpm e2e`): jornada completa de conta nova (cadastro → confirmação pelo
   e-mail no Mailpit → onboarding → sair → entrar → recuperar senha → senha antiga recusada, nova aceita), rotas do app
   exigem login, e isolamento entre empresas visto de fora (cookie de empresa adulterado no app; leitura, alteração e

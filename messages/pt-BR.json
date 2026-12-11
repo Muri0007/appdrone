@@ -120,7 +120,7 @@
       "submit": "Entrar",
       "submitting": "Entrando…",
       "resend": "Mandar outro código",
-      "resendIn": "Mandar outro código em {seconds} s",
+      "resendIn": "Dá para pedir outro código em {seconds} s.",
       "resent": "Mandamos um código novo. Use o mais recente.",
       "otherEmail": "Usar outro e-mail",
       "withPassword": "Entrar com senha",
@@ -153,7 +153,8 @@
       "resend": "Mandar de novo",
       "resending": "Mandando…",
       "resent": "Mandamos de novo. Pode levar alguns minutos.",
-      "otherEmail": "Usar outro e-mail"
+      "otherEmail": "Usar outro e-mail",
+      "resendIn": "Dá para mandar de novo em {seconds} s."
     },
     "forgot": {
       "title": "Recuperar senha",

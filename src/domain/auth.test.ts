@@ -40,6 +40,15 @@ describe("schemas de entrada", () => {
     );
     expect(r.errors.acceptTerms?.message).toBe("termsRequired");
   });
+  it("cadastro: senha fraca aparece junto com os termos desmarcados (não só depois de marcar)", async () => {
+    const r = await zodResolver(signUpSchema)(
+      { email: "maria@exemplo.com", password: "123456", acceptTerms: false as never },
+      undefined,
+      { fields: {}, shouldUseNativeValidation: false },
+    );
+    expect(r.errors.acceptTerms?.message).toBe("termsRequired");
+    expect(r.errors.password?.message).toBe("passwordTooShort");
+  });
   it("cadastro: senha curta, óbvia ou com o e-mail é recusada com o motivo", () => {
     const go = (password: string) => {
       const r = signUpSchema.safeParse({
