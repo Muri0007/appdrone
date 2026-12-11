@@ -6,6 +6,7 @@
 import type { EquipmentCosts } from "@/engine/equipment";
 import type { Pricing } from "@/engine/pricing";
 import type { Productivity } from "@/engine/productivity";
+import type { ScenarioGridRow, Scenarios } from "@/engine/scenarios";
 import type { SettingsDerived } from "@/engine/settings";
 import {
   AFTER_ITEMS,
@@ -31,6 +32,7 @@ export interface Computed {
   productivity: Productivity;
   stages: StagesResult;
   pricing: Pricing;
+  scenarios: Scenarios;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -295,6 +297,72 @@ for (let i = 0; i < 22; i++) {
   map(`Resultado!D${57 + i}`, (r) => pr(r).categories[i]!.shareOfDirect);
 }
 COST_DRIVERS.forEach((driver, i) => map(`Resultado!B${84 + i}`, (r) => pr(r).costByDriver[driver]));
+
+// ------------------------------------------------------------------ Cenários
+const ce = (r: Computed) => r.scenarios;
+map("Cenários!B9", (r) => ce(r).custom.fieldHours);
+map("Cenários!B10", (r) => ce(r).custom.fieldDays);
+map("Cenários!B11", (r) => ce(r).custom.directCost);
+map("Cenários!B12", (r) => ce(r).custom.totalCost);
+map("Cenários!B13", (r) => ce(r).custom.price);
+map("Cenários!B14", (r) => ce(r).custom.pricePerHa);
+map("Cenários!B15", (r) => ce(r).custom.ownerProfit);
+map("Cenários!B18", (r) => ce(r).integrityCost);
+map("Cenários!B19", (r) => ce(r).integrityCheck);
+map("Cenários!B56", (r) => ce(r).targetMarginPct);
+const GRID_COLUMNS = ["D", "E", "F", "G", "H", "I"] as const;
+function mapGrid(
+  firstRow: number,
+  rows: number,
+  columns: number,
+  pick: (r: Computed) => ScenarioGridRow<string>[],
+) {
+  for (let i = 0; i < rows; i++) {
+    map(`Cenários!B${firstRow + i}`, (r) => pick(r)[i]!.fieldHours);
+    map(`Cenários!C${firstRow + i}`, (r) => pick(r)[i]!.fieldDays);
+    for (let k = 0; k < columns; k++)
+      map(`Cenários!${GRID_COLUMNS[k]}${firstRow + i}`, (r) => pick(r)[i]!.cells[k]!);
+  }
+}
+mapGrid(24, 8, 5, (r) => ce(r).areaDistance);
+mapGrid(36, 7, 6, (r) => ce(r).weatherMargin);
+mapGrid(47, 8, 5, (r) => ce(r).marketPrice);
+
+/**
+ * ADR-0018: células em que o motor corrige a planilha de propósito. O valor esperado é refeito a partir das outras
+ * células da própria planilha, com a regra corrigida; fora das situações corrigidas, ele é igual ao da planilha.
+ */
+export type ExpectedFix = (
+  value: CellValue,
+  sheet: (cell: string) => CellValue,
+  input: (cell: string) => CellValue,
+) => CellValue;
+export const CORRECTED = new Map<string, { adr: string; fix: ExpectedFix }>();
+const n = (v: CellValue) => v as number;
+// Grade D com base "Lucro": a planilha multiplica a margem por (1 − parte dos pilotos) mesmo com prejuízo.
+for (let i = 0; i < 8; i++)
+  for (let k = 0; k < 5; k++)
+    CORRECTED.set(`Cenários!${GRID_COLUMNS[k]}${47 + i}`, {
+      adr: "ADR-0018 §1",
+      fix: (value, sheet, input) =>
+        input("Parâmetros!B16") === "Lucro" && typeof value === "number" && value < 0
+          ? value / (1 - n(sheet("Parâmetros!B18")))
+          : value,
+    });
+// Cenário personalizado: lucro do dono = preço − deduções − piloto − custo (a planilha usa preço × margem).
+CORRECTED.set("Cenários!B15", {
+  adr: "ADR-0018 §2",
+  fix: (value, sheet, input) => {
+    const price = n(sheet("Cenários!B13"));
+    const total = n(sheet("Cenários!B12"));
+    const deductions = price * n(sheet("Parâmetros!B55"));
+    const pilot =
+      input("Parâmetros!B16") === "Lucro"
+        ? n(sheet("Parâmetros!B18")) * Math.max(0, price - deductions - total)
+        : n(sheet("Parâmetros!B56")) * price;
+    return typeof value === "number" ? price - deductions - total - pilot : value;
+  },
+});
 
 /** Células que só montam texto de documento (F6/F8) ou repetem texto digitado: ficam fora da comparação. */
 export const TEXT_ONLY = new Map<string, string>();

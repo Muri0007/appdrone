@@ -22,3 +22,4 @@ Todas as ADRs da F0 foram **aceitas pelo dono em 10/12/2026** ("seguir com as re
 | [0015](ADR-0015-repositorio-publico.md) | Repositório público no GitHub (proteção de branch grátis) | Aceita |
 | [0016](ADR-0016-autenticacao-multiempresa.md) | Autenticação no servidor (cookie httpOnly), Turnstile, limite no Postgres, empresa ativa em cookie | Aceita |
 | [0017](ADR-0017-motor-f3.md) | Motor da F3: listas livres, todo número no motor, casos de ouro no git, `explain` estruturado, `fast-check` | Aceita |
+| [0018](ADR-0018-correcoes-cenarios.md) | Cenários: margem com prejuízo na base Lucro e lucro real do cenário personalizado; taxa 0 sem base | Aceita |

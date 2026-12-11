@@ -60,3 +60,9 @@ Este glossário cresce a cada tarefa do motor. O mapa completo célula → funç
 | perda por vento, clima e paradas | `weather_loss` |
 | horas por hectare (`hha`) | `hours_per_ha` |
 | situação OK / ALERTA | `status: "ok" \| "alert"` |
+| tipo de custo (por hectare, por hora de campo, por dia, por viagem, por km, fixo, viagens extras) | `CostDriver` (`perHa`, `perFieldHour`, `perFieldDay`, `perTrip`, `perKm`, `fixed`, `extraTrips`) |
+| categoria de custo ("para onde vai o dinheiro") | `CostCategory` |
+| divisor do preço | `priceDivisor` |
+| preço adotado / praticado | `adoptedPricePerHa` |
+| motor de cenários | `costByDriver` + `computeScenarios` |
+| situação do preço (prejuízo, abaixo da margem, OK) | `ProfitStatus` (`loss`, `below_target`, `ok`) |

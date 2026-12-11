@@ -55,6 +55,13 @@
 
   Resultado e Parâmetros batem inteiros com a planilha nos 59 casos.
 - Correção no mapa de ouro: o comentário de `TEXT_ONLY` tinha sumido numa edição da T3.4 (sem efeito nos testes).
+- T3.6: `engine/scenarios` calcula a aba Cenários.
+  - Cenário personalizado e teste de integridade (o motor de cenários refaz o custo direto).
+  - Três grades: área × distância, vento × margem e área × preço de mercado.
+  - As 178 células batem com a planilha nos 59 casos, com duas correções aprovadas pelo dono (ADR-0018):
+    - na grade de preço de mercado com a base "Lucro", o prejuízo é todo do dono, como no Resultado;
+    - o lucro do cenário personalizado é o lucro real quando o divisor do preço bate no piso de 5%.
+  - Sem base (área 0 ou zero horas de campo), as taxas dão 0 em vez de erro.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
