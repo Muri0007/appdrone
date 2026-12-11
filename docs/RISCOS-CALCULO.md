@@ -3,7 +3,7 @@
 Status: **proposta F0**. Fonte: `reference/formulas-por-aba.md` e `reference/modelo-excel.json`.
 Verificação do oráculo (10/12/2026): o interpretador reproduz as **1.458 fórmulas** com **0 divergências** no cenário padrão.
 
-## A. Decisões que preciso de você (conflito planilha × CLAUDE.md)
+## A. Conflitos planilha × CLAUDE.md (decididos em 10/12/2026: A1 → ADR-0010, A3 → ADR-0011, A2 conforme proposta)
 | # | Ponto | Onde | Conflito | Proposta |
 |---|---|---|---|---|
 | A1 | **Preço por hectare adotado é arredondado para cima em R$ inteiros** quando você não informa um preço | `Resultado!B24 = ROUNDUP(B17,0)` | O CLAUDE.md §5 manda "arredondar só na apresentação", mas aqui o arredondamento **muda receita, lucro e margem** | Manter igual à planilha (é regra de negócio, não apresentação) e mostrar na tela "preço sugerido R$ 119,32 → adotado R$ 120,00 (arredondado para cima)" (valores do cenário padrão). Registrar em ADR. |

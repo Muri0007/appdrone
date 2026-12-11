@@ -13,4 +13,4 @@ Base: proposta da `docs/fases/F10-planos-cobranca.md` (T10.1).
 - Cobrança mensal e anual (desconto anual a definir). Provedor via `BillingProvider` (Stripe primeiro).
 - Fim do teste/inadimplência: modo somente leitura com exportação liberada; dados nunca apagados por falta de pagamento.
 - **Nenhum valor em R$ foi inventado**: preços entram na F10 após decisão do dono.
-- Observação: a F10 fala em "drones ilimitados" no Profissional, mas o motor (planilha) suporta **até 3 drones por serviço**. Interpretação proposta: frota cadastrada ilimitada, até 3 por serviço. **Confirmar.**
+- Observação: a F10 fala em "drones ilimitados" no Profissional, mas o motor (planilha) suporta **até 3 drones por serviço**. Decidido (10/12/2026): frota cadastrada ilimitada no Profissional, **até 3 drones de pulverização por serviço**.

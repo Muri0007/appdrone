@@ -5,5 +5,6 @@
   offline com Dexie + fila; Vercel + Supabase sa-east-1; Resend; JSONB versionado para etapas + tabelas para listas de campo.
 - Oráculo verificado: 1.458 fórmulas, 0 divergências.
 - Pendentes do dono: nome/marca (AgroCusto provisório), público, concorrentes, preços, data do MVP, CSV da DJI,
-  decisões A1–A3 de `docs/RISCOS-CALCULO.md`, dúvidas 1–4 de `docs/MARCA.md`.
-- Bloqueios da F1: instalar plugin `frontend-design`; `corepack enable` para pnpm; Docker para Supabase local.
+  dúvidas 1–3 de `docs/MARCA.md` (ícones, `paper-2`, `input-soft`).
+- Decididos: ADR-0010 (preço adotado arredondado), ADR-0011 (área obrigatória), ADR-0012 (cores por contraste), até 3 drones por serviço.
+- Ambiente: plugin `frontend-design` e pnpm instalados; Docker Desktop em instalação (requer WSL2).

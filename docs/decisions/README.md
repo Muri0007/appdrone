@@ -13,4 +13,7 @@ Todas as ADRs da F0 foram **aceitas pelo dono em 10/12/2026** ("seguir com as re
 | [0006](ADR-0006-hospedagem.md) | Vercel + Supabase sa-east-1; local/staging/prod | Aceita |
 | [0007](ADR-0007-email.md) | Resend com SPF/DKIM/DMARC | Aceita |
 | [0008](ADR-0008-modelo-de-dados.md) | Colunas para o filtrável + JSONB versionado para etapas | Aceita |
-| [0009](ADR-0009-planos-rascunho.md) | Rascunho de planos e limites | Rascunho (fecha na F10) |
+| [0009](ADR-0009-planos-rascunho.md) | Rascunho de planos e limites (até 3 drones por serviço) | Rascunho (fecha na F10) |
+| [0010](ADR-0010-preco-adotado-arredondado.md) | Preço/ha adotado arredondado para cima, como na planilha | Aceita |
+| [0011](ADR-0011-area-obrigatoria.md) | Área do serviço obrigatória (> 0) | Aceita |
+| [0012](ADR-0012-uso-de-cores-por-contraste.md) | Uso das cores de função conforme contraste; tokens inalterados | Aceita |
