@@ -6,12 +6,14 @@ import { RevokeDeviceButton, SignOutOthersButton } from "@/components/account/de
 import { NameForm } from "@/components/account/name-form";
 import { SensitiveDialog } from "@/components/account/sensitive-dialog";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { List, ListRow } from "@/components/ui/list";
 import { Notice } from "@/components/ui/notice";
 import { formatDateTime } from "@/lib/format";
 import { maskEmail } from "@/lib/mask";
 import { describeUserAgent } from "@/lib/user-agent";
 import { hasRecentLogin, requireUser } from "@/server/auth/session";
+import { signOutAction } from "@/server/actions/auth";
 import { authPageContext } from "@/server/page-context";
 import { createClient } from "@/server/supabase/server";
 
@@ -123,7 +125,17 @@ export default async function AccountPage({ searchParams }: PageProps<"/mais/con
                 detail={t("devices.lastActive", {
                   date: formatDateTime(d.updated_at ?? d.created_at),
                 })}
-                trailing={d.current ? null : <RevokeDeviceButton id={d.id} name={d.name} />}
+                trailing={
+                  d.current ? (
+                    <form action={signOutAction}>
+                      <Button type="submit" variant="secondary">
+                        {t("devices.signOutThis")}
+                      </Button>
+                    </form>
+                  ) : (
+                    <RevokeDeviceButton id={d.id} name={d.name} />
+                  )
+                }
               />
             ))}
           </List>

@@ -42,6 +42,7 @@
   confirmação (senha ou código por e-mail) se o último login passou de 10 minutos. Correção no banco: quem já tinha
   convidado ou aceitado convite não conseguia excluir a conta.
 - Correção: o aviso de erro dos formulários, vazio, abria um vão acima do primeiro campo em todas as telas.
+- Correção: não havia como sair da conta dentro do app. Agora há "Sair da conta" no fim de Mais e "Sair deste aparelho" em Minha conta.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

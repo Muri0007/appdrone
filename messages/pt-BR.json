@@ -74,7 +74,8 @@
       "soon": "Disponível em breve",
       "activeOrganization": "Empresa ativa",
       "teamDetail": "Pessoas e convites",
-      "accountDetail": "Seus dados, senha, aparelhos"
+      "accountDetail": "Seus dados, senha, aparelhos",
+      "signOut": "Sair da conta"
     }
   },
   "errors": {

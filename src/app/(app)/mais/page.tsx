@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/page-header";
 import { OrgSwitcher } from "@/components/shell/org-switcher";
+import { Button } from "@/components/ui/button";
 import { List, ListRow } from "@/components/ui/list";
+import { signOutAction } from "@/server/actions/auth";
 import { getMemberships, requireMember } from "@/server/auth/organization";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,6 +42,11 @@ export default async function Page() {
           ),
         )}
       </List>
+      <form action={signOutAction} className="mt-8">
+        <Button type="submit" variant="secondary" className="w-full md:w-auto">
+          {t("signOut")}
+        </Button>
+      </form>
     </>
   );
 }
