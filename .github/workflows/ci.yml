@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   check:
-    name: lint, typecheck, test, contraste, build
+    name: CI
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
