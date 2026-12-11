@@ -4,6 +4,7 @@
     "description": "Custo, preço por hectare e relatório de serviços de pulverização com drone."
   },
   "ui": {
+    "keepValue": "Manter este valor",
     "yes": "Sim",
     "no": "Não",
     "close": "Fechar",
@@ -73,6 +74,7 @@
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve",
       "activeOrganization": "Empresa ativa",
+      "parametersDetail": "Combustível, pessoas, custos fixos, impostos e margem",
       "teamDetail": "Pessoas e convites",
       "accountDetail": "Seus dados, senha, aparelhos",
       "signOut": "Sair da conta"
@@ -489,6 +491,85 @@
       "notFound": "Não encontramos este cadastro. Ele pode ter sido removido.",
       "generic": "Não foi possível salvar. Tente de novo em instantes."
     },
+    "form": {
+      "errorSummary": "{count, plural, one {1 campo precisa de ajuste} other {# campos precisam de ajuste}}",
+      "unsaved": "{count, plural, one {1 mudança não salva} other {# mudanças não salvas}}",
+      "saving": "Salvando…",
+      "viewAccount": "Ver a conta",
+      "readOnly": "Só o titular e os administradores mudam estes valores. Você pode ver como estão.",
+      "conflictTitle": "Este cadastro foi mudado em outro aparelho",
+      "conflictBody": "Suas mudanças continuam na tela. Veja a versão nova ou salve as suas por cima.",
+      "conflictReload": "Ver a versão nova",
+      "conflictOverwrite": "Salvar as minhas por cima",
+      "leaveTitle": "Sair sem salvar?",
+      "leaveBody": "Você tem mudanças que ainda não foram salvas.",
+      "leaveStay": "Continuar editando",
+      "leaveGo": "Sair sem salvar",
+      "staleNote": "Corrija os campos em vermelho para atualizar a conta.",
+      "affects": "Muda na conta: {lines}.",
+      "remove": "Remover",
+      "removed": "{name} removido.",
+      "undo": "Desfazer"
+    },
+    "settings": {
+      "title": "Parâmetros da empresa",
+      "intro": "Valem para todos os serviços novos.",
+      "examples": "{count, plural, =0 {Todos os valores foram revisados.} one {1 valor ainda é exemplo.} other {# valores ainda são exemplo.}}",
+      "save": "Salvar parâmetros",
+      "saved": "Parâmetros salvos.",
+      "sections": {
+        "fuelEnergy": "Combustível e energia",
+        "people": "Pagamento das pessoas",
+        "lodging": "Hospedagem",
+        "capital": "Capital e uso no ano",
+        "fixedCosts": "Custos fixos do mês",
+        "pricing": "Impostos, riscos e margem"
+      },
+      "groups": {
+        "helper": "Auxiliar de campo",
+        "pilot": "Piloto",
+        "other": "Trabalho fora do campo"
+      },
+      "fixed": {
+        "name": "Nome do custo",
+        "amount": "Valor por mês",
+        "add": "Adicionar custo fixo",
+        "remove": "Remover custo",
+        "total": "Total por mês",
+        "keepAll": "Manter estes valores",
+        "empty": "Nenhum custo fixo. Se você paga contabilidade, internet ou aluguel de galpão mesmo sem voar, adicione aqui."
+      },
+      "conta": {
+        "fixed": {
+          "title": "Custos fixos do mês",
+          "total": "Custos fixos do mês",
+          "hours": "Horas de campo faturadas por mês",
+          "result": "Custo fixo por hora de campo",
+          "resultShort": "Custo fixo por hora de campo",
+          "none": "Sem horas faturadas, o custo fixo não entra no preço."
+        },
+        "price": {
+          "title": "De cada {amount} cobrados",
+          "pilots": "{count, plural, one {1 piloto} other {# pilotos}}",
+          "pilotsLabel": "Quantos pilotos no serviço",
+          "deductions": "Impostos, inadimplência, taxas e prazo",
+          "deductionsFormula": "Impostos {tax} + inadimplência {badDebt} + taxas {fees} + custo do prazo {financing}",
+          "pilot": "Piloto",
+          "pilotFormula": {
+            "gross_revenue": "{share} da receita bruta",
+            "net_revenue": "{share} da receita sem impostos",
+            "profit": "Sai da sua margem: a porcentagem é sobre o lucro"
+          },
+          "margin": "Sua margem",
+          "marginFormula": "Margem desejada de {margin}",
+          "marginProfitFormula": "Margem desejada de {margin}, mais a parte do piloto",
+          "result": "Sobra para pagar os custos",
+          "rule": "Preço = custo ÷ {divisor}",
+          "example": "Se o custo total do serviço for {cost}, o preço sugerido é {price}.",
+          "resultShort": "Sobra para os custos de cada {amount}"
+        }
+      }
+    },
     "warnings": {
       "fewHours": "Com {hours} h por mês, cada hora de campo carrega {perHour} de custo fixo. Confira se é isso mesmo.",
       "dividerTwoPilots": "Com 2 pilotos, sobra só {leftover} do preço para pagar os custos. Confira a porcentagem do piloto e a margem."
@@ -557,7 +638,8 @@
         "help": "Confirme com seu contador."
       },
       "badDebtPct": {
-        "label": "Provisão para inadimplência"
+        "label": "Provisão para inadimplência",
+        "help": "Parte do que você cobra que acaba não sendo paga (calote ou atraso muito longo). Entra no preço como reserva."
       },
       "paymentFeesPct": {
         "label": "Comissões e taxas de meio de pagamento",

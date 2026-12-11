@@ -39,6 +39,17 @@
 
   /* Tipografia (DESIGN §5): Bricolage para títulos e números grandes; Atkinson para corpo e campos */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  /* A linha da conta pisca uma vez quando o número muda (F4). Só responde à digitação; movimento reduzido anula. */
+  --animate-conta-flash: conta-flash 700ms ease-out;
+  @keyframes conta-flash {
+    from {
+      background-color: var(--brand-50);
+    }
+    to {
+      background-color: transparent;
+    }
+  }
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
   /* Escala 0,8125 · 1 · 1,125 · 1,375 · 1,75 · 2,5 · 3,5 rem */

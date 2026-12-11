@@ -35,6 +35,8 @@ export default async function Page() {
         {items.map((k) =>
           k === "team" ? (
             <ListRow key={k} title={t(k)} detail={t("teamDetail")} href="/mais/equipe" />
+          ) : k === "parameters" ? (
+            <ListRow key={k} title={t(k)} detail={t("parametersDetail")} href="/mais/parametros" />
           ) : k === "account" ? (
             <ListRow key={k} title={t(k)} detail={t("accountDetail")} href="/mais/conta" />
           ) : (

@@ -17,6 +17,18 @@
   - 18 mensagens novas em `cadastros.errors` e 2 avisos; `tooLarge` agora diz o limite;
   - o motor passa a exportar `computeSettingsDerived`, `computePriceFactors`, `computeEquipmentCosts` (só leitura, sem mudar versão);
   - 4 ações novas de auditoria registradas no código e conferidas contra o banco.
+- T4.2: tela **Parâmetros da empresa** (`/mais/parametros`), com a "conta armada" ao lado:
+  - seis seções na ordem da planilha; a empresa nova começa com os 16 exemplos marcados como "exemplo" e com os nomes dos
+    10 custos fixos; o valor deixa de ser exemplo quando muda ou quando a pessoa toca em "Manter este valor";
+  - a conta (custo fixo por hora; "de cada R$ 100 cobrados": impostos, piloto, margem e o que sobra para os custos) muda
+    enquanto a pessoa digita e destaca as linhas que o campo em foco alimenta; no celular fica numa barra fixa com o botão
+    de salvar e abre inteira numa folha;
+  - botão "Salvar parâmetros" (só titular e admin; os outros só leem), aviso ao sair com mudanças, resumo de erros no topo,
+    conflito entre aparelhos ("Ver a versão nova" ou "Salvar as minhas por cima");
+  - ação `saveSettingsAction` valida de novo no servidor, só remove marcas de exemplo (nunca coloca) e grava auditoria sem valores;
+  - o motor ganhou `priceFromCost` (mesma conta de antes, só exposta para a tela); versão e casos de ouro não mudaram;
+  - testes: unidade (formulário, seções, marcas de exemplo) e 5 de ponta a ponta, entre eles "a conta muda em menos de
+    100 ms com a CPU 4× mais lenta"; o motor e o formulário somam 9,8 kB comprimidos no navegador.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

@@ -124,7 +124,7 @@ export function computeJob(
  * resultado do `computeJob`, então não mexem na versão.
  */
 export { computeEquipmentCosts } from "@/engine/equipment";
-export { computePriceFactors, MIN_PRICE_DIVISOR } from "@/engine/pricing";
+export { computePriceFactors, MIN_PRICE_DIVISOR, priceFromCost } from "@/engine/pricing";
 export { computeSettingsDerived } from "@/engine/settings";
 
 export type * from "@/engine/types";

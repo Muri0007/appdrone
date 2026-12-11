@@ -131,6 +131,14 @@ export function computePriceFactors(
   };
 }
 
+/** Preço sugerido a partir do custo total: custo ÷ divisor do preço (usado no cálculo e na tela de Parâmetros). */
+export function priceFromCost(
+  totalCost: number,
+  factors: Pick<PriceFactors, "priceDivisor">,
+): number {
+  return totalCost / factors.priceDivisor;
+}
+
 export function computePricing(
   job: JobInput,
   settings: CompanySettings,
@@ -155,7 +163,7 @@ export function computePricing(
   const contingency = directCost * s.contingencyPct;
   const totalCost = directCost + contingency;
   const minimumPrice = totalCost / (1 - deductionsPct - factors.pilotPriceSharePct);
-  const suggestedPrice = totalCost / factors.priceDivisor;
+  const suggestedPrice = priceFromCost(totalCost, factors);
   const suggestedPricePerHa = perHa(suggestedPrice);
 
   const adoptedPricePerHa =
