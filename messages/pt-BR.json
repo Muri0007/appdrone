@@ -46,9 +46,27 @@
   "pages": {
     "home": {
       "title": "Início",
-      "emptyTitle": "Comece pelos seus equipamentos",
-      "emptyText": "Cadastre drones, baterias, gerador e veículo uma vez. Depois cada orçamento sai em poucos minutos.",
-      "passwordChanged": "Senha trocada. Use a senha nova da próxima vez que entrar."
+      "passwordChanged": "Senha trocada. Use a senha nova da próxima vez que entrar.",
+      "checklist": {
+        "title": "{count, plural, one {Falta # passo para orçar com precisão} other {Faltam # passos para orçar com precisão}}",
+        "intro": "O app começa com os números de exemplo da planilha. Troque pelos seus para o preço sair certo.",
+        "listLabel": "Passos de configuração",
+        "doneTitle": "Cadastros completos",
+        "doneBody": "Revise quando o diesel ou o imposto mudar.",
+        "steps": {
+          "settings": "Parâmetros da empresa",
+          "drones": "Drones e baterias",
+          "generatorVehicle": "Gerador e veículo",
+          "ppeSupport": "EPIs e equipamentos de apoio",
+          "mapping": "Drone de mapeamento"
+        },
+        "status": {
+          "done": "Tudo revisado",
+          "missing": "Nada cadastrado",
+          "optedOut": "Não tenho",
+          "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
+        }
+      }
     },
     "jobs": {
       "title": "Serviços",
@@ -78,6 +96,9 @@
       "parametersDetail": "Combustível, pessoas, custos fixos, impostos e margem",
       "teamDetail": "Pessoas e convites",
       "accountDetail": "Seus dados, senha, aparelhos",
+      "pending": "{count, plural, one {# passo pendente} other {# passos pendentes}}",
+      "reviewed": "Tudo revisado",
+      "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
       "signOut": "Sair da conta"
     }
   },

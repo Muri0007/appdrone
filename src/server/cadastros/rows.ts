@@ -38,6 +38,9 @@ export type SaveOutcome =
   | { ok: true; id: string; updatedAt: string }
   | { ok: false; error: CadastroErrorCode; currentUpdatedAt?: string | null };
 
+/** O kit de baterias não tem `deleted_at`: ele nasce e some junto com o drone. */
+const isSoft = (table: CadastroTable) => table !== "batteries";
+
 /** Grava só se ninguém mudou a linha desde que a tela a leu (`updated_at` igual); senão devolve "conflict". */
 export async function updateVersioned(
   db: Db,
@@ -47,22 +50,23 @@ export async function updateVersioned(
   payload: Row,
   expectedUpdatedAt: string,
 ): Promise<SaveOutcome> {
-  const { data, error } = await from(db, table)
+  let update = from(db, table)
     .update(payload as never)
     .eq("id", id)
     .eq("organization_id", orgId)
-    .eq("updated_at", expectedUpdatedAt)
-    .is("deleted_at", null)
-    .select("id, updated_at");
+    .eq("updated_at", expectedUpdatedAt);
+  if (isSoft(table)) update = update.is("deleted_at", null);
+  const { data, error } = await update.select("id, updated_at");
   if (error) return { ok: false, error: errorCodeOf(error) };
   if (!data?.length) {
     const { data: now } = await from(db, table)
-      .select("updated_at, deleted_at")
+      .select("*")
       .eq("id", id)
       .eq("organization_id", orgId)
       .maybeSingle();
-    if (!now || now.deleted_at) return { ok: false, error: "notFound" };
-    return { ok: false, error: "conflict", currentUpdatedAt: now.updated_at };
+    const current = now as Row | null;
+    if (!current || current.deleted_at) return { ok: false, error: "notFound" };
+    return { ok: false, error: "conflict", currentUpdatedAt: current.updated_at as string };
   }
   return { ok: true, id: data[0].id, updatedAt: data[0].updated_at };
 }

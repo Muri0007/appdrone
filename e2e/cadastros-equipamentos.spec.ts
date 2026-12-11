@@ -83,6 +83,23 @@ test.describe("titular (Ana)", () => {
     ).toBeVisible();
   });
 
+  test("kit de baterias: muda o preço, salva e a conta por ciclo acompanha", async ({ page }) => {
+    await page.goto("/mais/equipamentos/drones");
+    await addDroneFromPicker(page, "Cadastrar drone", "Outro modelo");
+    await page.getByRole("link", { name: "Editar o kit de baterias" }).click();
+    await expect(aside(page).getByRole("status")).toContainText(/R\$\s11,67/);
+    await page.locator("#kit-price").fill("30000");
+    await expect(aside(page).getByRole("status")).not.toContainText(/R\$\s11,67/);
+    await page.getByRole("button", { name: "Salvar kit" }).click();
+    await expect(page.getByText("Kit salvo.")).toBeVisible();
+    // Salvar de novo (agora a linha existe): atualiza com a versão certa, sem conflito.
+    await page.locator("#kit-price").fill("31000");
+    await page.getByRole("button", { name: "Salvar kit" }).click();
+    await expect(page.getByText("Kit salvo.").first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator("#kit-price")).toHaveValue(/31\.000/);
+  });
+
   test("no máximo 3 drones; no limite não oferece adicionar", async ({ page }) => {
     await page.goto("/mais/equipamentos/drones");
     await addDroneFromPicker(page, "Cadastrar drone", "Outro modelo");

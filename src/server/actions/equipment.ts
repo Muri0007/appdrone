@@ -172,13 +172,14 @@ async function saveWithFlags(params: {
 
   let stored: { values: unknown; flags: string[]; updatedAt: string } | null = null;
   if (params.rowId) {
-    const { data, error } = await params.db
+    let read = params.db
       .from(params.table as "drones")
       .select("*")
       .eq("id", params.rowId)
-      .eq("organization_id", params.orgId)
-      .is("deleted_at", null)
-      .maybeSingle();
+      .eq("organization_id", params.orgId);
+    // O kit de baterias não tem `deleted_at` (some junto com o drone).
+    if (params.table !== "batteries") read = read.is("deleted_at", null);
+    const { data, error } = await read.maybeSingle();
     if (error) return fail("generic");
     if (!data) return fail("notFound");
     stored = {

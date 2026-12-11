@@ -60,6 +60,15 @@
     localização" (GPS do aparelho, sem serviço externo) e "Ver no mapa" por link `geo:`;
   - qualquer membro cadastra e edita (decisão 9); a RLS já garantia isso no banco;
   - a coluna "Último serviço" da lista fica para a F5, quando houver serviço para mostrar.
+- T4.6: checklist de configuração no Início ("Faltam 3 passos para orçar com precisão"):
+  - lista de status (não é sequência): Parâmetros, Drones e baterias, Gerador e veículo, EPIs e apoio, e Drone de
+    mapeamento só para quem faz mapeamento; cada linha mostra "N valores de exemplo", "Nada cadastrado" ou "Tudo revisado" e
+    leva ao lugar certo; "Não tenho" conta como pronto;
+  - um passo só fica pronto sem nenhum valor de exemplo; com tudo pronto vira "Cadastros completos";
+  - decisão a confirmar: o apoio pode ficar vazio (nem toda empresa tem reboque), mas é preciso pelo menos um EPI;
+  - a tela Mais mostra o mesmo em cada linha ("Tudo revisado", "16 valores de exemplo", "3 passos pendentes");
+  - corrigido: salvar o kit de baterias dava erro, porque a gravação filtrava por uma coluna que o kit não tem
+    (`deleted_at`); agora o kit grava e atualiza, com teste E2E.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
