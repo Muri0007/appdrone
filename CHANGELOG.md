@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Não lançado]
+### F2 – Autenticação e multiempresa (em andamento)
+- Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
+- T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,
+  todas com RLS; funções `create_organization`, `accept_invitation`, `rate_limit_hit`, `my_sessions`; bucket privado de logotipos;
+  89 testes pgTAP (cobertura de RLS, isolamento A × B, regras); seed com 2 contas locais; job de CI "RLS e E2E".
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

@@ -18,9 +18,15 @@ pnpm dev            # http://localhost:3000
 pnpm db:start       # sobe Postgres, Auth, Storage e o Studio (http://127.0.0.1:54323)
 pnpm db:status      # mostra URL e chaves locais: copie a anon key e a service role para .env.local
 pnpm db:reset       # recria o banco: aplica supabase/migrations e supabase/seed.sql
-pnpm db:types       # gera src/server/db/types.ts a partir do banco local
+pnpm db:test        # testes pgTAP de RLS e regras (supabase/tests)
+pnpm db:types       # gera src/server/db/types.ts a partir do banco local (o CI confere se está em dia)
 pnpm db:stop
 ```
+Contas de exemplo do seed (**só no banco local**): `ana@exemplo.local` / `senha-local-ana` (empresa "Pulveriza Exemplo MT") e
+`bia@exemplo.local` / `senha-local-bia` (empresa "Drone Exemplo GO"). E-mails enviados pelo banco local aparecem no Mailpit:
+http://127.0.0.1:54324 (nada sai para a internet).
+
+Desfazer uma migração (só local/staging): cada migração tem um par em `supabase/rollback/<nome>.down.sql`.
 Regras: toda mudança de banco é uma migração nova (`pnpm exec supabase migration new <nome>`); nunca alterar o banco "na mão";
 toda tabela de negócio tem `organization_id` + RLS (CLAUDE.md §6).
 

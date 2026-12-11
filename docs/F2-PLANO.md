@@ -41,7 +41,7 @@ Todas as tabelas em `public` com RLS ligada; `anon` sem acesso a nada. Funções
 | `rate_limits` | `key`, `window_start`, `count` | Ninguém pela API; só o servidor. |
 | Storage `org-logos` (privado) | `org_id/logo.webp` · PNG/JPG/WebP até 2 MB (sem SVG, por segurança) | Lê: membros. Envia/troca: owner/admin. |
 
-Eventos do `audit_log` (T2.8): login (gatilho em `auth.sessions`, pega todo tipo de login), saída, troca de senha e de e-mail,
+Eventos do `audit_log` (T2.8): login (gravado pelo servidor, já que todo login passa por ele: ADR-0016), saída, troca de senha e de e-mail,
 convite criado/cancelado/aceito, mudança de papel, exportação de dados, exclusão de conta. "Emissão de documento" e "mudança de
 plano" já ficam na lista de ações, mas só passam a ser gravados na F6/F8 e na F10.
 
