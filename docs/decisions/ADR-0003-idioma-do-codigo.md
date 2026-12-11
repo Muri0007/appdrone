@@ -8,8 +8,8 @@ Status: Aceita · 10/12/2026
 ## Decisão
 **A. Inglês**, com **glossário obrigatório** em `docs/GLOSSARIO.md` (criado na F3), por exemplo:
 `job` = serviço, `sortie` = voo/sortie, `helper` = auxiliar, `pilot` = piloto, `field_day` = dia de campo,
-`unexpected_expense` = imprevisto, `purchase` = compra, `daily_log` = diário de campo, `app_record` = dados do app,
-`closing` = fechamento, `proposal` = orçamento/proposta.
+`job_extra` = imprevisto, `job_purchase` = compra, `field_log` = diário de campo, `field_application` = dados do app (aplicação),
+`closing` = fechamento, `quote` = orçamento/proposta.
 - Interface e textos: pt-BR via catálogo de mensagens (next-intl).
 - Commits: Conventional Commits **em inglês**.
 - Exceção: documentos em `docs/` ficam em português (são para o dono).

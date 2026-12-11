@@ -1,12 +1,16 @@
 # ADR-0009 – Planos e limites (rascunho)
 Status: Rascunho · fecha na F10 · **preços a definir pelo dono**
 
-| Plano | Para quem | Limites propostos |
+Base: proposta da `docs/fases/F10-planos-cobranca.md` (T10.1).
+
+| Plano | Para quem | Limites propostos (a validar) |
 |---|---|---|
-| Teste grátis | Todos | 14 dias (a definir), todas as funções, sem cartão |
-| Essencial | 1 operador, 1–3 drones | 1 usuário, serviços ilimitados, PDFs com a marca |
-| Equipe | Empresas com pilotos | até 5 usuários, papéis, relatórios por piloto |
+| Teste grátis | Todos | 14 dias, sem cartão. A decidir: pode emitir proposta para cliente real? (recomendo **sim, com marca d'água "período de teste"**) |
+| Essencial | Operador solo | 1 usuário, até N serviços/mês (N a definir), 1 drone de pulverização |
+| Profissional | Prestador estabelecido | Até 3 drones (limite da planilha), relatórios, importação CSV, marca própria nos PDFs |
+| Equipe (futuro) | Empresas com pilotos | Vários usuários e papéis |
 
 - Cobrança mensal e anual (desconto anual a definir). Provedor via `BillingProvider` (Stripe primeiro).
-- Fim do teste/inadimplência: modo somente leitura (dados nunca são apagados por falta de pagamento).
+- Fim do teste/inadimplência: modo somente leitura com exportação liberada; dados nunca apagados por falta de pagamento.
 - **Nenhum valor em R$ foi inventado**: preços entram na F10 após decisão do dono.
+- Observação: a F10 fala em "drones ilimitados" no Profissional, mas o motor (planilha) suporta **até 3 drones por serviço**. Interpretação proposta: frota cadastrada ilimitada, até 3 por serviço. **Confirmar.**
