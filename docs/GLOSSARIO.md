@@ -66,3 +66,5 @@ Este glossário cresce a cada tarefa do motor. O mapa completo célula → funç
 | preço adotado / praticado | `adoptedPricePerHa` |
 | motor de cenários | `costByDriver` + `computeScenarios` |
 | situação do preço (prejuízo, abaixo da margem, OK) | `ProfitStatus` (`loss`, `below_target`, `ok`) |
+| calcular o serviço | `computeJob` |
+| "Por que este valor?" (receita de cada custo) | `explainCosts` → `CostExplanation` (parcelas `ExplainPart`, fatores `ExplainFactor`) |

@@ -97,6 +97,12 @@
   - um fechamento sem dados reais repete o previsto;
   - o cenário personalizado com os dados do serviço dá o preço do Resultado.
 - O CI roda os testes com cobertura e falha se o motor (`src/engine`) ficar abaixo de 95%.
+- T3.10: `explainCosts` ("Por que este valor?") dá a receita de cada uma das 43 linhas de custo em dados.
+  - Cada linha é uma soma de parcelas, e cada parcela é um produto de fatores (valor, unidade e o que é).
+  - Quando uma opção do serviço zera a linha, a explicação diz qual opção foi.
+  - O texto fica em `messages/pt-BR.json` (`calcExplain` e 8 unidades novas).
+  - Um teste confere, nos 59 casos de ouro e em 200 entradas sorteadas, que as parcelas refazem o total de cada linha.
+  - Outro teste monta o texto do caso padrão em `src/domain/calc/__snapshots__/explicacao-caso-padrao.md`, para revisão.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

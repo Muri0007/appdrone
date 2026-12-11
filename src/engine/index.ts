@@ -122,3 +122,12 @@ export type { Scenarios } from "@/engine/scenarios";
 export type { SettingsDerived } from "@/engine/settings";
 export type { CostCategory, CostDriver, StagesResult } from "@/engine/stages";
 export { COST_CATEGORIES, COST_DRIVERS } from "@/engine/stages";
+export {
+  type CostExplanation,
+  EXPLAIN_OFF,
+  EXPLAIN_TERMS,
+  EXPLAIN_UNITS,
+  type ExplainFactor,
+  type ExplainPart,
+  explainCosts,
+} from "@/engine/explain";
