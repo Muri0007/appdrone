@@ -25,6 +25,10 @@
   Os testes conferem o seguinte:
   - os schemas produzem exatamente os tipos do motor;
   - os 59 casos de ouro passam, menos os 3 que o produto bloqueia de propósito (área 0, nenhum drone, zero baterias).
+- T3.2: `engine/equipment` e `engine/settings`: custo por hora de cada drone, bateria por ciclo, energia por sortie,
+  gerador por hora, veículo por km, drone de mapeamento por hora, EPIs por pessoa/dia e apoio por dia de campo,
+  além do rateio do custo fixo e das deduções do preço. As 99 células de Parâmetros e Equipamentos batem com a planilha
+  nos 59 casos de ouro. O teste de ouro agora compara célula a célula, conforme o mapa `__fixtures__/cell-map.ts`.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
