@@ -120,6 +120,18 @@
     - MINOR: saída nova;
     - PATCH: mesmos resultados.
   - Um teste guarda a impressão digital dos resultados dos 59 casos de ouro para cada versão. Ele falha se um resultado mudar sem a versão subir.
+- T3.12: `docs/MOTOR.md` explica o motor:
+  - funções com o nome em português;
+  - ordem do cálculo;
+  - regras herdadas da planilha;
+  - as 3 diferenças do ADR-0018;
+  - o que cada um dos 70 `IFERROR` vira;
+  - testes e desempenho;
+  - como mudar uma regra.
+- T3.12: dois documentos gerados e conferidos pelo CI:
+  - `docs/motor/relatorio-ouro.md`: 79.993 comparações nos 59 casos, todas batendo, com diferença máxima de 2,2e-16;
+  - `docs/motor/mapa-celulas.md`: cada uma das 1.458 células de fórmula, com o valor do motor ou o motivo de ficar fora.
+- As regras de comparação dos testes de ouro foram para `__fixtures__/compare.ts`, compartilhadas com o relatório.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
