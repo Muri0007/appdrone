@@ -53,7 +53,10 @@ Ao adicionar um serviço externo (Sentry, PostHog, Stripe), inclua o domínio em
 
 ## CI (GitHub Actions)
 `.github/workflows/ci.yml` roda em todo PR e em `main`: install → lint → typecheck → test → contrast → format → build.
-**Pendente:** criar o repositório no GitHub, enviar o código e ligar a proteção da branch `main` (exigir o check "CI").
+Repositório: https://github.com/Muri0007/appdrone (público, ADR-0015). A branch `main` é protegida: só recebe mudança por
+pull request com o check **"CI"** verde (vale também para o dono); sem force push e sem exclusão da branch.
+Fluxo: criar uma branch por fase (`f2-autenticacao`), um commit por tarefa, abrir PR, mesclar quando o CI passar.
+GitHub CLI: `"/c/Program Files/GitHub CLI/gh.exe"` (já logado). Ver CI: `gh run list`; ver PR: `gh pr checks`.
 
 ## Staging (pendente – última tarefa da F1)
 1. Criar projeto Supabase "agrocusto-staging" (região São Paulo, `sa-east-1`) e aplicar as migrações (`supabase link` + `supabase db push`).

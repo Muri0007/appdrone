@@ -1,17 +1,17 @@
 # Changelog
 
 ## [Não lançado]
-### F1 – Fundação (10/12/2026) · local pronto; banco local, GitHub e staging pendentes
+### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
-- T1.2 Workflow de CI e Dependabot (rodam quando houver repositório no GitHub).
-- T1.3 Supabase CLI, migração inicial, seed e scripts `db:*` (banco sobe após reiniciar o Windows).
+- T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".
+- T1.3 Supabase CLI, migração inicial, seed e scripts `db:*`; banco local verificado (`db:start` e `db:reset`).
 - T1.4 Tokens do DESIGN.md em CSS, cores padrão do Tailwind removidas, fontes OFL com `tnum` verificado, script de contraste (33 pares).
 - T1.5 Componentes base no visual do DESIGN.md (campo amarelo, campo numérico pt-BR, selos, carimbo, estados).
 - T1.6 Casca: barra inferior, lateral fixa, topo com preço/ha e estado de salvamento, seletor de empresa.
 - T1.7 Formatação pt-BR e leitor de números com testes; catálogo `messages/pt-BR.json`.
 - T1.8 404, erro, carregando, ícone, robots, cabeçalhos de segurança e CSP com nonce por requisição (ADR-0014).
 - T1.9 Galeria `/dev/ui` (só em desenvolvimento).
-- T1.10 RUNBOOK (local). T1.11 Capturas 360/768/1280 em `docs/capturas/F1/` e `docs/CONTRASTE.md`.
+- T1.10 RUNBOOK (local; staging adiado). T1.11 Capturas 360/768/1280 em `docs/capturas/F1/` (aprovadas) e `docs/CONTRASTE.md`.
 ### F0 – Descoberta (10/12/2026)
 - Repositório criado com o pacote de prompts (CLAUDE.md, docs, fases, reference).
 - T0.1–T0.2: entendimento, riscos e perguntas abertas.
