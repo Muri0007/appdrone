@@ -8,3 +8,9 @@
   dúvidas 1–3 de `docs/MARCA.md` (ícones, `paper-2`, `input-soft`).
 - Decididos: ADR-0010 (preço adotado arredondado), ADR-0011 (área obrigatória), ADR-0012 (cores por contraste), até 3 drones por serviço.
 - Ambiente: plugin `frontend-design` e pnpm instalados; Docker Desktop em instalação (requer WSL2).
+
+## F1 – Fundação (10/12/2026) · aguardando "ok" visual do dono
+- App local: `pnpm install`, `cp .env.example .env.local`, `pnpm dev`. 48 testes, lint, typecheck, contraste e build verdes.
+- Lighthouse mobile (/inicio, produção): desempenho 93, acessibilidade 100, boas práticas 100, SEO 54 (indexação bloqueada de propósito até a F13).
+- Pendências: decisão da CSP (pré-renderização × nonce), subir o banco local após reiniciar o Windows, repositório GitHub + proteção da main, staging.
+- Capturas: `docs/capturas/F1/`. Contraste: `docs/CONTRASTE.md`.
