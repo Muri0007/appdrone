@@ -1,0 +1,49 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/ban-ts-comment": ["error", { "ts-ignore": true, "ts-nocheck": true }],
+    },
+  },
+  {
+    // ADR-0002: o motor de cálculo é puro e isolado. Nada de fora de src/engine.
+    files: ["src/engine/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/*", "!@/engine", "!@/engine/*"],
+              message: "src/engine não pode importar de fora do motor (ADR-0002).",
+            },
+            { group: ["../*"], message: "Use @/engine/... dentro do motor." },
+            {
+              group: ["react", "react-dom", "next", "next/*", "@supabase/*", "zod"],
+              message: "O motor é TypeScript puro (CLAUDE.md §4).",
+            },
+          ],
+        },
+      ],
+      "no-restricted-properties": [
+        "error",
+        { object: "Date", property: "now", message: "O motor não usa relógio (CLAUDE.md §4)." },
+        {
+          object: "Math",
+          property: "random",
+          message: "O motor não usa aleatoriedade (CLAUDE.md §4).",
+        },
+      ],
+      "no-restricted-globals": ["error", "fetch", "window", "document", "localStorage"],
+    },
+  },
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "reference/**", "coverage/**"]),
+]);
+
+export default eslintConfig;

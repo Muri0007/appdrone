@@ -1,0 +1,7 @@
+reference/
+docs/
+pnpm-lock.yaml
+.next/
+coverage/
+supabase/.temp/
+*.md
