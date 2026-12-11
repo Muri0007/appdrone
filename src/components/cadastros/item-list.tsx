@@ -67,9 +67,11 @@ export function ItemList({
   max: number;
 }) {
   const t = useTranslations("cadastros");
+  const tUi = useTranslations("ui");
   const tl = useTranslations(`cadastros.equipment.lists.${kind}`);
   const router = useRouter();
   const fieldError = useFieldError();
+  const withExamples = items.filter((item) => item.flags.length > 0).length;
   const [editing, setEditing] = React.useState<ListItem | "new" | null>(null);
   const [busy, setBusy] = React.useState(false);
   const full = items.length >= max;
@@ -89,6 +91,7 @@ export function ItemList({
     return (
       <>
         <EmptyState
+          className="border-t-0 pt-2"
           title={tl("emptyTitle")}
           description={tl("emptyBody")}
           action={
@@ -112,6 +115,11 @@ export function ItemList({
 
   return (
     <>
+      {withExamples > 0 ? (
+        <p className="mb-3 max-w-prose text-ink">
+          {t("equipment.lists.exampleSummary", { count: withExamples, total: items.length })}
+        </p>
+      ) : null}
       <ul aria-label={tl("listLabel")} className="divide-y divide-line border-y border-line">
         {items.map((item) => (
           <li key={item.id}>
@@ -125,9 +133,7 @@ export function ItemList({
                 <span className="font-bold text-pretty text-ink">{item.values.name}</span>
                 {item.flags.length > 0 ? (
                   <span className="mt-0.5">
-                    <Badge role="confirm">
-                      {t("equipment.lists.examples", { count: item.flags.length })}
-                    </Badge>
+                    <Badge role="confirm">{tUi("example")}</Badge>
                   </span>
                 ) : null}
               </span>

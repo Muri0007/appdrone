@@ -10,7 +10,6 @@ import {
 } from "@/components/cadastros/client-forms";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/states";
 import { geoLink } from "@/domain/cadastros/client-rows";
 import { formatNumber } from "@/lib/format";
 import { requireMember } from "@/server/auth/organization";
@@ -90,9 +89,6 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
               ))}
             </dl>
           ) : null}
-          <div className="mt-6">
-            <RemoveClientButton id={client.id} />
-          </div>
         </section>
 
         <div className="flex min-w-0 flex-col gap-10">
@@ -116,22 +112,19 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
               ) : null}
             </div>
             {client.properties.length === 0 ? (
-              <EmptyState
-                className="mt-2"
-                title={t("properties.emptyTitle")}
-                description={t("properties.emptyBody")}
-                action={
-                  <PropertyFormDialog
-                    clientId={client.id}
-                    defaultPlace={{ city: v.city, state: v.state }}
-                  >
-                    <Button variant="primary">
-                      <Plus aria-hidden />
-                      {t("properties.add")}
-                    </Button>
-                  </PropertyFormDialog>
-                }
-              />
+              <div className="mt-3 flex flex-col items-start gap-2 border-y border-line py-5">
+                <p className="font-bold text-ink">{t("properties.emptyTitle")}</p>
+                <p className="max-w-prose text-ink">{t("properties.emptyBody")}</p>
+                <PropertyFormDialog
+                  clientId={client.id}
+                  defaultPlace={{ city: v.city, state: v.state }}
+                >
+                  <Button variant="primary">
+                    <Plus aria-hidden />
+                    {t("properties.add")}
+                  </Button>
+                </PropertyFormDialog>
+              </div>
             ) : (
               <ul
                 aria-label={t("properties.title")}
@@ -179,13 +172,16 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <h2 id="client-services" className="text-xl">
               {t("services.title")}
             </h2>
-            <EmptyState
-              className="mt-2"
-              title={t("services.emptyTitle")}
-              description={t("services.emptyBody")}
-            />
+            <div className="mt-3 border-y border-line py-5">
+              <p className="font-bold text-ink">{t("services.emptyTitle")}</p>
+              <p className="max-w-prose text-ink">{t("services.emptyBody")}</p>
+            </div>
           </section>
         </div>
+      </div>
+
+      <div className="mt-12 border-t border-line pt-4">
+        <RemoveClientButton id={client.id} />
       </div>
     </>
   );

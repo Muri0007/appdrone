@@ -69,6 +69,9 @@
   - a tela Mais mostra o mesmo em cada linha ("Tudo revisado", "16 valores de exemplo", "3 passos pendentes");
   - corrigido: salvar o kit de baterias dava erro, porque a gravação filtrava por uma coluna que o kit não tem
     (`deleted_at`); agora o kit grava e atualiza, com teste E2E.
+- Revisão de design da F4 (CLAUDE.md §7.2): 72 capturas em `docs/capturas/F4/` (360, 768 e 1280 px) e autocrítica em
+  `docs/capturas/F4/README.md`; ajustes: aba ativa visível no celular, selos de exemplo menos repetidos nos EPIs, vazios
+  sem título duplicado, "Remover cliente" no fim da página, custo esmaecido na barra de salvar com campo inválido.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

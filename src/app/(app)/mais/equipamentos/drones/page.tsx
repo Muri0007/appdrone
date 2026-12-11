@@ -18,6 +18,7 @@ export default async function DronesPage() {
   if (state.drones.length === 0) {
     return (
       <EmptyState
+        className="border-t-0 pt-2"
         title={t("emptyTitle")}
         description={t("emptyBody")}
         action={canEdit ? <AddDrone label={t("add")} primary /> : undefined}

@@ -25,7 +25,7 @@ export async function SetupChecklist({ steps, canEdit }: { steps: Step[]; canEdi
 
   return (
     <section aria-labelledby="setup-title">
-      <h2 id="setup-title" className="text-2xl">
+      <h2 id="setup-title" className="text-xl md:text-2xl">
         {t("title", { count: pending })}
       </h2>
       <p className="mt-1 max-w-prose text-ink">{t("intro")}</p>

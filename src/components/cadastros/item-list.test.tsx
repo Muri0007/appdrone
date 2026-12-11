@@ -47,7 +47,8 @@ describe("ItemList (EPIs)", () => {
     const list = screen.getByRole("list");
     expect(norm(list)).toContain("Macacão");
     expect(norm(list)).toContain("R$ 1,00");
-    expect(within(list).getByText(/2 valores de exemplo/)).toBeInTheDocument();
+    expect(within(list).getByText("Exemplo")).toBeInTheDocument();
+    expect(screen.getByText(/1 de 1 itens ainda tem valores de exemplo/)).toBeInTheDocument();
     expect(norm(document.body)).toContain("R$ 1,00 por pessoa por dia de campo");
   });
 

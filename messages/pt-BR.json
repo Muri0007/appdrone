@@ -698,7 +698,7 @@
         "remove": "Remover item",
         "removedToast": "Item removido.",
         "name": "Nome",
-        "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
+        "exampleSummary": "{count, plural, one {# de {total} itens ainda tem valores de exemplo. Toque no item para conferir.} other {# de {total} itens ainda têm valores de exemplo. Toque no item para conferir.}}"
       }
     },
     "settings": {

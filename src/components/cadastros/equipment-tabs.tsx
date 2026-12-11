@@ -4,6 +4,7 @@ import { cn } from "cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import * as React from "react";
 
 const TABS = [
   { id: "drones", href: "/mais/equipamentos/drones" },
@@ -19,8 +20,15 @@ const TABS = [
 export function EquipmentTabs() {
   const t = useTranslations("cadastros.equipment");
   const pathname = usePathname();
+  const nav = React.useRef<HTMLElement>(null);
+  // No celular a faixa rola: leva a aba atual para a vista (EPIs e Apoio ficam do lado de fora).
+  React.useEffect(() => {
+    nav.current
+      ?.querySelector<HTMLElement>('[aria-current="page"]')
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
   return (
-    <nav aria-label={t("tabsLabel")} className="-mx-4 md:mx-0">
+    <nav ref={nav} aria-label={t("tabsLabel")} className="-mx-4 md:mx-0">
       <ul className="flex overflow-x-auto border-b border-line px-4 md:px-0">
         {TABS.map((tab) => {
           const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);

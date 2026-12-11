@@ -178,7 +178,7 @@ function RemoveDrone({ id, onRemoved }: { id: string; onRemoved: () => void }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="quiet" className="self-start text-alert hover:bg-alert-soft">
+        <Button variant="quiet" className="-ml-4 self-start text-alert hover:bg-alert-soft">
           <Trash2 aria-hidden />
           {t("equipment.drone.remove")}
         </Button>

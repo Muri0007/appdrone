@@ -109,7 +109,12 @@ function NumberInput({ name }: { name: string }) {
   const meta = metaOf(ctx.schema, name);
   const affix = unitAffix(meta?.unit);
   const id = `${ctx.idPrefix}-${name}`;
-  const help = [text.help(name), ctx.hints[name]].filter(Boolean).join(" ") || undefined;
+  // A ajuda do catálogo pode não terminar em ponto; a dica do fabricante entra como outra frase.
+  const help =
+    [text.help(name), ctx.hints[name]]
+      .filter((x): x is string => Boolean(x))
+      .map((x) => (/[.!?]$/.test(x) ? x : `${x}.`))
+      .join(" ") || undefined;
   return (
     <Controller
       control={ctx.control}
@@ -417,7 +422,7 @@ export function EquipmentForm(props: EquipmentFormProps) {
             dirtyCount={dirtyCount}
             saving={saving}
             saveLabel={props.saveLabel}
-            summary={view.summary}
+            summary={{ ...view.summary, stale }}
             onOpenSummary={() => setContaOpen(true)}
           />
         ) : null}

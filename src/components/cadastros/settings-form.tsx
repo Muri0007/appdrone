@@ -580,7 +580,7 @@ export function SettingsForm({ settings, flags: initialFlags, updatedAt, canEdit
             dirtyCount={dirtyCount}
             saving={saving}
             saveLabel={t("settings.save")}
-            summary={summary}
+            summary={{ ...summary, stale }}
             onOpenSummary={() => setContaOpen(true)}
           />
         ) : null}

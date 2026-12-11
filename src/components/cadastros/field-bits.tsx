@@ -106,7 +106,7 @@ export function SaveBar({
   dirtyCount: number;
   saving: boolean;
   saveLabel: string;
-  summary?: { label: string; value: string };
+  summary?: { label: string; value: string; stale?: boolean };
   onOpenSummary?: () => void;
 }) {
   const t = useTranslations("cadastros.form");
@@ -125,7 +125,12 @@ export function SaveBar({
           className="flex min-h-touch min-w-0 flex-1 flex-col items-start justify-center text-left lg:hidden"
         >
           <span className="text-sm text-ink">{summary.label}</span>
-          <span className="font-display text-xl leading-tight font-bold text-brand-900 tabular">
+          <span
+            className={cn(
+              "font-display text-xl leading-tight font-bold text-brand-900 tabular",
+              summary.stale && "opacity-50",
+            )}
+          >
             {summary.value}
           </span>
         </button>
