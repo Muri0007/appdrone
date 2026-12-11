@@ -73,5 +73,12 @@
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve"
     }
+  },
+  "errors": {
+    "notFoundTitle": "Esta página não existe",
+    "notFoundText": "O endereço pode ter mudado ou foi digitado com erro. Volte ao início para continuar.",
+    "backHome": "Voltar ao início",
+    "errorTitle": "Esta tela não carregou",
+    "errorText": "Algo falhou ao montar a tela. O que você já salvou continua salvo. Tente de novo; se repetir, recarregue a página."
   }
 }
