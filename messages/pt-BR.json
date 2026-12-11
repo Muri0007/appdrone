@@ -217,5 +217,62 @@
       "Você pode baixar ou apagar seus dados em Minha conta."
     ],
     "back": "Voltar"
+  },
+  "onboarding": {
+    "title": "Boas-vindas",
+    "signOut": "Sair",
+    "intro": "Três passos rápidos para montar sua empresa. Dá para mudar tudo depois.",
+    "railSteps": {
+      "company": "Sua empresa",
+      "region": "Onde você trabalha",
+      "services": "O que você faz"
+    },
+    "stepDone": "feito",
+    "stepCurrent": "passo atual",
+    "stepTodo": "a fazer",
+    "company": {
+      "name": "Nome da empresa",
+      "nameHelp": "Pode ser o nome fantasia. Aparece na proposta para o seu cliente.",
+      "taxId": "CNPJ ou CPF (opcional)",
+      "taxIdHelp": "Com ou sem pontuação. Aceita o CNPJ novo, com letras.",
+      "logo": "Logotipo (opcional)",
+      "logoHelp": "PNG, JPG ou WebP, até 2 MB.",
+      "chooseLogo": "Escolher imagem",
+      "changeLogo": "Trocar imagem",
+      "removeLogo": "Tirar imagem",
+      "previewTitle": "Prévia na proposta",
+      "previewCaption": "Assim sua marca aparece no cabeçalho da proposta e do relatório.",
+      "previewDoc": "Proposta de serviço",
+      "namePlaceholder": "Nome da sua empresa"
+    },
+    "region": {
+      "state": "Estado principal",
+      "stateHelp": "Onde você faz a maior parte dos serviços.",
+      "choose": "Escolha o estado"
+    },
+    "services": {
+      "legend": "Que serviços sua empresa faz?",
+      "spraying": "Pulverização",
+      "sprayingHelp": "Aplicação com drone em lavoura.",
+      "mapping": "Mapeamento e monitoramento",
+      "mappingHelp": "Voo para mapa da área e acompanhamento da lavoura."
+    },
+    "next": "Continuar",
+    "back": "Voltar",
+    "create": "Criar empresa",
+    "creating": "Criando empresa…",
+    "logoFailed": "A empresa foi criada, mas o logotipo não subiu. Ele é opcional: tudo funciona sem ele.",
+    "errors": {
+      "nameRequired": "Digite o nome da empresa. Pode ser o nome fantasia.",
+      "nameTooLong": "Use no máximo 120 caracteres.",
+      "taxIdInvalid": "Este CNPJ ou CPF não confere. Confira os números ou deixe em branco.",
+      "stateRequired": "Escolha o estado onde você mais trabalha.",
+      "servicesRequired": "Marque pelo menos um serviço.",
+      "termsRequired": "Para continuar, marque que aceita os Termos de uso e a Política de privacidade.",
+      "logoType": "Use uma imagem PNG, JPG ou WebP.",
+      "logoSize": "A imagem passa de 2 MB. Use uma menor.",
+      "generic": "Não deu para criar a empresa agora. Confira sua internet e tente de novo."
+    },
+    "stepCount": "Passo {current} de {total}"
   }
 }

@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import { describe, expect, it } from "vitest";
 import messages from "../../messages/pt-BR.json";
 import {
@@ -26,6 +27,18 @@ describe("schemas de entrada", () => {
     expect(signUpSchema.safeParse({ ...base, acceptTerms: true }).success).toBe(true);
     const r = signUpSchema.safeParse(base);
     expect(r.success || fieldErrorsOf(r.error).acceptTerms).toBe("termsRequired");
+  });
+  it("cadastro: caixa desmarcada no formulário (React Hook Form manda false) mostra o texto do catálogo", async () => {
+    const r = await zodResolver(signUpSchema)(
+      {
+        email: "ana@exemplo.com",
+        password: "plantio de soja no cerrado",
+        acceptTerms: false as never,
+      },
+      undefined,
+      { fields: {}, shouldUseNativeValidation: false },
+    );
+    expect(r.errors.acceptTerms?.message).toBe("termsRequired");
   });
   it("cadastro: senha curta, óbvia ou com o e-mail é recusada com o motivo", () => {
     const go = (password: string) => {

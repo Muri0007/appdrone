@@ -13,16 +13,15 @@ import {
   type AuthErrorCode,
 } from "@/domain/auth";
 import type { FormState } from "@/domain/form-state";
-import { LEGAL_VERSION } from "@/domain/legal";
 import { safeNext } from "@/lib/safe-redirect";
 import { audit } from "@/server/audit";
 import { mapAuthError } from "@/server/auth/auth-errors";
 import { ACTIVE_ORG_COOKIE } from "@/server/auth/organization";
 import { clearPendingEmail, getPendingEmail, setPendingEmail } from "@/server/auth/pending-email";
 import { requireUser } from "@/server/auth/session";
+import { recordLegalAcceptance } from "@/server/legal";
 import { clientIp } from "@/server/request";
 import { checkRateLimit } from "@/server/security/rate-limit";
-import { createAdminClient } from "@/server/supabase/admin";
 import { createClient } from "@/server/supabase/server";
 import { cookies } from "next/headers";
 
@@ -158,21 +157,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   // identities: segue igual, sem revelar nada.
   const user = data.user;
   if (user && (user.identities?.length ?? 0) > 0) {
-    const { error: legalError } = await createAdminClient()
-      .from("legal_acceptances")
-      .insert([
-        { user_id: user.id, document: "terms", version: LEGAL_VERSION, ip: requestIp },
-        { user_id: user.id, document: "privacy", version: LEGAL_VERSION, ip: requestIp },
-      ]);
-    if (legalError) {
-      console.error(
-        JSON.stringify({
-          level: "error",
-          msg: "legal_acceptance_failed",
-          error: legalError.message,
-        }),
-      );
-    }
+    await recordLegalAcceptance(user.id, requestIp);
   }
 
   await setPendingEmail(email);

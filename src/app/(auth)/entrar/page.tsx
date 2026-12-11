@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { AuthHeading } from "@/components/auth/auth-heading";
 import { OrDivider } from "@/components/auth/form-parts";
 import { GoogleButton } from "@/components/auth/google-button";
-import { Notice } from "@/components/auth/notice";
+import { Notice } from "@/components/ui/notice";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { Button } from "@/components/ui/button";
 import { safeNext } from "@/lib/safe-redirect";

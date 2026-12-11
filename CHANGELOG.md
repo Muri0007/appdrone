@@ -15,6 +15,12 @@
   Confira seu e-mail, Recuperar senha, Senha nova, Confirmar link (botão, para robôs de e-mail não gastarem o token),
   Link vencido, Termos e Privacidade (texto provisório); e-mails do Supabase em pt-BR; política de senha (10+ caracteres e
   senhas óbvias recusadas); mensagens que não revelam se o e-mail tem conta; Google pronto e oculto até haver credencial.
+- T2.3: onboarding em 3 passos (`/boas-vindas`: empresa, estado, serviços), com a URL acompanhando o passo (o "voltar"
+  do celular volta um passo) e nada perdido ao voltar; CNPJ/CPF opcional com dígito conferido, incluindo o **CNPJ
+  alfanumérico** (IN RFB nº 2.229/2024; migração que libera letras no banco); logotipo PNG/JPG/WebP até 2 MB, conferido
+  pelos bytes no servidor, com prévia no cabeçalho da proposta; aceite dos termos pedido aqui para quem entrou pelo Google;
+  limite de 10 empresas novas por pessoa por dia; empresa ativa em cookie httpOnly.
+- Correção (T2.1b): com a caixa dos termos desmarcada, o Criar conta mostrava um código interno em vez do texto do erro.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

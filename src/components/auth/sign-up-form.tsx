@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { signUpSchema } from "@/domain/auth";
 import { signUpAction } from "@/server/actions/auth";
 import { TextField } from "@/components/ui/field";
 import { AuthField, ErrorSummary, PasswordInput, SubmitButton, useServerForm } from "./form-parts";
 import { PasswordRules } from "./password-rules";
+import { TermsCheckbox } from "./terms-checkbox";
 import { Turnstile } from "./turnstile";
 
 export function SignUpForm({ siteKey, nonce }: { siteKey?: string; nonce?: string }) {
@@ -57,47 +57,10 @@ export function SignUpForm({ siteKey, nonce }: { siteKey?: string; nonce?: strin
       </AuthField>
       <PasswordRules id="password-rules" password={password} email={email} />
 
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="acceptTerms"
-          className="flex min-h-touch cursor-pointer items-start gap-3 py-2 text-ink"
-        >
-          <input
-            id="acceptTerms"
-            type="checkbox"
-            value="on"
-            {...f.form.register("acceptTerms")}
-            aria-invalid={termsError ? true : undefined}
-            aria-describedby={termsError ? "acceptTerms-error" : undefined}
-            className="mt-0.5 size-6 shrink-0 cursor-pointer accent-brand-700"
-          />
-          <span>
-            {t("signUp.termsBefore")}{" "}
-            <Link
-              href="/termos"
-              target="_blank"
-              className="font-bold text-brand-700 underline underline-offset-4"
-            >
-              {t("signUp.terms")}
-              <span className="sr-only"> ({t("signUp.newTab")})</span>
-            </Link>{" "}
-            {t("signUp.termsAnd")}{" "}
-            <Link
-              href="/privacidade"
-              target="_blank"
-              className="font-bold text-brand-700 underline underline-offset-4"
-            >
-              {t("signUp.privacy")}
-              <span className="sr-only"> ({t("signUp.newTab")})</span>
-            </Link>
-          </span>
-        </label>
-        {termsError ? (
-          <p id="acceptTerms-error" role="alert" className="text-sm font-bold text-alert">
-            {t(`errors.${termsError}`)}
-          </p>
-        ) : null}
-      </div>
+      <TermsCheckbox
+        registration={f.form.register("acceptTerms")}
+        error={termsError ? t(`errors.${termsError}`) : undefined}
+      />
 
       <Turnstile siteKey={siteKey} nonce={nonce} resetKey={f.attempt} />
       <SubmitButton

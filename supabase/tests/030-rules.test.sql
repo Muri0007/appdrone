@@ -22,6 +22,14 @@ select is((select count(*)::int from public.audit_log where action = 'organizati
   'criação da empresa fica na auditoria');
 select throws_ok($$ select public.create_organization('X', '123', 'MT', '{spraying}') $$, '23514', null,
   'CNPJ/CPF com quantidade errada de dígitos é recusado');
+reset role;
+select tests.login_as('55555555-5555-5555-5555-555555555555');
+select lives_ok($$ select public.create_organization('Alfa', '12ABC34501DE35', 'GO', '{mapping}') $$,
+  'CNPJ alfanumérico (2026) é aceito');
+reset role;
+select tests.login_as('11111111-1111-1111-1111-111111111111');
+select throws_ok($$ select public.create_organization('X', '12abc34501de35', 'MT', '{spraying}') $$, '23514', null,
+  'CNPJ é guardado em maiúsculas (o servidor normaliza antes)');
 select throws_ok($$ select public.create_organization('X', null, 'XX', '{spraying}') $$, '23514', null,
   'UF inválida é recusada');
 select throws_ok($$ select public.create_organization('X', null, 'MT', '{}') $$, '23514', null,

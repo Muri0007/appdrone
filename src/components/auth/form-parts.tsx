@@ -12,7 +12,10 @@ import { IDLE, type FormState } from "@/domain/form-state";
 import { Button } from "@/components/ui/button";
 import { FieldWithHelp, fieldControlClass, fieldSurface } from "@/components/ui/field";
 
-type ServerAction = (prev: FormState, formData: FormData) => Promise<FormState>;
+type ServerAction<E extends string> = (
+  prev: FormState<E>,
+  formData: FormData,
+) => Promise<FormState<E>>;
 
 /** Se o formulário tem anti-robô, espera o token chegar (até 15 s) antes de enviar. */
 export async function waitForCaptcha(form: HTMLFormElement, timeoutMs = 15000): Promise<void> {
@@ -28,24 +31,27 @@ export async function waitForCaptcha(form: HTMLFormElement, timeoutMs = 15000): 
  * React Hook Form (valida na hora, mesmo schema do servidor) + server action (decide).
  * `attempt` conta as respostas do servidor: o anti-robô pede token novo a cada envio (token é de uso único).
  */
-export function useServerForm<S extends z.ZodType<FieldValues, FieldValues>>({
+export function useServerForm<
+  S extends z.ZodType<FieldValues, FieldValues>,
+  E extends string = AuthErrorCode,
+>({
   schema,
   action,
   defaultValues,
 }: {
   schema: S;
-  action: ServerAction;
+  action: ServerAction<E>;
   defaultValues: DefaultValues<z.input<S>>;
 }) {
   const counted = React.useCallback(
-    async (prev: { result: FormState; attempt: number }, data: FormData) => ({
+    async (prev: { result: FormState<E>; attempt: number }, data: FormData) => ({
       result: await action(prev.result, data),
       attempt: prev.attempt + 1,
     }),
     [action],
   );
   const [{ result: state, attempt }, formAction, pending] = React.useActionState(counted, {
-    result: IDLE,
+    result: IDLE as FormState<E>,
     attempt: 0,
   });
   const form = useForm<z.input<S>, unknown, z.output<S>>({
@@ -76,9 +82,8 @@ export function useServerForm<S extends z.ZodType<FieldValues, FieldValues>>({
   };
 
   const serverError = state.status === "error" && !stale ? state : null;
-  const errorOf = (name: string): AuthErrorCode | undefined =>
-    (form.formState.errors[name]?.message as AuthErrorCode | undefined) ??
-    serverError?.fieldErrors?.[name];
+  const errorOf = (name: string): E | undefined =>
+    (form.formState.errors[name]?.message as E | undefined) ?? serverError?.fieldErrors?.[name];
 
   return {
     state,
@@ -95,13 +100,18 @@ export function useServerForm<S extends z.ZodType<FieldValues, FieldValues>>({
 /** Resumo do erro no topo: recebe o foco e é anunciado (DESIGN §7 F2: "erro diz o que fazer"). */
 export function ErrorSummary({ code, extra }: { code?: AuthErrorCode; extra?: React.ReactNode }) {
   const t = useTranslations("auth");
+  return <FormAlert message={code ? t(`errors.${code}`) : undefined} extra={extra} />;
+}
+
+/** Caixa de erro do formulário (texto já traduzido). */
+export function FormAlert({ message, extra }: { message?: string; extra?: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    if (code) ref.current?.focus();
-  }, [code]);
+    if (message) ref.current?.focus();
+  }, [message]);
   return (
     <div aria-live="assertive" aria-atomic>
-      {code ? (
+      {message ? (
         <div
           ref={ref}
           tabIndex={-1}
@@ -110,7 +120,7 @@ export function ErrorSummary({ code, extra }: { code?: AuthErrorCode; extra?: Re
         >
           <CircleAlert className="mt-0.5 size-5 shrink-0 text-alert" aria-hidden />
           <div className="flex flex-col gap-1">
-            <p>{t(`errors.${code}`)}</p>
+            <p>{message}</p>
             {extra}
           </div>
         </div>

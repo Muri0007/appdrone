@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fieldErrorsFrom } from "./form-state";
 import { PASSWORD_MAX, passwordIssues } from "./password";
 
 /**
@@ -69,7 +70,7 @@ export const signUpSchema = z
   .object({
     email: emailSchema,
     password: z.string(err("passwordRequired")).min(1, err("passwordRequired")),
-    acceptTerms: z.union([z.literal(true), z.literal("on")], err("termsRequired")),
+    acceptTerms: z.literal([true, "on"], err("termsRequired")),
     captchaToken,
   })
   .superRefine((v, ctx) => refinePassword(v.password, v.email, ctx, "password"));
@@ -99,13 +100,5 @@ export type NewPasswordInput = z.input<typeof newPasswordSchema>;
 
 /** Converte erros do Zod em { campo: código } (o primeiro erro de cada campo). */
 export function fieldErrorsOf(error: z.ZodError): Partial<Record<string, AuthErrorCode>> {
-  const out: Partial<Record<string, AuthErrorCode>> = {};
-  for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? "form");
-    const code = (AUTH_ERROR_CODES as readonly string[]).includes(issue.message)
-      ? (issue.message as AuthErrorCode)
-      : "generic";
-    out[key] ??= code;
-  }
-  return out;
+  return fieldErrorsFrom(error, AUTH_ERROR_CODES, "generic");
 }

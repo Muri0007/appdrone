@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { roleAtLeast, type OrgRole } from "@/domain/roles";
+import { hardenCookie } from "@/server/supabase/cookie-options";
 import { createClient } from "@/server/supabase/server";
 import { PermissionError } from "./errors";
 import { requireUser, type SessionUser } from "./session";
@@ -41,6 +42,12 @@ export async function getActiveMembership(userId: string): Promise<Membership | 
   if (memberships.length === 0) return null;
   const preferred = (await cookies()).get(ACTIVE_ORG_COOKIE)?.value;
   return memberships.find((m) => m.orgId === preferred) ?? memberships[0];
+}
+
+/** Guarda a empresa ativa (cookie httpOnly; só preferência, a permissão vem de memberships). */
+export async function setActiveOrg(orgId: string): Promise<void> {
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  (await cookies()).set(ACTIVE_ORG_COOKIE, orgId, hardenCookie(undefined, site));
 }
 
 export type MemberContext = { user: SessionUser; membership: Membership };

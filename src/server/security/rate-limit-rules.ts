@@ -25,6 +25,7 @@ export const RATE_LIMITS = {
   ],
   "data-export": [{ scope: "user", limit: 5, windowSeconds: 24 * 60 * 60 }],
   reauth: [{ scope: "user", limit: 10, windowSeconds: 15 * 60 }],
+  "org-create": [{ scope: "user", limit: 10, windowSeconds: 24 * 60 * 60 }],
 } as const satisfies Record<
   string,
   readonly { scope: "ip" | "email" | "user" | "org"; limit: number; windowSeconds: number }[]
