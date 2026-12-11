@@ -36,6 +36,9 @@
     velocidade, autonomia e ciclos da bateria não são publicados e continuam como exemplo; preço nunca entra;
   - a página do T25 se contradiz na capacidade da bateria (15.000 × 30.000 mAh): fica em branco e registrado;
   - testes: fonte oficial em https, número com frase da página, nenhum preço, e o formulário aceita o modelo com os exemplos.
+- T4.3 (1/3): motor 1.1.0 com `explainEquipment` (só leitura): as linhas de cada equipamento com o limite que valeu (uso ou
+  tempo; ciclos ou calendário) e a base da conta; as linhas somam o total em todos os 59 casos de ouro; nenhum valor mudou
+  (mesma impressão digital da 1.0.0).
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

@@ -27,7 +27,7 @@ import type {
   ScenarioInput,
 } from "@/engine/types";
 
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.1.0";
 
 /** O que o serviço precisa para ser calculado. Cenários e fechamento são opcionais. */
 export interface JobCalculationInput {
@@ -124,6 +124,7 @@ export function computeJob(
  * resultado do `computeJob`, então não mexem na versão.
  */
 export { computeEquipmentCosts } from "@/engine/equipment";
+export { explainEquipment } from "@/engine/equipment-explain";
 export { computePriceFactors, MIN_PRICE_DIVISOR, priceFromCost } from "@/engine/pricing";
 export { computeSettingsDerived } from "@/engine/settings";
 
@@ -131,6 +132,13 @@ export type * from "@/engine/types";
 export type { Closing } from "@/engine/closing";
 export type { FinalReportNumbers, QuoteNumbers } from "@/engine/documents";
 export type { EquipmentCosts } from "@/engine/equipment";
+export type {
+  BatteryExplanation,
+  EquipmentExplained,
+  EquipmentExplanation,
+  EquipmentLine,
+  EquipmentLineId,
+} from "@/engine/equipment-explain";
 export type { Pricing, ProfitStatus } from "@/engine/pricing";
 export type { Productivity } from "@/engine/productivity";
 export type { Scenarios } from "@/engine/scenarios";

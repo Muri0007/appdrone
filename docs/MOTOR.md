@@ -135,7 +135,7 @@ O limite é 5 ms. O pior lote medido foi 3,1 ms, no caso máximo com a CPU 6× m
 
 ## Versão e como mudar uma regra
 
-`ENGINE_VERSION` está em 1.0.0 e é gravada junto de todo resultado salvo.
+`ENGINE_VERSION` está em 1.1.0 (1.1.0: `explainEquipment`, só leitura, sem mudar nenhum valor) e é gravada junto de todo resultado salvo.
 
 | Mudança | Versão |
 | --- | --- |
