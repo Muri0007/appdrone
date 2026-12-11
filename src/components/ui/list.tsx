@@ -26,7 +26,7 @@ export function ListRow({
   const body = (
     <>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate font-bold text-ink">{title}</span>
+        <span className="font-bold text-pretty text-ink">{title}</span>
         {detail ? <span className="text-sm text-ink">{detail}</span> : null}
       </span>
       {trailing ? <span className="ml-auto shrink-0 text-right">{trailing}</span> : null}

@@ -113,6 +113,8 @@ type NumberFieldProps = {
   /** Campo de porcentagem: o usuário digita 6 e o valor guardado é 0,06 (como na planilha). */
   percent?: boolean;
   maxDecimals?: number;
+  /** Casas mínimas ao exibir (2 para dinheiro: 6,40). */
+  minDecimals?: number;
   disabled?: boolean;
   className?: string;
   "aria-describedby"?: string;
@@ -132,6 +134,7 @@ export function NumberField({
   suffix,
   percent = false,
   maxDecimals = 4,
+  minDecimals = 0,
   disabled,
   className,
   onInvalidChange,
@@ -140,8 +143,9 @@ export function NumberField({
   const t = useTranslations("ui");
   const scale = percent ? 100 : 1;
   const display = React.useCallback(
-    (v: number | null) => (v === null ? "" : formatNumber(v * scale, { max: maxDecimals })),
-    [scale, maxDecimals],
+    (v: number | null) =>
+      v === null ? "" : formatNumber(v * scale, { min: minDecimals, max: maxDecimals }),
+    [scale, minDecimals, maxDecimals],
   );
   const [text, setText] = React.useState(() => display(value));
   const [focused, setFocused] = React.useState(false);

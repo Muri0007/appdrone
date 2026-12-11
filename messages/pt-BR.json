@@ -20,5 +20,58 @@
     "whyThisValue": "Por que este valor?",
     "selectPlaceholder": "Escolha uma opção",
     "required": "obrigatório"
+  },
+  "nav": {
+    "home": "Início",
+    "jobs": "Serviços",
+    "field": "Campo",
+    "clients": "Clientes",
+    "more": "Mais",
+    "account": "Conta",
+    "main": "Navegação principal",
+    "skip": "Pular para o conteúdo"
+  },
+  "shell": {
+    "noJob": "Abra um serviço para ver o preço por hectare",
+    "perHa": "/ha",
+    "pricePerHa": "Preço por hectare",
+    "saved": "Salvo",
+    "saving": "Salvando…",
+    "offline": "Sem internet – salvo no aparelho",
+    "error": "Não salvou – tente de novo",
+    "switchOrganization": "Trocar de empresa",
+    "demoOrg": "Sua empresa",
+    "offlineShort": "Sem internet"
+  },
+  "pages": {
+    "home": {
+      "title": "Início",
+      "emptyTitle": "Comece pelos seus equipamentos",
+      "emptyText": "Cadastre drones, baterias, gerador e veículo uma vez. Depois cada orçamento sai em poucos minutos."
+    },
+    "jobs": {
+      "title": "Serviços",
+      "emptyTitle": "Nenhum serviço ainda",
+      "emptyText": "Crie um serviço para calcular custo e preço por hectare."
+    },
+    "field": {
+      "title": "Hoje no campo",
+      "emptyTitle": "Nenhum serviço em andamento",
+      "emptyText": "Quando um serviço estiver em andamento, você lança o diário e as aplicações por aqui, mesmo sem internet."
+    },
+    "clients": {
+      "title": "Clientes",
+      "emptyTitle": "Nenhum cliente cadastrado",
+      "emptyText": "Cadastre o cliente e a propriedade para usar nos orçamentos."
+    },
+    "more": {
+      "title": "Mais",
+      "parameters": "Parâmetros da empresa",
+      "equipment": "Equipamentos",
+      "account": "Minha conta",
+      "team": "Equipe",
+      "plans": "Planos e cobrança",
+      "soon": "Disponível em breve"
+    }
   }
 }
