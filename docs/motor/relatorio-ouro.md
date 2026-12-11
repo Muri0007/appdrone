@@ -4,7 +4,7 @@ Gerado por `src/engine/motor-docs.test.ts`. O CI confere que este arquivo está 
 
 ## Resumo
 
-- Motor: versão 1.0.0.
+- Motor: versão 1.1.0.
 - Oráculo: a planilha (`reference/modelo-excel.json`), recalculada pelo interpretador de fórmulas. O interpretador foi conferido com o próprio Excel nas 1.060 fórmulas das abas originais.
 - Casos de ouro: 59.
 - Células de fórmula da planilha: 1.458.

@@ -4,6 +4,7 @@
     "description": "Custo, preço por hectare e relatório de serviços de pulverização com drone."
   },
   "ui": {
+    "keepValue": "Manter este valor",
     "yes": "Sim",
     "no": "Não",
     "close": "Fechar",
@@ -45,9 +46,27 @@
   "pages": {
     "home": {
       "title": "Início",
-      "emptyTitle": "Comece pelos seus equipamentos",
-      "emptyText": "Cadastre drones, baterias, gerador e veículo uma vez. Depois cada orçamento sai em poucos minutos.",
-      "passwordChanged": "Senha trocada. Use a senha nova da próxima vez que entrar."
+      "passwordChanged": "Senha trocada. Use a senha nova da próxima vez que entrar.",
+      "checklist": {
+        "title": "{count, plural, one {Falta # passo para orçar com precisão} other {Faltam # passos para orçar com precisão}}",
+        "intro": "O app começa com os números de exemplo da planilha. Troque pelos seus para o preço sair certo.",
+        "listLabel": "Passos de configuração",
+        "doneTitle": "Cadastros completos",
+        "doneBody": "Revise quando o diesel ou o imposto mudar.",
+        "steps": {
+          "settings": "Parâmetros da empresa",
+          "drones": "Drones e baterias",
+          "generatorVehicle": "Gerador e veículo",
+          "ppeSupport": "EPIs e equipamentos de apoio",
+          "mapping": "Drone de mapeamento"
+        },
+        "status": {
+          "done": "Tudo revisado",
+          "missing": "Nada cadastrado",
+          "optedOut": "Não tenho",
+          "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
+        }
+      }
     },
     "jobs": {
       "title": "Serviços",
@@ -73,8 +92,13 @@
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve",
       "activeOrganization": "Empresa ativa",
+      "equipmentDetail": "Drones, baterias, gerador, veículo, EPIs e apoio",
+      "parametersDetail": "Combustível, pessoas, custos fixos, impostos e margem",
       "teamDetail": "Pessoas e convites",
       "accountDetail": "Seus dados, senha, aparelhos",
+      "pending": "{count, plural, one {# passo pendente} other {# passos pendentes}}",
+      "reviewed": "Tudo revisado",
+      "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
       "signOut": "Sair da conta"
     }
   },
@@ -468,6 +492,360 @@
       "exportLimit": "Você já baixou seus dados várias vezes hoje. Tente amanhã."
     }
   },
+  "cadastros": {
+    "errors": {
+      "nameRequired": "Informe o nome.",
+      "nameTooLong": "Nome longo demais. Use até 120 letras.",
+      "hoursRequired": "Com custos fixos no mês, informe pelo menos 1 hora faturada por mês. Com 0 hora, os custos fixos somem do preço.",
+      "dividerTooSmall": "Impostos, piloto e margem somam quase todo o preço e sobram menos de 5% para pagar os custos. Diminua a margem ou a porcentagem do piloto.",
+      "taxIdInvalid": "CPF ou CNPJ inválido. Confira os números.",
+      "emailInvalid": "E-mail inválido. Confira o @ e o final (por exemplo, .com).",
+      "phoneInvalid": "Telefone inválido. Use o DDD e o número.",
+      "stateInvalid": "Escolha um estado da lista.",
+      "areaInvalid": "Informe uma área maior que 0 ha, ou deixe em branco.",
+      "latitudeInvalid": "A latitude fica entre -90 e 90.",
+      "longitudeInvalid": "A longitude fica entre -180 e 180.",
+      "coordinatesPair": "Informe latitude e longitude juntas, ou deixe as duas em branco.",
+      "limitReached": "Você chegou ao limite deste cadastro. Remova um item para adicionar outro.",
+      "alreadyExists": "Já existe um cadastro ativo deste tipo. Remova o atual para criar outro.",
+      "conflict": "Este cadastro foi mudado em outro aparelho. Suas mudanças continuam na tela.",
+      "notAllowed": "Só o titular e os administradores podem mudar isto.",
+      "notFound": "Não encontramos este cadastro. Ele pode ter sido removido.",
+      "generic": "Não foi possível salvar. Tente de novo em instantes."
+    },
+    "form": {
+      "errorSummary": "{count, plural, one {1 campo precisa de ajuste} other {# campos precisam de ajuste}}",
+      "unsaved": "{count, plural, one {1 mudança não salva} other {# mudanças não salvas}}",
+      "saving": "Salvando…",
+      "viewAccount": "Ver a conta",
+      "readOnly": "Só o titular e os administradores mudam estes valores. Você pode ver como estão.",
+      "conflictTitle": "Este cadastro foi mudado em outro aparelho",
+      "conflictBody": "Suas mudanças continuam na tela. Veja a versão nova ou salve as suas por cima.",
+      "conflictReload": "Ver a versão nova",
+      "conflictOverwrite": "Salvar as minhas por cima",
+      "leaveTitle": "Sair sem salvar?",
+      "leaveBody": "Você tem mudanças que ainda não foram salvas.",
+      "leaveStay": "Continuar editando",
+      "leaveGo": "Sair sem salvar",
+      "staleNote": "Corrija os campos em vermelho para atualizar a conta.",
+      "affects": "Muda na conta: {lines}.",
+      "remove": "Remover",
+      "removed": "{name} removido.",
+      "undo": "Desfazer"
+    },
+    "equipment": {
+      "newDroneName": "Novo drone",
+      "title": "Equipamentos",
+      "intro": "Cadastre uma vez; todo serviço usa estes custos.",
+      "tabsLabel": "Tipos de equipamento",
+      "tabs": {
+        "drones": "Drones",
+        "batteries": "Baterias",
+        "generator": "Gerador",
+        "vehicle": "Veículo",
+        "mapping": "Mapeamento",
+        "ppe": "EPIs",
+        "support": "Apoio"
+      },
+      "nameLabel": "Nome",
+      "sections": {
+        "purchase": "Compra e vida útil",
+        "running": "Custos por hora e por ano",
+        "field": "Desempenho no campo",
+        "charging": "Energia e carregamento",
+        "use": "Uso"
+      },
+      "drones": {
+        "emptyTitle": "Nenhum drone cadastrado",
+        "emptyBody": "Cadastre o primeiro drone para o app calcular o custo por hora de voo. Escolha o modelo e confira os números.",
+        "add": "Cadastrar drone",
+        "addAnother": "Adicionar drone",
+        "canHave": "Você pode ter até {max} drones.",
+        "limit": "Limite de {max} drones. Para trocar, remova um.",
+        "detail": "Tanque de {tank} L, faixa de {swath} m",
+        "perHour": "por hora de voo",
+        "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
+        "reviewed": "Revisado",
+        "listLabel": "Drones de pulverização"
+      },
+      "picker": {
+        "title": "Qual é o modelo?",
+        "intro": "O modelo preenche o nome e o tanque. O resto você confere na tela seguinte.",
+        "detailRange": "Tanque de {tank} L, faixa de {min} a {max} m",
+        "detailMax": "Tanque de {tank} L, faixa até {max} m",
+        "toConfirm": "a confirmar com o fabricante",
+        "other": "Outro modelo",
+        "otherDetail": "Você preenche todos os números",
+        "source": "Fonte: site oficial da DJI, consultado em {date}.",
+        "continue": "Continuar",
+        "creating": "Criando…",
+        "cancel": "Cancelar"
+      },
+      "drone": {
+        "save": "Salvar drone",
+        "saved": "Drone salvo.",
+        "remove": "Remover drone",
+        "removeTitle": "Remover este drone?",
+        "removeBody": "Ele sai da lista e dos serviços novos. Você pode desfazer logo depois.",
+        "removeConfirm": "Remover",
+        "removedToast": "Drone removido.",
+        "kitLink": "Editar o kit de baterias",
+        "swathRange": "O fabricante informa de {min} a {max} m, conforme a lavoura. Use a largura que você realmente aplica.",
+        "swathMax": "O fabricante informa até {max} m, conforme a lavoura. Use a largura que você realmente aplica.",
+        "swathAbove": "Acima do que o fabricante informa ({max} m). Confira.",
+        "back": "Voltar aos drones"
+      },
+      "conta": {
+        "droneTitle": "Custo por hora de voo",
+        "droneTotal": "Custo do drone por hora de voo",
+        "generatorTitle": "Custo por hora ligado",
+        "generatorTotal": "Custo do gerador por hora",
+        "vehicleTitle": "Custo por quilômetro",
+        "vehicleTotal": "Custo do veículo por km",
+        "mappingTitle": "Custo por hora de voo (mapeamento)",
+        "mappingTotal": "Custo do drone de mapeamento por hora de voo",
+        "batteryTitle": "Custo da bateria por ciclo",
+        "batteryTotal": "Custo por ciclo de carga",
+        "batteryPerCycle": "Bateria: {amount} por ciclo",
+        "depreciationNote": "A depreciação usa o maior entre o desgaste pelo uso e pelo tempo.",
+        "batteryNote": "Vale o limite que acabar primeiro: os ciclos aproveitados ou o calendário.",
+        "viewShort": "Custo por hora de voo",
+        "viewShortGenerator": "Custo por hora ligado",
+        "viewShortVehicle": "Custo por km",
+        "viewShortBattery": "Custo por ciclo",
+        "lines": {
+          "depreciation": "Depreciação",
+          "capital": "Custo do capital",
+          "insuranceReserve": "Seguro e reserva de acidente",
+          "insurance": "Seguro",
+          "maintenance": "Manutenção",
+          "consumables": "Consumíveis",
+          "fuel": "Combustível",
+          "batteries": "Baterias"
+        },
+        "formulas": {
+          "depreciationUseHours": "(R$ {price} − {resale} de revenda) ÷ {life} h de vida útil",
+          "depreciationTimeHours": "(R$ {price} − {resale} de revenda) ÷ ({years} anos × {perYear} h por ano)",
+          "depreciationUseKm": "(R$ {price} − {resale} de revenda) ÷ {life} km de vida útil",
+          "depreciationTimeKm": "(R$ {price} − {resale} de revenda) ÷ ({years} anos × {perYear} km por ano)",
+          "capitalHours": "R$ {base} investidos em média × {pct} ao ano ÷ {perYear} h por ano",
+          "capitalKm": "R$ {base} investidos em média × {pct} ao ano ÷ {perYear} km por ano",
+          "insuranceReserve": "(R$ {insurance} de seguro + {reserve} de R$ {price}) por ano ÷ {perYear} h por ano",
+          "insuranceHours": "R$ {insurance} por ano ÷ {perYear} h por ano",
+          "insuranceKm": "R$ {insurance} por ano ÷ {perYear} km por ano",
+          "fuelGenerator": "{liters} L por hora × R$ {price} o litro",
+          "fuelVehicle": "R$ {price} o litro ÷ {kmPerL} km por litro",
+          "batteries": "R$ {price} ÷ {cycles} ciclos, com {min} min de voo por bateria",
+          "batteryCycles": "R$ {price} ÷ {cycles} ciclos aproveitados ({rated} × {use})",
+          "batteryCalendar": "R$ {price} ÷ {cycles} ciclos até vencer pelo calendário ({years} anos × {perYear} por ano)"
+        }
+      },
+      "batteries": {
+        "kitFor": "Kit do {drone}",
+        "detail": "{count, plural, one {# bateria} other {# baterias}}",
+        "perCycle": "por ciclo",
+        "listLabel": "Kits de baterias",
+        "emptyTitle": "Nenhum kit de baterias",
+        "emptyBody": "O kit de baterias nasce junto com o drone. Cadastre um drone primeiro.",
+        "toDrones": "Ir para Drones",
+        "save": "Salvar kit",
+        "saved": "Kit salvo.",
+        "back": "Voltar às baterias"
+      },
+      "single": {
+        "save": "Salvar",
+        "saved": "Equipamento salvo.",
+        "optOut": {
+          "generator": "Não tenho gerador",
+          "mapping": "Não tenho drone de mapeamento"
+        },
+        "optOutHelp": "Se você não usa, o serviço não soma esse custo.",
+        "optedOutTitle": {
+          "generator": "Você marcou que não tem gerador",
+          "mapping": "Você marcou que não tem drone de mapeamento"
+        },
+        "optedOutBody": "O serviço não conta esse custo. Se passar a ter, cadastre os números.",
+        "optedOutUndo": "Passei a ter",
+        "presetsTitle": "Modelos com dados do fabricante",
+        "presetsBody": "Se o seu drone for um destes, escreva o nome exatamente assim e a tela mostra a referência do fabricante: {names}.",
+        "presetHint": "O fabricante informa até {max} min de voo sem vento, em teste. No campo, use o tempo que você consegue por bateria."
+      },
+      "lists": {
+        "ppe": {
+          "listLabel": "EPIs cadastrados",
+          "emptyTitle": "Nenhum EPI cadastrado",
+          "emptyBody": "Liste os equipamentos de proteção que cada pessoa usa no campo. Você pode começar pela lista da planilha e trocar os valores pelos seus.",
+          "total": "EPIs: {amount} por pessoa por dia de campo",
+          "rowUnit": "por pessoa por dia",
+          "add": "Adicionar EPI",
+          "dialogNew": "Novo EPI",
+          "dialogEdit": "Editar EPI"
+        },
+        "support": {
+          "listLabel": "Equipamentos de apoio cadastrados",
+          "emptyTitle": "Nenhum equipamento de apoio cadastrado",
+          "emptyBody": "Liste reboque, tanque de abastecimento e outros itens que ajudam no campo. Você pode começar pela lista da planilha e trocar os valores pelos seus.",
+          "total": "Apoio: {amount} por dia de campo",
+          "rowUnit": "por dia de campo",
+          "add": "Adicionar item de apoio",
+          "dialogNew": "Novo item de apoio",
+          "dialogEdit": "Editar item de apoio"
+        },
+        "seed": "Começar pela lista da planilha",
+        "limit": "Limite de {max} itens. Remova um para adicionar outro.",
+        "save": "Salvar item",
+        "saved": "Item salvo.",
+        "remove": "Remover item",
+        "removedToast": "Item removido.",
+        "name": "Nome",
+        "exampleSummary": "{count, plural, one {# de {total} itens ainda tem valores de exemplo. Toque no item para conferir.} other {# de {total} itens ainda têm valores de exemplo. Toque no item para conferir.}}"
+      }
+    },
+    "settings": {
+      "title": "Parâmetros da empresa",
+      "intro": "Valem para todos os serviços novos.",
+      "examples": "{count, plural, =0 {Todos os valores foram revisados.} one {1 valor ainda é exemplo.} other {# valores ainda são exemplo.}}",
+      "save": "Salvar parâmetros",
+      "saved": "Parâmetros salvos.",
+      "sections": {
+        "fuelEnergy": "Combustível e energia",
+        "people": "Pagamento das pessoas",
+        "lodging": "Hospedagem",
+        "capital": "Capital e uso no ano",
+        "fixedCosts": "Custos fixos do mês",
+        "pricing": "Impostos, riscos e margem"
+      },
+      "groups": {
+        "helper": "Auxiliar de campo",
+        "pilot": "Piloto",
+        "other": "Trabalho fora do campo"
+      },
+      "fixed": {
+        "name": "Nome do custo",
+        "amount": "Valor por mês",
+        "add": "Adicionar custo fixo",
+        "remove": "Remover custo",
+        "total": "Total por mês",
+        "keepAll": "Manter estes valores",
+        "empty": "Nenhum custo fixo. Se você paga contabilidade, internet ou aluguel de galpão mesmo sem voar, adicione aqui."
+      },
+      "conta": {
+        "fixed": {
+          "title": "Custos fixos do mês",
+          "total": "Custos fixos do mês",
+          "hours": "Horas de campo faturadas por mês",
+          "result": "Custo fixo por hora de campo",
+          "resultShort": "Custo fixo por hora de campo",
+          "none": "Sem horas faturadas, o custo fixo não entra no preço."
+        },
+        "price": {
+          "title": "De cada {amount} cobrados",
+          "pilots": "{count, plural, one {1 piloto} other {# pilotos}}",
+          "pilotsLabel": "Quantos pilotos no serviço",
+          "deductions": "Impostos, inadimplência, taxas e prazo",
+          "deductionsFormula": "Impostos {tax} + inadimplência {badDebt} + taxas {fees} + custo do prazo {financing}",
+          "pilot": "Piloto",
+          "pilotFormula": {
+            "gross_revenue": "{share} da receita bruta",
+            "net_revenue": "{share} da receita sem impostos",
+            "profit": "Sai da sua margem: a porcentagem é sobre o lucro"
+          },
+          "margin": "Sua margem",
+          "marginFormula": "Margem desejada de {margin}",
+          "marginProfitFormula": "Margem desejada de {margin}, mais a parte do piloto",
+          "result": "Sobra para pagar os custos",
+          "rule": "Preço = custo ÷ {divisor}",
+          "example": "Se o custo total do serviço for {cost}, o preço sugerido é {price}.",
+          "resultShort": "Sobra para os custos de cada {amount}"
+        }
+      }
+    },
+    "clients": {
+      "newClient": "Novo cliente",
+      "searchLabel": "Buscar cliente",
+      "searchPlaceholder": "Buscar por nome ou cidade",
+      "searchClear": "Limpar a busca",
+      "emptyTitle": "Nenhum cliente ainda",
+      "emptyBody": "Cadastre quem contrata seus serviços. As propriedades e talhões ficam dentro de cada cliente.",
+      "emptyAction": "Cadastrar cliente",
+      "noResultsTitle": "Nenhum cliente com “{query}”",
+      "noResultsBody": "Confira a grafia ou cadastre um novo.",
+      "noResultsAction": "Cadastrar “{query}”",
+      "count": "{count, plural, one {# cliente} other {# clientes}}",
+      "showing": "Mostrando {shown} de {total}. Digite para achar os outros.",
+      "listLabel": "Clientes",
+      "rowDetail": "{place}, {properties}",
+      "rowProperties": "{count, plural, =0 {nenhuma propriedade} one {# propriedade} other {# propriedades}}",
+      "lastService": "Último serviço",
+      "lastServiceNone": "–",
+      "dialogNew": "Novo cliente",
+      "dialogEdit": "Editar cliente",
+      "name": "Nome",
+      "phone": "Telefone",
+      "phoneHelp": "Com DDD",
+      "email": "E-mail",
+      "taxId": "CPF ou CNPJ",
+      "taxIdHelp": "Só para os documentos. Pode deixar em branco.",
+      "city": "Cidade",
+      "state": "Estado (UF)",
+      "stateChoose": "Escolha",
+      "notes": "Observações",
+      "save": "Salvar cliente",
+      "create": "Cadastrar cliente",
+      "saved": "Cliente salvo.",
+      "created": "Cliente cadastrado.",
+      "back": "Voltar aos clientes",
+      "dataTitle": "Dados do cliente",
+      "edit": "Editar",
+      "remove": "Remover cliente",
+      "removeTitle": "Remover este cliente?",
+      "removeBody": "Ele sai da lista, junto com as propriedades. Você pode desfazer logo depois.",
+      "removeConfirm": "Remover",
+      "removeCancel": "Manter cliente",
+      "removedToast": "Cliente removido.",
+      "restored": "Cliente de volta.",
+      "properties": {
+        "title": "Propriedades",
+        "emptyTitle": "Nenhuma propriedade",
+        "emptyBody": "Cadastre a fazenda ou o sítio onde o serviço é feito.",
+        "add": "Adicionar propriedade",
+        "detailArea": "{place}, {area} ha",
+        "detailAreaOnly": "{area} ha",
+        "viewOnMap": "Ver no mapa",
+        "viewOnMapFor": "Ver {name} no mapa",
+        "dialogNew": "Nova propriedade",
+        "dialogEdit": "Editar propriedade",
+        "name": "Nome da propriedade",
+        "city": "Município",
+        "state": "Estado (UF)",
+        "stateChoose": "Escolha",
+        "area": "Área",
+        "areaHelp": "Pode deixar em branco",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "coordsHelp": "Use vírgula, como -12,345678. Deixe as duas em branco se não souber.",
+        "useLocation": "Usar minha localização",
+        "locating": "Buscando a localização…",
+        "locationDenied": "Não deu para pegar a localização. Permita o acesso ao local neste site ou digite as coordenadas.",
+        "locationUnavailable": "Este aparelho não informa a localização. Digite as coordenadas.",
+        "locationFilled": "Localização preenchida.",
+        "notes": "Observações",
+        "save": "Salvar propriedade",
+        "saved": "Propriedade salva.",
+        "remove": "Remover propriedade",
+        "removedToast": "Propriedade removida."
+      },
+      "services": {
+        "title": "Serviços",
+        "emptyTitle": "Nenhum serviço ainda",
+        "emptyBody": "Os serviços deste cliente vão aparecer aqui."
+      }
+    },
+    "warnings": {
+      "fewHours": "Com {hours} h por mês, cada hora de campo carrega {perHour} de custo fixo. Confira se é isso mesmo.",
+      "dividerTwoPilots": "Com 2 pilotos, sobra só {leftover} do preço para pagar os custos. Confira a porcentagem do piloto e a margem."
+    }
+  },
   "calcFields": {
     "settings": {
       "vehicleFuelPrice": {
@@ -531,7 +909,8 @@
         "help": "Confirme com seu contador."
       },
       "badDebtPct": {
-        "label": "Provisão para inadimplência"
+        "label": "Provisão para inadimplência",
+        "help": "Parte do que você cobra que acaba não sendo paga (calote ou atraso muito longo). Entra no preço como reserva."
       },
       "paymentFeesPct": {
         "label": "Comissões e taxas de meio de pagamento",
@@ -1203,7 +1582,7 @@
     "whole": "Use um número inteiro.",
     "atMost100": "Use no máximo 100%.",
     "below100": "Use menos de 100%.",
-    "tooLarge": "Valor acima do limite deste campo.",
+    "tooLarge": "Use no máximo {max}.",
     "textTooLong": "Texto longo demais. Encurte um pouco.",
     "areaRequired": "Informe a área a aplicar.",
     "dronesRequired": "Escolha pelo menos um drone.",

@@ -1,7 +1,78 @@
 # Changelog
 
 ## [Não lançado]
-### F3 – Motor de cálculo (em andamento)
+### F4 – Cadastros (em andamento)
+- Plano e revisão de design aprovados (`docs/F4-PLANO.md`: 12 decisões, recomendações seguidas).
+- T4.1: migração `cadastros` com `org_settings`, `drones` (até 3, por lugar), `batteries` (kit por drone), `generators`,
+  `vehicles`, `mapping_drones`, `ppe_items`, `support_gear`, `clients` e `properties`:
+  - RLS: todos da empresa leem; titular/admin gravam parâmetros e equipamentos; qualquer membro edita clientes;
+  - sem DELETE pela API (exclusão suave), `CHECK` em todo divisor (nunca zero), limites de 3 drones e 40 EPIs/apoios;
+  - chaves compostas: kit e propriedade nunca apontam para outra empresa;
+  - busca sem acento (`search_name`), auditoria de parâmetros e de remoções (sem nomes), arquivo de desfazer;
+  - `070-cadastros.test.sql` (66 verificações; estragar o limite de drones faz o teste falhar).
+- T4.8: regras dos formulários em `src/domain/cadastros/` (parâmetros, equipamentos, clientes, propriedades):
+  - nenhum campo divisor aceita 0 (testado em todos os formulários de equipamento);
+  - com custo fixo no mês, horas faturadas < 1 é erro e < 20 é aviso com o custo por hora; impostos + piloto + margem que
+    deixam menos de 5% do preço é erro (1 piloto) ou aviso (2 pilotos);
+  - 18 mensagens novas em `cadastros.errors` e 2 avisos; `tooLarge` agora diz o limite;
+  - o motor passa a exportar `computeSettingsDerived`, `computePriceFactors`, `computeEquipmentCosts` (só leitura, sem mudar versão);
+  - 4 ações novas de auditoria registradas no código e conferidas contra o banco.
+- T4.2: tela **Parâmetros da empresa** (`/mais/parametros`), com a "conta armada" ao lado:
+  - seis seções na ordem da planilha; a empresa nova começa com os 16 exemplos marcados como "exemplo" e com os nomes dos
+    10 custos fixos; o valor deixa de ser exemplo quando muda ou quando a pessoa toca em "Manter este valor";
+  - a conta (custo fixo por hora; "de cada R$ 100 cobrados": impostos, piloto, margem e o que sobra para os custos) muda
+    enquanto a pessoa digita e destaca as linhas que o campo em foco alimenta; no celular fica numa barra fixa com o botão
+    de salvar e abre inteira numa folha;
+  - botão "Salvar parâmetros" (só titular e admin; os outros só leem), aviso ao sair com mudanças, resumo de erros no topo,
+    conflito entre aparelhos ("Ver a versão nova" ou "Salvar as minhas por cima");
+  - ação `saveSettingsAction` valida de novo no servidor, só remove marcas de exemplo (nunca coloca) e grava auditoria sem valores;
+  - o motor ganhou `priceFromCost` (mesma conta de antes, só exposta para a tela); versão e casos de ouro não mudaram;
+  - testes: unidade (formulário, seções, marcas de exemplo) e 5 de ponta a ponta, entre eles "a conta muda em menos de
+    100 ms com a CPU 4× mais lenta"; o motor e o formulário somam 9,8 kB comprimidos no navegador.
+- T4.4: modelos de drone com fonte (`src/domain/presets/`, `docs/PRESETS-FONTES.md`): T70P, T50, T40, T25, Mavic 3 Enterprise e
+  Mavic 3 Multispectral, lidos nas páginas oficiais da DJI em 11/12/2026:
+  - cada número guarda o link, a data e a frase da página que o mostra; tudo "a confirmar com o fabricante";
+  - o modelo preenche só o nome e o tanque; a faixa de pulverização vira dica (o fabricante diz que depende da lavoura);
+    velocidade, autonomia e ciclos da bateria não são publicados e continuam como exemplo; preço nunca entra;
+  - a página do T25 se contradiz na capacidade da bateria (15.000 × 30.000 mAh): fica em branco e registrado;
+  - testes: fonte oficial em https, número com frase da página, nenhum preço, e o formulário aceita o modelo com os exemplos.
+- T4.3 (1/3): motor 1.1.0 com `explainEquipment` (só leitura): as linhas de cada equipamento com o limite que valeu (uso ou
+  tempo; ciclos ou calendário) e a base da conta; as linhas somam o total em todos os 59 casos de ouro; nenhum valor mudou
+  (mesma impressão digital da 1.0.0).
+- T4.3 (2/3 e 3/3): tela Equipamentos em `/mais/equipamentos`, com 7 abas que são rotas (Drones, Baterias, Gerador, Veículo,
+  Mapeamento, EPIs, Apoio):
+  - formulário único de equipamento (`EquipmentForm`): valores de exemplo marcados, "Manter este valor", conta ao vivo ao
+    lado (no celular, na barra de baixo), Salvar explícito, aviso ao sair com mudanças e conflito entre aparelhos;
+  - drones: lista com custo por hora e "N valores de exemplo" / "Revisado"; "Cadastrar drone" escolhe o modelo (4 da DJI com
+    fonte e data, ou "Outro modelo"), até 3 drones, remover com desfazer por 10 s; o tanque que veio do modelo mostra
+    "A confirmar" e a faixa do fabricante aparece como dica (aviso se passar dela);
+  - baterias (um kit por drone), gerador e drone de mapeamento com "Não tenho", veículo (obrigatório);
+  - EPIs e Apoio: lista com o custo de cada item, total, limite de 40, "Começar pela lista da planilha";
+  - só titular e administrador editam; membro só vê;
+  - o drone de exemplo dá R$ 320,00 por hora e a bateria R$ 11,67 por ciclo, iguais à planilha (teste E2E);
+  - teste do banco (070) não depende mais de linhas de outras empresas no registro de auditoria.
+- T4.5: Clientes e propriedades em `/clientes` e `/clientes/[id]`:
+  - lista com busca no servidor, sem diferença de acento e de maiúscula, por nome ou cidade ("joao" acha "João");
+    estados "nenhum cliente ainda" e "nenhum cliente com “busca”" (com "Cadastrar “busca”" já com o nome);
+  - cadastrar cliente só com o nome (telefone, e-mail, CPF/CNPJ, cidade/UF e observações são opcionais; CPF/CNPJ e e-mail
+    validados); editar, remover com desfazer por 10 s; telefone e e-mail viram links de ligar e escrever;
+  - propriedades dentro do cliente: nome, município e UF (já vêm do cliente), área, coordenadas opcionais com "Usar minha
+    localização" (GPS do aparelho, sem serviço externo) e "Ver no mapa" por link `geo:`;
+  - qualquer membro cadastra e edita (decisão 9); a RLS já garantia isso no banco;
+  - a coluna "Último serviço" da lista fica para a F5, quando houver serviço para mostrar.
+- T4.6: checklist de configuração no Início ("Faltam 3 passos para orçar com precisão"):
+  - lista de status (não é sequência): Parâmetros, Drones e baterias, Gerador e veículo, EPIs e apoio, e Drone de
+    mapeamento só para quem faz mapeamento; cada linha mostra "N valores de exemplo", "Nada cadastrado" ou "Tudo revisado" e
+    leva ao lugar certo; "Não tenho" conta como pronto;
+  - um passo só fica pronto sem nenhum valor de exemplo; com tudo pronto vira "Cadastros completos";
+  - decisão a confirmar: o apoio pode ficar vazio (nem toda empresa tem reboque), mas é preciso pelo menos um EPI;
+  - a tela Mais mostra o mesmo em cada linha ("Tudo revisado", "16 valores de exemplo", "3 passos pendentes");
+  - corrigido: salvar o kit de baterias dava erro, porque a gravação filtrava por uma coluna que o kit não tem
+    (`deleted_at`); agora o kit grava e atualiza, com teste E2E.
+- Revisão de design da F4 (CLAUDE.md §7.2): 72 capturas em `docs/capturas/F4/` (360, 768 e 1280 px) e autocrítica em
+  `docs/capturas/F4/README.md`; ajustes: aba ativa visível no celular, selos de exemplo menos repetidos nos EPIs, vazios
+  sem título duplicado, "Remover cliente" no fim da página, custo esmaecido na barra de salvar com campo inválido.
+### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
   - o caso padrão;

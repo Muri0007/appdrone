@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { type Browser, expect, type Page, test } from "@playwright/test";
 
 /** Contas e empresas do `supabase/seed.sql` (só existem no banco local). */
 export const ANA = {
@@ -104,4 +104,85 @@ export async function rest(token: string, path: string, init: RequestInit = {}) 
       ...init.headers,
     },
   });
+}
+
+// ───────────────────────── Apoio dos testes de cadastros (F4) ─────────────────────────
+const SECRET_KEY = process.env.SUPABASE_SECRET_KEY ?? "";
+
+/** Chamada à API de dados com a chave secreta (ignora a RLS): só para preparar e limpar dados de teste. */
+export async function adminRest(path: string, init: RequestInit = {}) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: SECRET_KEY,
+      Authorization: `Bearer ${SECRET_KEY}`,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+      ...init.headers,
+    },
+  });
+}
+
+/** Apaga tudo que a empresa cadastrou (parâmetros, equipamentos, clientes), para o teste partir do zero. */
+export async function resetCadastros(orgId: string): Promise<void> {
+  for (const table of [
+    "properties",
+    "clients",
+    "support_gear",
+    "ppe_items",
+    "mapping_drones",
+    "vehicles",
+    "generators",
+    "batteries",
+    "drones",
+    "org_settings",
+  ]) {
+    const res = await adminRest(`${table}?organization_id=eq.${orgId}`, { method: "DELETE" });
+    if (!res.ok) throw new Error(`Limpar ${table} falhou: ${res.status} ${await res.text()}`);
+  }
+}
+
+/** Cria uma pessoa (confirmada) e a coloca na empresa com o papel dado. Devolve e-mail e senha. */
+export async function createMember(orgId: string, role: "admin" | "member") {
+  const email = uniqueEmail(role);
+  const password = "senha-de-teste-forte-123";
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
+    method: "POST",
+    headers: {
+      apikey: SECRET_KEY,
+      Authorization: `Bearer ${SECRET_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email, password, email_confirm: true }),
+  });
+  const user = (await res.json()) as { id?: string; msg?: string };
+  if (!user.id) throw new Error(`Criar usuário falhou: ${res.status} ${user.msg ?? ""}`);
+  const link = await adminRest("memberships", {
+    method: "POST",
+    body: JSON.stringify({ organization_id: orgId, user_id: user.id, role }),
+  });
+  if (!link.ok) throw new Error(`Vincular à empresa falhou: ${link.status} ${await link.text()}`);
+  return { email, password, id: user.id };
+}
+
+/**
+ * Entra uma vez e guarda a sessão em `file`. Os testes do arquivo reaproveitam com `test.use({ storageState: file })`:
+ * o login do app limita a 8 tentativas por e-mail a cada 15 minutos (ADR-0016), então um login por teste estoura.
+ */
+export async function saveSession(
+  browser: Browser,
+  file: string,
+  email: string,
+  password: string,
+): Promise<void> {
+  // `storageState: undefined`: este contexto parte sem sessão (o describe do teste já aponta para o arquivo a criar).
+  const context = await browser.newContext({
+    baseURL: test.info().project.use.baseURL,
+    storageState: undefined,
+  });
+  const page = await context.newPage();
+  await signIn(page, email, password);
+  await expect(page).toHaveURL(/\/inicio/);
+  await context.storageState({ path: file });
+  await context.close();
 }

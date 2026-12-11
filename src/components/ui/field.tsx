@@ -33,8 +33,12 @@ type FieldProps = {
   unit?: string;
   /** Ajuda curta (herdada da coluna D da planilha). */
   help?: string;
-  /** Valor de exemplo ainda não confirmado pelo usuário. */
-  example?: boolean;
+  /** `true` = valor de exemplo; `"toConfirm"` = vem do site do fabricante e ainda não foi confirmado. */
+  example?: boolean | "toConfirm";
+  /** Com `example`: mostra "Manter este valor" (a pessoa confirma que o exemplo é o valor dela). */
+  onKeepExample?: () => void;
+  /** O que este campo muda na conta ao lado (só para leitor de tela; a tela destaca as linhas). */
+  affects?: string;
   error?: string;
   required?: boolean;
   className?: string;
@@ -53,6 +57,8 @@ export function FieldWithHelp({
   unit,
   help,
   example,
+  onKeepExample,
+  affects,
   error,
   required,
   className,
@@ -60,7 +66,9 @@ export function FieldWithHelp({
 }: FieldProps) {
   const t = useTranslations("ui");
   const describedBy =
-    [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
+    [(help || example || affects) && `${id}-help`, error && `${id}-error`]
+      .filter(Boolean)
+      .join(" ") || undefined;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="flex flex-wrap items-baseline gap-x-2 font-bold text-ink">
@@ -74,10 +82,22 @@ export function FieldWithHelp({
         "aria-invalid": error ? true : undefined,
         "aria-required": required || undefined,
       })}
-      {(help || example) && (
-        <p id={`${id}-help`} className="flex flex-wrap items-center gap-2 text-sm text-ink">
+      {(help || example || affects) && (
+        <p id={`${id}-help`} className="flex flex-wrap items-center gap-x-2 text-sm text-ink">
           {help}
-          {example ? <Badge role="confirm">{t("example")}</Badge> : null}
+          {affects ? <span className="sr-only">{affects}</span> : null}
+          {example ? (
+            <Badge role="confirm">{t(example === "toConfirm" ? "toConfirm" : "example")}</Badge>
+          ) : null}
+          {example && onKeepExample ? (
+            <button
+              type="button"
+              onClick={onKeepExample}
+              className="inline-flex min-h-touch items-center font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+            >
+              {t("keepValue")}
+            </button>
+          ) : null}
         </p>
       )}
       {error ? (
@@ -98,6 +118,25 @@ export function TextField({ invalid, disabled, className, ...props }: TextFieldP
   return (
     <div className={cn(fieldSurface({ invalid, disabled }), className)}>
       <input disabled={disabled} className={fieldControlClass} {...props} />
+    </div>
+  );
+}
+
+type TextAreaProps = Omit<React.ComponentProps<"textarea">, "className"> & {
+  invalid?: boolean;
+  className?: string;
+};
+
+/** Texto de várias linhas (observações), com a mesma superfície dos outros campos. */
+export function TextArea({ invalid, disabled, className, rows = 3, ...props }: TextAreaProps) {
+  return (
+    <div className={cn(fieldSurface({ invalid, disabled }), "items-start", className)}>
+      <textarea
+        rows={rows}
+        disabled={disabled}
+        className={cn(fieldControlClass, "resize-y")}
+        {...props}
+      />
     </div>
   );
 }

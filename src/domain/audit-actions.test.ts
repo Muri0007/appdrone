@@ -34,6 +34,8 @@ function actionsWrittenByDatabase(): string[] {
   for (const file of readdirSync(MIGRATIONS).filter((f) => f.endsWith(".sql"))) {
     const sql = readFileSync(join(MIGRATIONS, file), "utf8");
     for (const m of sql.matchAll(/audit_write\([^,]+,\s*'([a-z_.]+)'/g)) out.add(m[1]);
+    // Gatilho de remoção: a ação vai como argumento do gatilho (execute function private.audit_removal('x')).
+    for (const m of sql.matchAll(/audit_removal\('([a-z_.]+)'\)/g)) out.add(m[1]);
     for (const m of sql.matchAll(
       /'((?:auth|organization|invitation|membership|account|document|plan)\.[a-z_]+)',\s*'[a-z_]+',/g,
     ))
