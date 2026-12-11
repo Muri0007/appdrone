@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" role="img" aria-labelledby="t">
+  <title id="t">AgroCusto – logotipo provisório A (talhão com faixas de voo)</title>
+  <rect x="8" y="8" width="64" height="64" rx="4" fill="#1F5C3A"/>
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M20 22 H60"/>
+    <path d="M60 22 Q66 22 66 28 Q66 34 60 34 H20"/>
+    <path d="M20 34 Q14 34 14 40 Q14 46 20 46 H60"/>
+    <path d="M60 46 Q66 46 66 52 Q66 58 60 58 H34"/>
+  </g>
+  <circle cx="28" cy="58" r="5" fill="#FFD400"/>
+  <text x="88" y="52" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="34" font-weight="700" fill="#0F3D2A">Agro<tspan fill="#1F5C3A">Custo</tspan></text>
+</svg>
