@@ -468,6 +468,32 @@
       "exportLimit": "Você já baixou seus dados várias vezes hoje. Tente amanhã."
     }
   },
+  "cadastros": {
+    "errors": {
+      "nameRequired": "Informe o nome.",
+      "nameTooLong": "Nome longo demais. Use até 120 letras.",
+      "hoursRequired": "Com custos fixos no mês, informe pelo menos 1 hora faturada por mês. Com 0 hora, os custos fixos somem do preço.",
+      "dividerTooSmall": "Impostos, piloto e margem somam quase todo o preço e sobram menos de 5% para pagar os custos. Diminua a margem ou a porcentagem do piloto.",
+      "taxIdInvalid": "CPF ou CNPJ inválido. Confira os números.",
+      "emailInvalid": "E-mail inválido. Confira o @ e o final (por exemplo, .com).",
+      "phoneInvalid": "Telefone inválido. Use o DDD e o número.",
+      "stateInvalid": "Escolha um estado da lista.",
+      "areaInvalid": "Informe uma área maior que 0 ha, ou deixe em branco.",
+      "latitudeInvalid": "A latitude fica entre -90 e 90.",
+      "longitudeInvalid": "A longitude fica entre -180 e 180.",
+      "coordinatesPair": "Informe latitude e longitude juntas, ou deixe as duas em branco.",
+      "limitReached": "Você chegou ao limite deste cadastro. Remova um item para adicionar outro.",
+      "alreadyExists": "Já existe um cadastro ativo deste tipo. Remova o atual para criar outro.",
+      "conflict": "Este cadastro foi mudado em outro aparelho. Suas mudanças continuam na tela.",
+      "notAllowed": "Só o titular e os administradores podem mudar isto.",
+      "notFound": "Não encontramos este cadastro. Ele pode ter sido removido.",
+      "generic": "Não foi possível salvar. Tente de novo em instantes."
+    },
+    "warnings": {
+      "fewHours": "Com {hours} h por mês, cada hora de campo carrega {perHour} de custo fixo. Confira se é isso mesmo.",
+      "dividerTwoPilots": "Com 2 pilotos, sobra só {leftover} do preço para pagar os custos. Confira a porcentagem do piloto e a margem."
+    }
+  },
   "calcFields": {
     "settings": {
       "vehicleFuelPrice": {
@@ -1203,7 +1229,7 @@
     "whole": "Use um número inteiro.",
     "atMost100": "Use no máximo 100%.",
     "below100": "Use menos de 100%.",
-    "tooLarge": "Valor acima do limite deste campo.",
+    "tooLarge": "Use no máximo {max}.",
     "textTooLong": "Texto longo demais. Encurte um pouco.",
     "areaRequired": "Informe a área a aplicar.",
     "dronesRequired": "Escolha pelo menos um drone.",

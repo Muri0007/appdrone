@@ -18,5 +18,9 @@ export const AUDIT_ACTIONS = [
   "account.deleted",
   "document.issued",
   "plan.changed",
+  "settings.updated",
+  "equipment.removed",
+  "client.removed",
+  "property.removed",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

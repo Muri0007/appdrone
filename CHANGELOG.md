@@ -10,6 +10,13 @@
   - chaves compostas: kit e propriedade nunca apontam para outra empresa;
   - busca sem acento (`search_name`), auditoria de parâmetros e de remoções (sem nomes), arquivo de desfazer;
   - `070-cadastros.test.sql` (66 verificações; estragar o limite de drones faz o teste falhar).
+- T4.8: regras dos formulários em `src/domain/cadastros/` (parâmetros, equipamentos, clientes, propriedades):
+  - nenhum campo divisor aceita 0 (testado em todos os formulários de equipamento);
+  - com custo fixo no mês, horas faturadas < 1 é erro e < 20 é aviso com o custo por hora; impostos + piloto + margem que
+    deixam menos de 5% do preço é erro (1 piloto) ou aviso (2 pilotos);
+  - 18 mensagens novas em `cadastros.errors` e 2 avisos; `tooLarge` agora diz o limite;
+  - o motor passa a exportar `computeSettingsDerived`, `computePriceFactors`, `computeEquipmentCosts` (só leitura, sem mudar versão);
+  - 4 ações novas de auditoria registradas no código e conferidas contra o banco.
 ### F3 – Motor de cálculo (concluída em 11/12/2026, PR #11)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
 - T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:

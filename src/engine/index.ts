@@ -119,6 +119,14 @@ export function computeJob(
   return result;
 }
 
+/**
+ * Contas soltas que as telas de cadastro mostram ao vivo (Parâmetros e Equipamentos). Só leitura: não mudam nenhum
+ * resultado do `computeJob`, então não mexem na versão.
+ */
+export { computeEquipmentCosts } from "@/engine/equipment";
+export { computePriceFactors, MIN_PRICE_DIVISOR } from "@/engine/pricing";
+export { computeSettingsDerived } from "@/engine/settings";
+
 export type * from "@/engine/types";
 export type { Closing } from "@/engine/closing";
 export type { FinalReportNumbers, QuoteNumbers } from "@/engine/documents";
