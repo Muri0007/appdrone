@@ -50,6 +50,7 @@ pnpm format:check   # Prettier
 pnpm build          # build de produção
 pnpm e2e            # testes ponta a ponta (Playwright, Edge instalado); precisa do banco local; reaproveita `pnpm dev`
 pnpm check          # lint + typecheck + test + contrast
+pnpm gen:golden     # recria os casos de ouro do motor a partir da planilha (reference/); --check só confere
 ```
 O gancho `pre-commit` (Husky + lint-staged) roda ESLint e Prettier nos arquivos alterados.
 

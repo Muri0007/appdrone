@@ -3,6 +3,17 @@
 ## [Não lançado]
 ### F3 – Motor de cálculo (em andamento)
 - Plano aprovado (`docs/F3-PLANO.md`), ADR-0017 e `docs/GLOSSARIO.md`; `fast-check` instalado só para testes.
+- T3.8: `pnpm gen:golden` gera 59 casos de ouro a partir da planilha:
+  - o caso padrão;
+  - 16 combinações por pares das opções;
+  - 4 extremos de área, distância e vento;
+  - 24 sorteios com semente fixa;
+  - 5 bordas: tanque limita, abaixo da margem, divisor mínimo, zero baterias, sem drone;
+  - 8 de previsto × realizado;
+  - a área zero.
+
+  Os casos guardam o valor de todas as 1.458 fórmulas. Antes de gravar, o gerador confere que o caso padrão bate com o próprio Excel (1.060 células).
+  O CI roda `pnpm gen:golden --check`, e o lint impede o motor de ler disco ou importar os casos de ouro.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.

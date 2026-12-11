@@ -5,7 +5,7 @@ A F3 não tem tela, então não passa pela revisão de design (CLAUDE.md §7.2).
 
 ## 0. O ponto de partida (conferido hoje)
 - **Interpretador de referência (oráculo):** recalculei a planilha inteira com o interpretador e comparei com os valores que o
-  Excel salvou no arquivo. As **1.089 fórmulas** das 12 abas do Excel v3 batem, com **0 divergências** e tolerância de 1e-9.
+  Excel salvou no arquivo. As **1.060 fórmulas** das 12 abas do Excel v3 que têm fórmula batem, com **0 divergências** e tolerância de 1e-9.
 - **Abas novas:** Dados do app, Relatório final e Relatório interno vieram do protótipo e não têm valor salvo pelo Excel. Para
   essas 3 abas, o interpretador é a única referência (ADR-0004).
 - **O que cada aba tem:**

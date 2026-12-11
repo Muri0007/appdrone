@@ -44,6 +44,40 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    // O motor roda no navegador: nada de disco ou rede. Só os testes e os casos de ouro leem arquivos.
+    files: ["src/engine/**/*.ts"],
+    ignores: ["src/engine/**/*.test.ts", "src/engine/__fixtures__/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/*", "!@/engine", "!@/engine/*"],
+              message: "src/engine não pode importar de fora do motor (ADR-0002).",
+            },
+            { group: ["../*"], message: "Use @/engine/... dentro do motor." },
+            {
+              group: [
+                "react",
+                "react-dom",
+                "next",
+                "next/*",
+                "@supabase/*",
+                "zod",
+                "node:*",
+                "fs",
+                "path",
+              ],
+              message: "O motor é TypeScript puro (CLAUDE.md §4).",
+            },
+            { group: ["@/engine/__fixtures__/*"], message: "Casos de ouro são só para testes." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // ADR-0016: a chave secreta (ignora a RLS) só pode ser usada dentro de src/server.
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/server/**", "src/engine/**"],

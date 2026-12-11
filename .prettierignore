@@ -3,6 +3,8 @@ docs/
 pnpm-lock.yaml
 .next/
 coverage/
+# Casos de ouro: gerados por pnpm gen:golden (o CI confere com --check).
+src/engine/__fixtures__/golden/
 supabase/.temp/
 *.md
 supabase/config.jsonc
