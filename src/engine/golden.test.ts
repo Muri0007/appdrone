@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { computeClosing } from "@/engine/closing";
+import { computeFinalReport, computeQuote } from "@/engine/documents";
 import { computeEquipmentCosts } from "@/engine/equipment";
 import { computePricing } from "@/engine/pricing";
 import { computeProductivity } from "@/engine/productivity";
@@ -67,6 +68,18 @@ function compute(c: GoldenCase): Computed {
     productivity,
   );
   const pricing = computePricing(job, settings, settingsDerived, equipment, productivity, stages);
+  const closingInput = closingFromCells(get);
+  const closing = computeClosing(
+    closingInput,
+    job,
+    settings,
+    settingsDerived,
+    equipmentCosts,
+    productivity,
+    stages,
+    pricing,
+  );
+  const quote = computeQuote(job, productivity, pricing);
   return {
     settings: settingsDerived,
     equipment: equipmentCosts,
@@ -83,15 +96,16 @@ function compute(c: GoldenCase): Computed {
       stages,
       pricing,
     ),
-    closing: computeClosing(
-      closingFromCells(get),
+    closing,
+    quote,
+    finalReport: computeFinalReport(
+      closingInput,
       job,
-      settings,
-      settingsDerived,
-      equipmentCosts,
       productivity,
       stages,
       pricing,
+      closing,
+      quote,
     ),
   };
 }
@@ -121,6 +135,11 @@ describe("casos de ouro (planilha como oráculo)", () => {
   it("só o caso de área zero tem erro de planilha (ADR-0011)", () => {
     const withErrors = goldenCases.filter((c) => Object.values(c.outputs).some(isSheetError));
     expect(withErrors.map((c) => c.id)).toEqual(["area-zero"]);
+  });
+
+  it("toda célula de fórmula está no mapa ou é texto de documento com motivo (ADR-0017 §4)", () => {
+    const missing = formulaCells.filter((cell) => !CELL_MAP.has(cell) && !TEXT_ONLY.has(cell));
+    expect(missing).toEqual([]);
   });
 
   it("o mapa só usa células de fórmula que existem, e nenhuma está nos dois mapas", () => {

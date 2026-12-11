@@ -9,6 +9,11 @@ import {
   FINANCIAL_KEYS,
   OPERATION_KEYS,
 } from "@/engine/closing";
+import {
+  FINAL_REPORT_FIGURES,
+  type FinalReportNumbers,
+  type QuoteNumbers,
+} from "@/engine/documents";
 import type { EquipmentCosts } from "@/engine/equipment";
 import type { Pricing } from "@/engine/pricing";
 import type { Productivity } from "@/engine/productivity";
@@ -41,6 +46,8 @@ export interface Computed {
   pricing: Pricing;
   scenarios: Scenarios;
   closing: Closing;
+  quote: QuoteNumbers;
+  finalReport: FinalReportNumbers;
 }
 
 export type CellPick = (r: Computed) => CellValue;
@@ -479,6 +486,79 @@ map(`${PR}!B87`, (r) => cl(r).extraDayCost);
 map(`${PR}!B88`, (r) => cl(r).extraDays);
 map(`${PR}!B89`, (r) => cl(r).extraDaysCost);
 
+// ------------------------------------------------------------------ Documentos: números (o texto é F6/F8)
+/** A célula do documento mostra o mesmo número de outra célula já mapeada. */
+const alias = (cell: string, source: string) => {
+  const pick = CELL_MAP.get(source);
+  if (!pick) throw new Error(`fonte não mapeada: ${source}`);
+  map(cell, pick);
+};
+const OR = "Orçamento";
+map(`${OR}!C14`, (r) => r.quote.areaHa);
+map(`${OR}!C15`, (r) => r.quote.applicationRateLHa);
+map(`${OR}!C16`, (r) => r.quote.fieldDays);
+map(`${OR}!C20`, (r) => r.quote.areaHa);
+map(`${OR}!E20`, (r) => r.quote.pricePerHa);
+map(`${OR}!F20`, (r) => r.quote.total);
+map(`${OR}!F25`, (r) => r.quote.total);
+
+const RF = "Relatório final";
+const rf = (r: Computed) => r.finalReport;
+FINAL_REPORT_FIGURES.forEach((key, i) => {
+  map(`${RF}!D${17 + i}`, (r) => rf(r).figures[key].planned);
+  map(`${RF}!F${17 + i}`, (r) => rf(r).figures[key].actual);
+});
+alias(`${RF}!A27`, "Dados do app!L21");
+alias(`${RF}!C27`, "Dados do app!M21");
+alias(`${RF}!E27`, "Dados do app!N21");
+alias(`${RF}!G27`, "Dados do app!O21");
+alias(`${RF}!A29`, "Dados do app!P21");
+alias(`${RF}!C29`, "Dados do app!Q21");
+alias(`${RF}!E29`, "Dados do app!F21");
+map(`${RF}!G29`, (r) => rf(r).haPerFlightHour);
+rowsOf(APPLICATION_ROWS).forEach((_, i) => {
+  const row = 33 + 2 * i;
+  const line = (r: Computed) => rf(r).applications[i]!;
+  map(`${RF}!E${row}`, (r) => line(r).dosePerHa);
+  map(`${RF}!F${row}`, (r) => line(r).sprayRateLHa);
+  map(`${RF}!G${row}`, (r) => line(r).areaHa);
+  map(`${RF}!H${row}`, (r) => line(r).sprayVolumeL);
+});
+map(`${RF}!A63`, (r) =>
+  rf(r).hasApplications ? "TOTAL DA OPERAÇÃO" : "Nenhuma aplicação lançada na aba Dados do app.",
+);
+alias(`${RF}!G63`, "Dados do app!G21");
+alias(`${RF}!H63`, "Dados do app!H21");
+map(`${RF}!F66`, (r) => rf(r).pricePerHa);
+map(`${RF}!F67`, (r) => rf(r).quotedTotal);
+map(`${RF}!F68`, (r) => rf(r).finalValue);
+map(`${RF}!F69`, (r) => rf(r).extraFieldDays);
+
+// O Relatório interno repete o Previsto x Realizado.
+const RI = "Relatório interno";
+for (let i = 0; i < 9; i++)
+  for (const col of ["B", "C", "D", "E"]) {
+    if (`${col}${75 + i}` === "E80")
+      map(`${RI}!E${6 + i}`, () => null); // a margem não tem variação %
+    else alias(`${RI}!${col}${6 + i}`, `${PR}!${col}${75 + i}`);
+  }
+alias(`${RI}!A15`, `${PR}!B84`);
+for (let i = 0; i < 10; i++)
+  for (const col of ["B", "C", "D", "E"]) alias(`${RI}!${col}${19 + i}`, `${PR}!${col}${22 + i}`);
+for (let i = 0; i < 23; i++)
+  for (const col of ["B", "C", "D", "E"]) alias(`${RI}!${col}${32 + i}`, `${PR}!${col}${35 + i}`);
+(
+  [
+    ["D57", "C67"],
+    ["D58", "B68"],
+    ["D59", "B71"],
+    ["D60", "B70"],
+    ["D61", "B88"],
+    ["D62", "B87"],
+    ["D63", "B89"],
+  ] as const
+).forEach(([cell, source]) => alias(`${RI}!${cell}`, `${PR}!${source}`));
+
 /**
  * ADR-0018: células em que o motor corrige a planilha de propósito. O valor esperado é refeito a partir das outras
  * células da própria planilha, com a regra corrigida; fora das situações corrigidas, ele é igual ao da planilha.
@@ -524,3 +604,24 @@ const textOnly = (cell: string, reason: string) => {
 DRONE_COLUMNS.forEach((col) =>
   textOnly(`2-DURANTE!${col}12`, "repete o nome do drone digitado em Equipamentos"),
 );
+const TYPED = "texto do documento (F6/F8): repete dado digitado do serviço ou da empresa";
+for (const cell of ["C11", "C12", "C13"]) textOnly(`${OR}!${cell}`, TYPED);
+for (const cell of ["C21", "C22", "C23", "C24"])
+  textOnly(`${OR}!${cell}`, "texto do documento (F6): o que está incluso, pelas opções do serviço");
+for (const cell of ["C28", "C29"])
+  textOnly(`${OR}!${cell}`, "frase do documento (F6) com prazo de pagamento ou validade");
+for (const cell of ["C5", "C6", "C7", "C11"]) textOnly(`${RF}!${cell}`, TYPED);
+textOnly(`${RF}!C70`, "frase do documento (F8) com o prazo de pagamento");
+rowsOf(APPLICATION_ROWS).forEach((_, i) => {
+  for (const col of ["A", "B", "C"])
+    textOnly(
+      `${RF}!${col}${33 + 2 * i}`,
+      "texto do documento (F8): data, talhão e produto digitados",
+    );
+  textOnly(
+    `${RF}!A${34 + 2 * i}`,
+    "texto do documento (F8): resumo da aplicação montado com os números do app",
+  );
+});
+for (let i = 0; i < 23; i++)
+  textOnly(`${RI}!A${32 + i}`, "rótulo da categoria, texto fixo repetido do Previsto x Realizado");

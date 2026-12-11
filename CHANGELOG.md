@@ -73,6 +73,15 @@
     - imprevistos, folga da contingência e resultado financeiro real;
     - custo de um dia a mais.
   - As 457 células de fechamento batem com a planilha nos 59 casos.
+- T3.7 (2/2): `engine/documents` calcula os números da proposta (Orçamento) e do Relatório final.
+  - O realizado vem do app, e na falta dele do diário.
+  - Também calcula hectares por hora de voo, as aplicações visíveis e os dias a mais.
+  - O Relatório interno mostra os números do fechamento.
+  - Com isso, todas as 1.458 células de fórmula da planilha estão cobertas:
+    - 1.358 batem com o motor nos 59 casos;
+    - 100 só montam texto de documento (F6/F8) e estão listadas uma a uma, com o motivo.
+
+    Um teste novo falha se alguma célula ficar de fora.
 
 ### F2 – Autenticação e multiempresa (11/12/2026) · concluída
 - Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
