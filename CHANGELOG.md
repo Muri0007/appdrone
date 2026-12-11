@@ -1,6 +1,57 @@
 # Changelog
 
 ## [Não lançado]
+### F2 – Autenticação e multiempresa (11/12/2026) · concluída
+- Plano aprovado (`docs/F2-PLANO.md`) e ADR-0016.
+- T2.2 + T2.9: tabelas `profiles`, `organizations`, `memberships`, `invitations`, `audit_log`, `legal_acceptances` e limite de tentativas,
+  todas com RLS; funções `create_organization`, `accept_invitation`, `rate_limit_hit`, `my_sessions`; bucket privado de logotipos;
+  89 testes pgTAP (cobertura de RLS, isolamento A × B, regras); seed com 2 contas locais; job de CI "RLS e E2E".
+- T2.1a: clientes Supabase no servidor com cookie `httpOnly` (verificado), `proxy.ts` renova a sessão, limita a 30 dias e protege
+  as rotas; `requireUser`, `requireMember`, `requireRecentLogin`; `next=` só aceita caminho interno; chaves novas do Supabase;
+  CSP sem o Supabase em `connect-src`; lint impede a chave secreta fora de `src/server`.
+- T2.6: limite de tentativas por ação (login, cadastro, código, recuperação, convite, exportação, reautenticação), contado no
+  Postgres com e-mail/IP só em hash; Turnstile (invisível, chaves de teste no local/CI) e `frame-src` da Cloudflare na CSP.
+- T2.1b: telas Entrar (senha), Entrar com código (link + 6 dígitos), Criar conta (aceite dos termos gravado com versão),
+  Confira seu e-mail, Recuperar senha, Senha nova, Confirmar link (botão, para robôs de e-mail não gastarem o token),
+  Link vencido, Termos e Privacidade (texto provisório); e-mails do Supabase em pt-BR; política de senha (10+ caracteres e
+  senhas óbvias recusadas); mensagens que não revelam se o e-mail tem conta; Google pronto e oculto até haver credencial.
+- T2.3: onboarding em 3 passos (`/boas-vindas`: empresa, estado, serviços), com a URL acompanhando o passo (o "voltar"
+  do celular volta um passo) e nada perdido ao voltar; CNPJ/CPF opcional com dígito conferido, incluindo o **CNPJ
+  alfanumérico** (IN RFB nº 2.229/2024; migração que libera letras no banco); logotipo PNG/JPG/WebP até 2 MB, conferido
+  pelos bytes no servidor, com prévia no cabeçalho da proposta; aceite dos termos pedido aqui para quem entrou pelo Google;
+  limite de 10 empresas novas por pessoa por dia; empresa ativa em cookie httpOnly.
+- Correção (T2.1b): com a caixa dos termos desmarcada, o Criar conta mostrava um código interno em vez do texto do erro.
+- T2.5: casca ligada aos dados reais: exige login e empresa (sem empresa, vai para o onboarding), nome da empresa ativa
+  no topo e na lateral, troca de empresa (na lateral no computador; em Mais no celular) conferida no servidor, "Conta" com
+  o e-mail; teste automático que exige que toda ação do servidor comece conferindo login/permissão (exceções listadas
+  uma a uma) e que `"use server"` só exista em `src/server/actions`.
+- T2.8: auditoria completa. O servidor grava login, saída e troca de senha (com IP); gatilhos no banco gravam alteração
+  da empresa (quais campos), mudança de papel, saída da empresa e convite criado/cancelado, mesmo se feitos direto pela API
+  (autor = quem fez; sem e-mail no registro). Apagar empresa ou conta não gera ruído. Teste que mantém a lista de ações
+  do código igual à do banco.
+- T2.4: equipe e convites (`/mais/equipe`): lista da equipe com e-mail e papel (função que só responde para membros da
+  empresa), "Convidar pessoa" (titular/admin) com o link na hora e "Copiar link", convites pendentes com "Gerar link novo"
+  (o antigo para de valer) e "Cancelar convite". Envio de e-mail atrás de uma interface: local cai no Mailpit; fora do
+  local fica desligado (nenhum envio real). Tela `/convite/[token]` com os estados (sem conta, outro e-mail, vencido,
+  cancelado, usado); quem cria conta pelo convite volta para ele depois de confirmar o e-mail (o destino vai no link do
+  e-mail), e "Sair" na tela do convite volta para ela.
+- T2.7: Minha conta (`/mais/conta`, também no "Conta" da lateral e em Mais): nome, trocar e-mail (link nos dois e-mails),
+  trocar senha, aparelhos conectados (navegador, sistema, último uso com hora; "Sair" de um aparelho ou de todos os outros),
+  baixar meus dados (JSON) e excluir conta (digitando o e-mail; empresa só da pessoa vai junto; se houver outras pessoas,
+  pede para passar a posse antes; auditoria fica anonimizada). Trocar e-mail ou senha, baixar dados e excluir pedem
+  confirmação (senha ou código por e-mail) se o último login passou de 10 minutos. Correção no banco: quem já tinha
+  convidado ou aceitado convite não conseguia excluir a conta.
+- Correção: o aviso de erro dos formulários, vazio, abria um vão acima do primeiro campo em todas as telas.
+- Correção: não havia como sair da conta dentro do app. Agora há "Sair da conta" no fim de Mais e "Sair deste aparelho" em Minha conta.
+- Revisão de design (capturas): o anti-robô invisível abria um vão antes do botão principal; em Criar conta, a senha
+  fraca só era apontada depois de marcar os termos (agora os dois erros aparecem juntos, com alerta nos requisitos que
+  faltam); as contagens "mandar de novo em N s" viraram texto comum em vez de botão apagado, difícil de ler no sol.
+- T2.10: testes ponta a ponta com Playwright (`pnpm e2e`): jornada completa de conta nova (cadastro → confirmação pelo
+  e-mail no Mailpit → onboarding → sair → entrar → recuperar senha → senha antiga recusada, nova aceita), rotas do app
+  exigem login, e isolamento entre empresas visto de fora (cookie de empresa adulterado no app; leitura, alteração e
+  inserção na empresa da outra conta pela API). Rodam no job "RLS e E2E" do CI com build de produção.
+- Capturas 360/768/1280 de todas as telas da F2 e do erro mais comum de cada formulário (`docs/capturas/F2/`, script
+  `scripts/capturas-f2.mjs`), autocrítica em `docs/F2-REVISAO.md` e relatório de RLS em `docs/relatorios/F2-RLS.md`.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

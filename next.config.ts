@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   poweredByHeader: false,
+  experimental: {
+    // Logotipo da empresa vai até 2 MB (bucket org-logos); o padrão das server actions é 1 MB.
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   devIndicators: false,
   turbopack: {
     rules: {

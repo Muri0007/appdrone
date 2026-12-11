@@ -12,7 +12,9 @@ for (const width of [360, 768, 1280]) {
     deviceScaleFactor: 1,
   });
   for (const route of routes) {
-    await page.goto(base + route, { waitUntil: "networkidle" });
+    // O widget anti-robô (Turnstile) mantém conexões abertas: espera a carga e no máximo 5 s de rede parada.
+    await page.goto(base + route, { waitUntil: "load" });
+    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
     const name = `${route.replaceAll("/", "_").replace(/^_/, "") || "root"}-${width}.png`;
     await page.screenshot({ path: `${out}/${name}`, fullPage: true });

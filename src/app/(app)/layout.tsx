@@ -8,11 +8,16 @@ import { ShellStatusProvider } from "@/components/shell/shell-status";
 import { TopBar } from "@/components/shell/top-bar";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getMemberships, requireMember } from "@/server/auth/organization";
 
-/** Casca do app (T1.6). Empresa fixa até a F2 (login e multiempresa). */
+/**
+ * Casca do app (T1.6), ligada aos dados reais na T2.5: exige login e empresa (sem empresa, leva ao onboarding).
+ * O layout não roda de novo a cada navegação: páginas com dados e ações do servidor conferem de novo; a RLS é a última barreira.
+ */
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const t = await getTranslations();
-  const orgs = [{ id: "demo", name: t("shell.demoOrg") }];
+  const { user, membership } = await requireMember();
+  const orgs = (await getMemberships(user.id)).map((m) => ({ id: m.orgId, name: m.orgName }));
 
   return (
     <ShellStatusProvider>
@@ -30,20 +35,23 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
                 <Logo name={t("app.name")} />
               </div>
               <div className="border-y border-line px-3 py-2">
-                <OrgSwitcher orgs={orgs} currentId="demo" />
+                <OrgSwitcher orgs={orgs} currentId={membership.orgId} />
               </div>
               <SideNav />
               <Link
-                href="/mais"
-                className="mt-auto flex min-h-12 items-center gap-3 border-t border-line px-5 text-ink hover:bg-brand-50"
+                href="/mais/conta"
+                className="mt-auto flex min-h-14 items-center gap-3 border-t border-line px-5 py-2 text-ink hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700"
               >
-                <UserRound className="size-5" aria-hidden />
-                {t("nav.account")}
+                <UserRound className="size-5 shrink-0" aria-hidden />
+                <span className="flex min-w-0 flex-col">
+                  <span>{t("nav.account")}</span>
+                  <span className="truncate text-sm">{user.email}</span>
+                </span>
               </Link>
             </aside>
           </div>
           <div className="flex min-w-0 flex-col">
-            <TopBar orgName={orgs[0].name} />
+            <TopBar orgName={membership.orgName} />
             <main
               id="conteudo"
               tabIndex={-1}

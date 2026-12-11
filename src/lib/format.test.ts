@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatMoney, formatNumber, formatPercent, parseNumberBR } from "./format";
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  formatNumber,
+  formatPercent,
+  parseNumberBR,
+} from "./format";
 
 const nbsp = " ";
 
@@ -36,6 +43,14 @@ describe("formatDate", () => {
     // 01:00 UTC de 11/12 ainda é 10/12 em São Paulo (UTC−3)
     expect(formatDate("2026-12-11T01:00:00Z")).toBe("10/12/2026");
     expect(formatDate("não é data")).toBe("—");
+  });
+});
+
+describe("formatDateTime", () => {
+  it("usa dd/mm/aaaa às hh:mm (24 h) no fuso de São Paulo", () => {
+    expect(formatDateTime("2026-12-10T15:05:00Z")).toBe("10/12/2026 às 12:05");
+    expect(formatDateTime("2026-12-11T01:00:00Z")).toBe("10/12/2026 às 22:00");
+    expect(formatDateTime("não é data")).toBe("—");
   });
 });
 

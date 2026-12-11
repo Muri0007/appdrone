@@ -46,6 +46,19 @@ export function formatDate(date: Date | string): string {
   return dateFmt.format(d);
 }
 
+const timeFmt = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: TIME_ZONE,
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** dd/mm/aaaa às hh:mm no fuso de São Paulo (ex.: último uso de um aparelho). */
+export function formatDateTime(date: Date | string): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (Number.isNaN(d.getTime())) return "—";
+  return `${dateFmt.format(d)} às ${timeFmt.format(d)}`;
+}
+
 export type ParsedNumber = { value: number | null; valid: boolean };
 
 /**

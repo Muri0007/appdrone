@@ -1,0 +1,107 @@
+import { expect, type Page } from "@playwright/test";
+
+/** Contas e empresas do `supabase/seed.sql` (só existem no banco local). */
+export const ANA = {
+  email: "ana@exemplo.local",
+  password: "senha-local-ana",
+  org: "Pulveriza Exemplo MT",
+  orgId: "a0000000-0000-4000-8000-0000000000aa",
+};
+export const BIA = {
+  email: "bia@exemplo.local",
+  password: "senha-local-bia",
+  org: "Drone Exemplo GO",
+  orgId: "b0000000-0000-4000-8000-0000000000bb",
+};
+
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321";
+export const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+const MAILPIT_URL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+
+/** E-mail único por execução (o banco local não é limpo entre execuções). */
+export function uniqueEmail(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e4)}@exemplo.local`;
+}
+
+/** Espera o anti-robô (Turnstile de teste) entregar o token nos formulários da tela. */
+export async function waitForCaptcha(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const inputs = [...document.querySelectorAll<HTMLInputElement>('input[name="captchaToken"]')];
+    return inputs.length === 0 || inputs.every((i) => i.value.length > 0);
+  });
+}
+
+export async function signIn(page: Page, email: string, password: string): Promise<void> {
+  await page.goto("/entrar");
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Senha", { exact: true }).fill(password);
+  await waitForCaptcha(page);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+}
+
+export async function signOut(page: Page): Promise<void> {
+  await page.goto("/mais");
+  await page.getByRole("button", { name: "Sair da conta" }).click();
+  await expect(page).toHaveURL(/\/entrar\?motivo=saiu/);
+}
+
+type MailSummary = { ID: string; Subject: string };
+
+/** Último e-mail para `to` com `subject` no assunto, lido pela API do Mailpit (nada é enviado de verdade). */
+export async function waitForMail(to: string, subject: string): Promise<string> {
+  const query = encodeURIComponent(`to:"${to}" subject:"${subject}"`);
+  let found: MailSummary | undefined;
+  await expect
+    .poll(
+      async () => {
+        const res = await fetch(`${MAILPIT_URL}/api/v1/search?query=${query}`);
+        const body = (await res.json()) as { messages?: MailSummary[] };
+        found = body.messages?.[0];
+        return Boolean(found);
+      },
+      { timeout: 30_000, message: `e-mail "${subject}" para ${to}` },
+    )
+    .toBe(true);
+  const res = await fetch(`${MAILPIT_URL}/api/v1/message/${found!.ID}`);
+  const message = (await res.json()) as { HTML: string };
+  return message.HTML;
+}
+
+/** Link de confirmação (/auth/confirmar…) dentro do HTML do e-mail, já sem os `&amp;`. */
+export function confirmLink(html: string): string {
+  const match = /href="([^"]*\/auth\/confirmar\?[^"]*)"/.exec(html);
+  if (!match) throw new Error("Link /auth/confirmar não encontrado no e-mail");
+  return match[1].replaceAll("&amp;", "&");
+}
+
+/**
+ * Token de acesso de uma conta, pedido direto ao Supabase Auth (só para testar a API sem passar pelo app).
+ * O anti-robô local usa a chave secreta de teste da Cloudflare, que aceita qualquer token.
+ */
+export async function accessToken(email: string, password: string): Promise<string> {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email,
+      password,
+      gotrue_meta_security: { captcha_token: "XXXX.DUMMY.TOKEN.XXXX" },
+    }),
+  });
+  const body = (await res.json()) as { access_token?: string; msg?: string };
+  if (!body.access_token) throw new Error(`Login na API falhou: ${res.status} ${body.msg ?? ""}`);
+  return body.access_token;
+}
+
+/** Chamada à API de dados (PostgREST) como a pessoa dona do token. */
+export async function rest(token: string, path: string, init: RequestInit = {}) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: PUBLISHABLE_KEY,
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
+  });
+}

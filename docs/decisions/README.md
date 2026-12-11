@@ -20,3 +20,4 @@ Todas as ADRs da F0 foram **aceitas pelo dono em 10/12/2026** ("seguir com as re
 | [0013](ADR-0013-tokens-tailwind-v4.md) | Tokens em CSS (Tailwind v4), cores padrão removidas | Aceita |
 | [0014](ADR-0014-csp-nonce.md) | CSP com nonce; pré-renderização desligada | Aceita |
 | [0015](ADR-0015-repositorio-publico.md) | Repositório público no GitHub (proteção de branch grátis) | Aceita |
+| [0016](ADR-0016-autenticacao-multiempresa.md) | Autenticação no servidor (cookie httpOnly), Turnstile, limite no Postgres, empresa ativa em cookie | Aceita |

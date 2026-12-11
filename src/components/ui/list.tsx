@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Link from "next/link";
 import type * as React from "react";
 
 /** Lista densa com linhas separadas (DESIGN §6: listas usam linhas, não cartões). */
@@ -36,9 +37,15 @@ export function ListRow({
   return (
     <li>
       {href ? (
-        <a href={href} className={cn(cls, "hover:bg-brand-50")}>
+        <Link
+          href={href}
+          className={cn(
+            cls,
+            "hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700",
+          )}
+        >
           {body}
-        </a>
+        </Link>
       ) : (
         <div className={cls}>{body}</div>
       )}

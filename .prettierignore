@@ -6,3 +6,6 @@ coverage/
 supabase/.temp/
 *.md
 supabase/config.jsonc
+
+# Modelos de e-mail do Supabase são Go templates: o Prettier não entende {{ }} e quebra as variáveis em duas linhas.
+supabase/templates/

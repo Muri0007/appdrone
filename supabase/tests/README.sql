@@ -1,1 +1,0 @@
--- Testes de RLS (pgTAP) começam na F2 (T2.9).
