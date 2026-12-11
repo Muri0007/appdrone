@@ -72,6 +72,7 @@ export const signUpSchema = z
     password: z.string(err("passwordRequired")).min(1, err("passwordRequired")),
     acceptTerms: z.literal([true, "on"], err("termsRequired")),
     captchaToken,
+    next: z.string().optional(),
   })
   .superRefine((v, ctx) => refinePassword(v.password, v.email, ctx, "password"));
 export type SignUpInput = z.input<typeof signUpSchema>;

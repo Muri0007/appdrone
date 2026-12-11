@@ -5,6 +5,7 @@ import { AuthHeading } from "@/components/auth/auth-heading";
 import { OrDivider } from "@/components/auth/form-parts";
 import { GoogleButton } from "@/components/auth/google-button";
 import { SignUpForm } from "@/components/auth/sign-up-form";
+import { safeNext } from "@/lib/safe-redirect";
 import { authPageContext } from "@/server/page-context";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,17 +13,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-export default async function SignUpPage() {
+export default async function SignUpPage({ searchParams }: PageProps<"/criar-conta">) {
+  const sp = await searchParams;
+  const next = typeof sp.next === "string" ? safeNext(sp.next, "") || undefined : undefined;
   const { nonce, siteKey, googleEnabled } = await authPageContext();
   const t = await getTranslations("auth.signUp");
   return (
     <>
       <AuthHeading title={t("title")} />
-      <SignUpForm siteKey={siteKey} nonce={nonce} />
+      <SignUpForm siteKey={siteKey} nonce={nonce} next={next} />
       {googleEnabled ? (
         <>
           <OrDivider />
-          <GoogleButton label={t("withGoogle")} next="/boas-vindas" />
+          <GoogleButton label={t("withGoogle")} next={next ?? "/boas-vindas"} />
         </>
       ) : null}
       <p className="text-ink">

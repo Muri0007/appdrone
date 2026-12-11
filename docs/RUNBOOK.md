@@ -26,6 +26,9 @@ Contas de exemplo do seed (**só no banco local**): `ana@exemplo.local` / `senha
 `bia@exemplo.local` / `senha-local-bia` (empresa "Drone Exemplo GO"). E-mails enviados pelo banco local aparecem no Mailpit:
 http://127.0.0.1:54324 (nada sai para a internet).
 
+E-mails do app (convites): `MAIL_DRIVER=local` no `.env.local` faz o convite cair no Mailpit; sem isso (e sempre em
+produção) o envio fica desligado e a tela de Equipe oferece "Copiar link". Envio real (Resend) só com liberação do dono.
+
 Testar o login à mão: `pnpm dev`, abra http://localhost:3000/criar-conta, crie uma conta e abra o e-mail no Mailpit
 (http://127.0.0.1:54324). O Supabase local espera 30 s entre dois e-mails para o mesmo endereço.
 

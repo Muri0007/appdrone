@@ -29,6 +29,12 @@
   da empresa (quais campos), mudança de papel, saída da empresa e convite criado/cancelado, mesmo se feitos direto pela API
   (autor = quem fez; sem e-mail no registro). Apagar empresa ou conta não gera ruído. Teste que mantém a lista de ações
   do código igual à do banco.
+- T2.4: equipe e convites (`/mais/equipe`): lista da equipe com e-mail e papel (função que só responde para membros da
+  empresa), "Convidar pessoa" (titular/admin) com o link na hora e "Copiar link", convites pendentes com "Gerar link novo"
+  (o antigo para de valer) e "Cancelar convite". Envio de e-mail atrás de uma interface: local cai no Mailpit; fora do
+  local fica desligado (nenhum envio real). Tela `/convite/[token]` com os estados (sem conta, outro e-mail, vencido,
+  cancelado, usado); quem cria conta pelo convite volta para ele depois de confirmar o e-mail (o destino vai no link do
+  e-mail), e "Sair" na tela do convite volta para ela.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

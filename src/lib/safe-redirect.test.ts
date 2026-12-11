@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeNext } from "./safe-redirect";
+import { localPathFrom, safeNext } from "./safe-redirect";
 
 describe("safeNext (sem redirecionamento aberto)", () => {
   it.each([
@@ -29,5 +29,25 @@ describe("safeNext (sem redirecionamento aberto)", () => {
 
   it("usa o destino padrão informado", () => {
     expect(safeNext("https://x.com", "/boas-vindas")).toBe("/boas-vindas");
+  });
+});
+
+describe("localPathFrom (destino que volta dos e-mails)", () => {
+  const site = "http://localhost:3000";
+  it("endereço completo do próprio site vira caminho", () => {
+    expect(localPathFrom("http://localhost:3000/convite/abc", site)).toBe("/convite/abc");
+    expect(localPathFrom("/convite/abc", site)).toBe("/convite/abc");
+  });
+  it("a raiz do site (sem destino pedido) conta como nenhum destino", () => {
+    expect(localPathFrom("http://localhost:3000", site)).toBeUndefined();
+    expect(localPathFrom("http://localhost:3000/", site)).toBeUndefined();
+  });
+  it("outro site ou lixo: nenhum destino", () => {
+    expect(localPathFrom("https://site-falso.com/convite/abc", site)).toBeUndefined();
+    expect(localPathFrom("http://localhost:3000.evil.com/x", site)).toBeUndefined();
+    expect(localPathFrom("//evil.com", site)).toBeUndefined();
+    expect(localPathFrom("javascript:alert(1)", site)).toBeUndefined();
+    expect(localPathFrom("", site)).toBeUndefined();
+    expect(localPathFrom(undefined, site)).toBeUndefined();
   });
 });

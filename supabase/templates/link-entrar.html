@@ -10,7 +10,7 @@
           <h1 style="margin:0 0 12px;font-size:22px;color:#0F3D2A;">Seu código para entrar</h1>
           <p style="margin:0 0 20px;">Use o botão abaixo para entrar na AgroCusto.</p>
           
-          <p style="margin:0 0 20px;"><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email&fluxo=entrar" style="display:inline-block;background:#1F5C3A;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:14px 20px;border-radius:4px;">Entrar na AgroCusto</a></p>
+          <p style="margin:0 0 20px;"><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email&fluxo=entrar&next={{ .RedirectTo }}" style="display:inline-block;background:#1F5C3A;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:14px 20px;border-radius:4px;">Entrar na AgroCusto</a></p>
           <p style="margin:0 0 8px;">Ou digite este código na tela de entrada:</p>
           <p style="margin:0 0 20px;font-size:32px;font-weight:bold;letter-spacing:8px;font-variant-numeric:tabular-nums;color:#0F3D2A;">{{ .Token }}</p>
           <p style="margin:0 0 20px;font-size:14px;">O link vale por 1 hora e funciona uma vez.</p>

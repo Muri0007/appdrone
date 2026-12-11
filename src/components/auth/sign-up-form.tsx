@@ -9,7 +9,16 @@ import { PasswordRules } from "./password-rules";
 import { TermsCheckbox } from "./terms-checkbox";
 import { Turnstile } from "./turnstile";
 
-export function SignUpForm({ siteKey, nonce }: { siteKey?: string; nonce?: string }) {
+export function SignUpForm({
+  siteKey,
+  nonce,
+  next,
+}: {
+  siteKey?: string;
+  nonce?: string;
+  /** Para onde ir depois de confirmar o e-mail (ex.: o convite que trouxe a pessoa). */
+  next?: string;
+}) {
   const t = useTranslations("auth");
   const f = useServerForm({
     schema: signUpSchema,
@@ -23,6 +32,7 @@ export function SignUpForm({ siteKey, nonce }: { siteKey?: string; nonce?: strin
   return (
     <form action={f.formAction} onSubmit={f.onSubmit} noValidate className="flex flex-col gap-5">
       <ErrorSummary code={f.formError} />
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <AuthField id="email" label={t("fields.email")} error={f.errorOf("email")}>
         {(a11y) => (
           <TextField

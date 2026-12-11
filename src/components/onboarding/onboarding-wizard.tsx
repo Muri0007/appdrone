@@ -20,6 +20,7 @@ import { FormAlert, SubmitButton, useServerForm } from "@/components/auth/form-p
 import { TermsCheckbox } from "@/components/auth/terms-checkbox";
 import { Logo } from "@/components/shell/logo";
 import { Button } from "@/components/ui/button";
+import { ChoiceRow } from "@/components/ui/choice-row";
 import { FieldWithHelp, fieldControlClass, fieldSurface, TextField } from "@/components/ui/field";
 import { LogoPicker } from "./logo-picker";
 import { StepBar, StepRail } from "./step-progress";
@@ -274,27 +275,15 @@ export function OnboardingWizard({ needsTerms }: { needsTerms: boolean }) {
             >
               <legend className="mb-3 font-bold text-ink">{t("services.legend")}</legend>
               {SERVICES.map((service) => (
-                <label
+                <ChoiceRow
                   key={service}
-                  className={cn(
-                    "relative flex min-h-14 cursor-pointer items-start gap-3 rounded-app border-2 bg-input-soft py-3 pr-3 pl-[18px] text-ink",
-                    "before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:rounded-l-[2px] before:bg-input",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-700",
-                    servicesError ? "border-alert" : "border-ink",
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    value={service}
-                    {...register("services")}
-                    aria-invalid={servicesError ? true : undefined}
-                    className="mt-0.5 size-6 shrink-0 cursor-pointer accent-brand-700"
-                  />
-                  <span className="flex flex-col">
-                    <span className="font-bold">{t(`services.${service}`)}</span>
-                    <span className="text-sm">{t(`services.${service}Help`)}</span>
-                  </span>
-                </label>
+                  type="checkbox"
+                  value={service}
+                  {...register("services")}
+                  invalid={Boolean(servicesError)}
+                  title={t(`services.${service}`)}
+                  help={t(`services.${service}Help`)}
+                />
               ))}
               {servicesError ? (
                 <p id="services-error" role="alert" className="text-sm font-bold text-alert">

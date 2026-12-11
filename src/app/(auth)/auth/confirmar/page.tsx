@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { AuthHeading } from "@/components/auth/auth-heading";
 import { ConfirmLinkForm } from "@/components/auth/simple-forms";
-import { safeNext } from "@/lib/safe-redirect";
+import { localPathFrom } from "@/lib/safe-redirect";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("auth.confirm");
@@ -20,7 +20,11 @@ export default async function ConfirmPage({ searchParams }: PageProps<"/auth/con
   const type = str(sp.type);
   const fluxo = (FLUXOS as readonly string[]).includes(str(sp.fluxo)) ? str(sp.fluxo) : "entrar";
   if (!tokenHash || !type) redirect(`/auth/link-vencido?tipo=${fluxo}`);
-  const next = sp.next ? safeNext(str(sp.next)) : undefined;
+  // Volta do e-mail como endereço completo ({{ .RedirectTo }}); só caminhos do próprio site passam.
+  const next = localPathFrom(
+    str(sp.next),
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  );
 
   const t = await getTranslations("auth.confirm");
   const title =

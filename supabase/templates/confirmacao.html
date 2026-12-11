@@ -10,7 +10,7 @@
           <h1 style="margin:0 0 12px;font-size:22px;color:#0F3D2A;">Confirme seu e-mail</h1>
           <p style="margin:0 0 20px;">Falta um passo para usar a AgroCusto: confirme que este e-mail é seu.</p>
           
-          <p style="margin:0 0 20px;"><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email&fluxo=cadastro" style="display:inline-block;background:#1F5C3A;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:14px 20px;border-radius:4px;">Confirmar e-mail</a></p>
+          <p style="margin:0 0 20px;"><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email&fluxo=cadastro&next={{ .RedirectTo }}" style="display:inline-block;background:#1F5C3A;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:14px 20px;border-radius:4px;">Confirmar e-mail</a></p>
           <p style="margin:0 0 20px;font-size:14px;">O link vale por 1 hora e funciona uma vez.</p>
           <p style="margin:0;font-size:14px;color:#10231A;">Se você não pediu isto, ignore este e-mail. Nada muda na sua conta.</p>
         </td></tr>

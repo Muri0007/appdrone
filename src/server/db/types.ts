@@ -236,6 +236,16 @@ export type Database = {
           user_agent: string;
         }[];
       };
+      organization_members: {
+        Args: { p_org: string };
+        Returns: {
+          email: string;
+          full_name: string;
+          joined_at: string;
+          role: Database["public"]["Enums"]["org_role"];
+          user_id: string;
+        }[];
+      };
       rate_limit_hit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;

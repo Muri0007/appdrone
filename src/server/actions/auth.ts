@@ -13,7 +13,7 @@ import {
   type AuthErrorCode,
 } from "@/domain/auth";
 import type { FormState } from "@/domain/form-state";
-import { safeNext } from "@/lib/safe-redirect";
+import { localPathFrom, safeNext } from "@/lib/safe-redirect";
 import { audit } from "@/server/audit";
 import { mapAuthError } from "@/server/auth/auth-errors";
 import { ACTIVE_ORG_COOKIE } from "@/server/auth/organization";
@@ -30,6 +30,10 @@ import { cookies } from "next/headers";
  * Regras: validar com Zod; contar a tentativa no limite ANTES de chamar o Supabase; nunca revelar se o e-mail existe;
  * nunca devolver a senha para o formulário.
  */
+
+function siteUrl(path: string): string {
+  return `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}${path}`;
+}
 
 function formValues(formData: FormData): Record<string, string> {
   const out: Record<string, string> = {};
@@ -87,7 +91,11 @@ export async function requestCodeAction(_prev: FormState, formData: FormData): P
   // shouldCreateUser: false → código não cria conta (cadastro exige aceite dos termos).
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: false, captchaToken },
+    options: {
+      shouldCreateUser: false,
+      captchaToken,
+      emailRedirectTo: raw.next ? siteUrl(safeNext(raw.next)) : undefined,
+    },
   });
   const mapped = mapAuthError(error, "otp-request");
   if (mapped !== "ok") return fail(mapped, keep);
@@ -139,7 +147,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   const keep = { email: raw.email ?? "", acceptTerms: raw.acceptTerms ?? "" };
   const parsed = signUpSchema.safeParse(raw);
   if (!parsed.success) return invalid(parsed.error, keep);
-  const { email, password, captchaToken } = parsed.data;
+  const { email, password, captchaToken, next } = parsed.data;
 
   const requestIp = await ip();
   if (!(await checkRateLimit("signup", { ip: requestIp, email }))) return fail("tooMany", keep);
@@ -148,7 +156,8 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { captchaToken },
+    // Destino depois de confirmar (ex.: voltar ao convite) vai no link do e-mail como {{ .RedirectTo }}.
+    options: { captchaToken, emailRedirectTo: next ? siteUrl(safeNext(next)) : undefined },
   });
   const mapped = mapAuthError(error, "signup");
   if (mapped !== "ok") return fail(mapped, keep);
@@ -250,7 +259,12 @@ export async function confirmLinkAction(_prev: FormState, formData: FormData): P
 
   await clearPendingEmail();
   await audit({ action: "auth.login", actorId: data.user.id, meta: { method: `link:${fluxo}` } });
-  redirect(fluxo === "entrar" ? safeNext(raw.next) : AFTER_CONFIRM[fluxo]);
+  const next = localPathFrom(raw.next, siteUrl("/"));
+  redirect(
+    fluxo === "entrar" || fluxo === "cadastro"
+      ? (next ?? AFTER_CONFIRM[fluxo])
+      : AFTER_CONFIRM[fluxo],
+  );
 }
 
 // ───────────────────────── Senha nova (depois do link de recuperação) ─────────────────────────
@@ -272,13 +286,18 @@ export async function updatePasswordAction(
 }
 
 // ───────────────────────── Sair ─────────────────────────
-export async function signOutAction(): Promise<void> {
+export async function signOutAction(formData?: FormData): Promise<void> {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   await supabase.auth.signOut({ scope: "local" });
   if (data?.claims?.sub) await audit({ action: "auth.logout", actorId: data.claims.sub });
   (await cookies()).delete(ACTIVE_ORG_COOKIE);
-  redirect("/entrar?motivo=saiu");
+  const next = formData?.get("next");
+  redirect(
+    typeof next === "string" && next
+      ? `/entrar?motivo=saiu&next=${encodeURIComponent(safeNext(next))}`
+      : "/entrar?motivo=saiu",
+  );
 }
 
 // ───────────────────────── Google (oculto até existir credencial) ─────────────────────────

@@ -71,7 +71,8 @@
       "team": "Equipe",
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve",
-      "activeOrganization": "Empresa ativa"
+      "activeOrganization": "Empresa ativa",
+      "teamDetail": "Pessoas e convites"
     }
   },
   "errors": {
@@ -274,5 +275,91 @@
       "generic": "Não deu para criar a empresa agora. Confira sua internet e tente de novo."
     },
     "stepCount": "Passo {current} de {total}"
+  },
+  "team": {
+    "title": "Equipe",
+    "roles": {
+      "owner": "Titular",
+      "admin": "Admin",
+      "member": "Membro"
+    },
+    "mailOff": "Envio de e-mail desligado. Depois de criar o convite, copie o link e mande pelo WhatsApp.",
+    "mailLocal": "Ambiente de teste: o e-mail do convite vai para o Mailpit, não chega à pessoa. Você também pode copiar o link.",
+    "invite": "Convidar pessoa",
+    "people": "Pessoas",
+    "you": "você",
+    "onlyYou": "Só você por enquanto. Convide quem trabalha com você.",
+    "pending": "Convites pendentes",
+    "expiresOn": "Vence em {date}",
+    "expiredOn": "Venceu em {date}",
+    "newLink": "Gerar link novo",
+    "newLinkHelp": "O link anterior para de funcionar.",
+    "revoke": "Cancelar convite",
+    "revokeTitle": "Cancelar o convite para {email}?",
+    "revokeText": "O link do convite para de funcionar. Dá para convidar de novo depois.",
+    "revokeConfirm": "Cancelar convite",
+    "keep": "Manter convite",
+    "revoked": "Convite cancelado",
+    "revokeFailed": "Não deu para cancelar. Atualize a página e tente de novo.",
+    "membersOnlyNote": "Só titular e admin convidam pessoas.",
+    "form": {
+      "title": "Convidar pessoa",
+      "intro": "A pessoa entra com o e-mail convidado. O convite vale por 7 dias.",
+      "email": "E-mail da pessoa",
+      "role": "Papel",
+      "memberHelp": "Usa o app: serviços, campo e clientes.",
+      "adminHelp": "Também convida pessoas e muda os dados da empresa.",
+      "submit": "Criar convite",
+      "submitting": "Criando convite…"
+    },
+    "created": {
+      "title": "Convite criado",
+      "forEmail": "Convite para {email}.",
+      "sent": "O e-mail caiu no Mailpit (teste). Para mandar de verdade, copie o link.",
+      "off": "O e-mail não foi enviado (envio desligado). Copie o link e mande para a pessoa.",
+      "failed": "O e-mail não saiu. Copie o link e mande para a pessoa.",
+      "linkLabel": "Link do convite",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "copyFailed": "Não deu para copiar. Selecione o link e copie à mão.",
+      "onlyNow": "Este link aparece só agora. Se perder, gere um link novo.",
+      "done": "Pronto"
+    },
+    "errors": {
+      "emailRequired": "Digite o e-mail da pessoa.",
+      "emailInvalid": "Este e-mail não parece completo. Confira se tem @ e o domínio (ex.: joao@gmail.com).",
+      "roleRequired": "Escolha o papel da pessoa.",
+      "alreadyMember": "Esta pessoa já está na equipe.",
+      "alreadyInvited": "Já existe um convite pendente para este e-mail. Gere um link novo nele, em Convites pendentes.",
+      "tooMany": "Muitos convites em pouco tempo. Espere um pouco e tente de novo.",
+      "forbidden": "Só titular e admin convidam pessoas.",
+      "generic": "Não deu para criar o convite agora. Confira sua internet e tente de novo."
+    }
+  },
+  "invite": {
+    "title": "Convite para a equipe",
+    "intro": "{inviter} chamou você para a equipe da {org} como {role}.",
+    "introNoInviter": "Você foi chamado para a equipe da {org} como {role}.",
+    "validUntil": "Vale até {date}.",
+    "accept": "Entrar na equipe",
+    "accepting": "Entrando…",
+    "signUp": "Criar conta",
+    "signIn": "Já tenho conta",
+    "signUpHelp": "Crie a conta com o e-mail {email}.",
+    "otherEmail": "Este convite é para {email}. Saia e entre com esse e-mail.",
+    "signOut": "Sair",
+    "expired": "Este convite venceu. Peça um convite novo para quem te chamou.",
+    "revoked": "Este convite foi cancelado. Se ainda precisa entrar na equipe, fale com quem te chamou.",
+    "used": "Este convite já foi usado.",
+    "notFound": "Este convite não existe. Confira se o link está completo ou peça outro para quem te chamou.",
+    "goHome": "Ir para o Início",
+    "errors": {
+      "invitation_not_found": "Este convite não existe. Confira o link.",
+      "invitation_revoked": "Este convite foi cancelado.",
+      "invitation_used": "Este convite já foi usado.",
+      "invitation_expired": "Este convite venceu. Peça um novo para quem te chamou.",
+      "invitation_email_mismatch": "Este convite é para outro e-mail, ou o seu e-mail ainda não foi confirmado.",
+      "generic": "Não deu para entrar na equipe agora. Tente de novo."
+    }
   }
 }

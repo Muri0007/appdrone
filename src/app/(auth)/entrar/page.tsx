@@ -42,7 +42,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/entrar">)
       <p className="text-ink">
         {t("signIn.noAccount")}{" "}
         <Link
-          href="/criar-conta"
+          href={next ? `/criar-conta?next=${encodeURIComponent(next)}` : "/criar-conta"}
           className="inline-flex min-h-touch items-center font-bold text-brand-700 underline underline-offset-4"
         >
           {t("signIn.createAccount")}
