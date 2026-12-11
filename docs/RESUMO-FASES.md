@@ -11,6 +11,7 @@
 
 ## F1 – Fundação (10/12/2026) · aguardando "ok" visual do dono
 - App local: `pnpm install`, `cp .env.example .env.local`, `pnpm dev`. 48 testes, lint, typecheck, contraste e build verdes.
-- Lighthouse mobile (/inicio, produção): desempenho 93, acessibilidade 100, boas práticas 100, SEO 54 (indexação bloqueada de propósito até a F13).
-- Pendências: decisão da CSP (pré-renderização × nonce), subir o banco local após reiniciar o Windows, repositório GitHub + proteção da main, staging.
+- Lighthouse mobile (/inicio, produção, com CSP): desempenho 94, acessibilidade 100, boas práticas 100, SEO 54 (indexação bloqueada de propósito até a F13).
+- CSP com nonce ativa (ADR-0014), verificada sem violações em dev e produção (`node scripts/csp-check.mjs <url>`).
+- Pendências: subir o banco local após reiniciar o Windows, repositório GitHub + proteção da main, staging.
 - Capturas: `docs/capturas/F1/`. Contraste: `docs/CONTRASTE.md`.

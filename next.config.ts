@@ -3,7 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-/** Cabeçalhos de segurança (T1.8). A CSP depende de decisão (ver docs/F1-PLANO.md e conversa da F1). */
+/** Cabeçalhos de segurança (T1.8). A CSP com nonce é gerada por requisição em src/proxy.ts (ADR-0014). */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -21,8 +21,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   poweredByHeader: false,
   devIndicators: false,
   turbopack: {

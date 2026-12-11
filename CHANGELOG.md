@@ -1,7 +1,7 @@
 # Changelog
 
 ## [Não lançado]
-### F1 – Fundação (10/12/2026) · local pronto; CSP, banco local e staging pendentes
+### F1 – Fundação (10/12/2026) · local pronto; banco local, GitHub e staging pendentes
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot (rodam quando houver repositório no GitHub).
 - T1.3 Supabase CLI, migração inicial, seed e scripts `db:*` (banco sobe após reiniciar o Windows).
@@ -9,7 +9,7 @@
 - T1.5 Componentes base no visual do DESIGN.md (campo amarelo, campo numérico pt-BR, selos, carimbo, estados).
 - T1.6 Casca: barra inferior, lateral fixa, topo com preço/ha e estado de salvamento, seletor de empresa.
 - T1.7 Formatação pt-BR e leitor de números com testes; catálogo `messages/pt-BR.json`.
-- T1.8 404, erro, carregando, ícone, robots e cabeçalhos de segurança.
+- T1.8 404, erro, carregando, ícone, robots, cabeçalhos de segurança e CSP com nonce por requisição (ADR-0014).
 - T1.9 Galeria `/dev/ui` (só em desenvolvimento).
 - T1.10 RUNBOOK (local). T1.11 Capturas 360/768/1280 em `docs/capturas/F1/` e `docs/CONTRASTE.md`.
 ### F0 – Descoberta (10/12/2026)

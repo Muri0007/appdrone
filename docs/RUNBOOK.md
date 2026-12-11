@@ -44,6 +44,13 @@ TILES=1 MSYS_NO_PATHCONV=1 node scripts/screenshots.mjs http://localhost:3000 ./
 ```
 Usa o Microsoft Edge instalado (Playwright `channel: msedge`). `MSYS_NO_PATHCONV=1` só é necessário no Git Bash.
 
+## Segurança: CSP
+A CSP é gerada por requisição em `src/proxy.ts` (política em `src/lib/csp.ts`, ADR-0014). Para conferir que nada é bloqueado:
+```bash
+node scripts/csp-check.mjs http://localhost:3000
+```
+Ao adicionar um serviço externo (Sentry, PostHog, Stripe), inclua o domínio em `connect-src`/`script-src` em `src/lib/csp.ts`, com teste.
+
 ## CI (GitHub Actions)
 `.github/workflows/ci.yml` roda em todo PR e em `main`: install → lint → typecheck → test → contrast → format → build.
 **Pendente:** criar o repositório no GitHub, enviar o código e ligar a proteção da branch `main` (exigir o check "CI").

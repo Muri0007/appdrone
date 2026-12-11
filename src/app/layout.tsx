@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { atkinson, bricolage } from "@/styles/fonts";
 import "./globals.css";
@@ -19,7 +20,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // ADR-0014: toda página é montada por requisição, para o Next aplicar o nonce da CSP aos scripts.
+  await connection();
   return (
     <html lang="pt-BR" className={`${bricolage.variable} ${atkinson.variable}`}>
       <body>
