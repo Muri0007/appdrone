@@ -21,6 +21,10 @@
   pelos bytes no servidor, com prévia no cabeçalho da proposta; aceite dos termos pedido aqui para quem entrou pelo Google;
   limite de 10 empresas novas por pessoa por dia; empresa ativa em cookie httpOnly.
 - Correção (T2.1b): com a caixa dos termos desmarcada, o Criar conta mostrava um código interno em vez do texto do erro.
+- T2.5: casca ligada aos dados reais: exige login e empresa (sem empresa, vai para o onboarding), nome da empresa ativa
+  no topo e na lateral, troca de empresa (na lateral no computador; em Mais no celular) conferida no servidor, "Conta" com
+  o e-mail; teste automático que exige que toda ação do servidor comece conferindo login/permissão (exceções listadas
+  uma a uma) e que `"use server"` só exista em `src/server/actions`.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

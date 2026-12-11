@@ -40,7 +40,6 @@
     "offline": "Sem internet – salvo no aparelho",
     "error": "Não salvou – tente de novo",
     "switchOrganization": "Trocar de empresa",
-    "demoOrg": "Sua empresa",
     "offlineShort": "Sem internet"
   },
   "pages": {
@@ -71,7 +70,8 @@
       "account": "Minha conta",
       "team": "Equipe",
       "plans": "Planos e cobrança",
-      "soon": "Disponível em breve"
+      "soon": "Disponível em breve",
+      "activeOrganization": "Empresa ativa"
     }
   },
   "errors": {
