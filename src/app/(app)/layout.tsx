@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
               </div>
               <SideNav />
               <Link
-                href="/mais"
+                href="/mais/conta"
                 className="mt-auto flex min-h-14 items-center gap-3 border-t border-line px-5 py-2 text-ink hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700"
               >
                 <UserRound className="size-5 shrink-0" aria-hidden />

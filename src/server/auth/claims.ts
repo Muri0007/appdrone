@@ -6,6 +6,8 @@ export const RECENT_LOGIN_MINUTES = 10;
 export type SessionClaims = {
   sub: string;
   email?: string;
+  /** Sessão (aparelho) deste token: marca "Este aparelho" em Minha conta. */
+  session_id?: string;
   iat?: number;
   /** Métodos de login usados nesta sessão, com o horário (segundos). */
   amr?: { method: string; timestamp: number }[];

@@ -16,6 +16,11 @@ export default async function Page({ searchParams }: PageProps<"/inicio">) {
   return (
     <>
       <PageHeader title={t("title")} />
+      {sp.aviso === "senha" ? (
+        <Notice tone="ok" className="mb-6">
+          {t("passwordChanged")}
+        </Notice>
+      ) : null}
       {sp.aviso === "logo" ? (
         <Notice tone="confirm" className="mb-6">
           {tOnboarding("logoFailed")}

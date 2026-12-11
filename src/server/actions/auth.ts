@@ -18,7 +18,7 @@ import { audit } from "@/server/audit";
 import { mapAuthError } from "@/server/auth/auth-errors";
 import { ACTIVE_ORG_COOKIE } from "@/server/auth/organization";
 import { clearPendingEmail, getPendingEmail, setPendingEmail } from "@/server/auth/pending-email";
-import { requireUser } from "@/server/auth/session";
+import { hasRecentLogin, requireUser } from "@/server/auth/session";
 import { recordLegalAcceptance } from "@/server/legal";
 import { clientIp } from "@/server/request";
 import { checkRateLimit } from "@/server/security/rate-limit";
@@ -267,12 +267,14 @@ export async function confirmLinkAction(_prev: FormState, formData: FormData): P
   );
 }
 
-// ───────────────────────── Senha nova (depois do link de recuperação) ─────────────────────────
+// ───────────────────────── Senha nova (link de recuperação ou Minha conta) ─────────────────────────
+/** O link de recuperação já conta como login recente; vindo de Minha conta, vale a confirmação de 10 minutos. */
 export async function updatePasswordAction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
   const user = await requireUser();
+  if (!hasRecentLogin(user)) return fail("reauthRequired");
   const parsed = newPasswordSchema.safeParse({ ...formValues(formData), email: user.email });
   if (!parsed.success) return invalid(parsed.error);
 
@@ -282,7 +284,7 @@ export async function updatePasswordAction(
   if (mapped !== "ok") return fail(mapped);
 
   await audit({ action: "auth.password_changed", actorId: user.id });
-  redirect("/inicio");
+  redirect("/inicio?aviso=senha");
 }
 
 // ───────────────────────── Sair ─────────────────────────

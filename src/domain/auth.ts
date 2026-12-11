@@ -21,6 +21,7 @@ export const AUTH_ERROR_CODES = [
   "tooMany",
   "captcha",
   "samePassword",
+  "reauthRequired",
   "generic",
 ] as const;
 export type AuthErrorCode = (typeof AUTH_ERROR_CODES)[number];

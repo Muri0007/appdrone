@@ -250,6 +250,7 @@ export type Database = {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
       };
+      revoke_my_session: { Args: { p_session_id: string }; Returns: boolean };
     };
     Enums: {
       org_role: "owner" | "admin" | "member";

@@ -110,7 +110,9 @@ export function FormAlert({ message, extra }: { message?: string; extra?: React.
     if (message) ref.current?.focus();
   }, [message]);
   return (
-    <div aria-live="assertive" aria-atomic>
+    // Vazio, sai do layout (senão vira um item a mais na pilha e abre um vão acima do 1º campo);
+    // a mensagem tem role="alert" e é anunciada quando aparece.
+    <div aria-live="assertive" aria-atomic className="empty:hidden">
       {message ? (
         <div
           ref={ref}

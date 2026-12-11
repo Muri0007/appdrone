@@ -46,7 +46,8 @@
     "home": {
       "title": "Início",
       "emptyTitle": "Comece pelos seus equipamentos",
-      "emptyText": "Cadastre drones, baterias, gerador e veículo uma vez. Depois cada orçamento sai em poucos minutos."
+      "emptyText": "Cadastre drones, baterias, gerador e veículo uma vez. Depois cada orçamento sai em poucos minutos.",
+      "passwordChanged": "Senha trocada. Use a senha nova da próxima vez que entrar."
     },
     "jobs": {
       "title": "Serviços",
@@ -72,7 +73,8 @@
       "plans": "Planos e cobrança",
       "soon": "Disponível em breve",
       "activeOrganization": "Empresa ativa",
-      "teamDetail": "Pessoas e convites"
+      "teamDetail": "Pessoas e convites",
+      "accountDetail": "Seus dados, senha, aparelhos"
     }
   },
   "errors": {
@@ -104,7 +106,8 @@
       "createAccount": "Criar conta",
       "sessionExpired": "Por segurança, entre de novo: faz mais de 30 dias desde o seu último login.",
       "signedOut": "Você saiu da conta neste aparelho.",
-      "passwordSaved": "Senha nova salva. Entre com ela."
+      "passwordSaved": "Senha nova salva. Entre com ela.",
+      "accountDeleted": "Sua conta foi excluída. Obrigado por ter usado a AgroCusto."
     },
     "code": {
       "requestTitle": "Entrar com código",
@@ -198,7 +201,8 @@
       "tooMany": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
       "captcha": "Não conseguimos confirmar que você não é um robô. Recarregue a página e tente de novo.",
       "samePassword": "A senha nova precisa ser diferente da atual.",
-      "generic": "Não deu certo agora. Confira sua internet e tente de novo."
+      "generic": "Não deu certo agora. Confira sua internet e tente de novo.",
+      "reauthRequired": "Por segurança, confirme que é você: digite a senha atual de novo."
     }
   },
   "legal": {
@@ -360,6 +364,106 @@
       "invitation_expired": "Este convite venceu. Peça um novo para quem te chamou.",
       "invitation_email_mismatch": "Este convite é para outro e-mail, ou o seu e-mail ainda não foi confirmado.",
       "generic": "Não deu para entrar na equipe agora. Tente de novo."
+    }
+  },
+  "account": {
+    "title": "Minha conta",
+    "profile": {
+      "title": "Nome e e-mail",
+      "name": "Nome",
+      "nameHelp": "Aparece para a sua equipe.",
+      "save": "Salvar nome",
+      "saving": "Salvando…",
+      "saved": "Nome salvo.",
+      "email": "E-mail"
+    },
+    "email": {
+      "change": "Trocar e-mail",
+      "new": "E-mail novo",
+      "submit": "Mandar link para o e-mail novo",
+      "submitting": "Mandando…",
+      "sent": "Mandamos um link para {email}. A troca só vale depois que você abrir esse link.",
+      "changed": "E-mail trocado.",
+      "title": "E-mail",
+      "text": "Mandamos um link para o e-mail novo. A troca só vale depois que você abrir esse link."
+    },
+    "password": {
+      "title": "Senha",
+      "text": "Use uma frase com 3 ou 4 palavras: fácil de lembrar, difícil de adivinhar.",
+      "change": "Trocar senha",
+      "dialogTitle": "Trocar senha"
+    },
+    "devices": {
+      "title": "Aparelhos conectados",
+      "thisDevice": "Este aparelho",
+      "unknown": "Aparelho desconhecido",
+      "on": "{browser} no {os}",
+      "lastActive": "Último uso: {date}",
+      "signOutThis": "Sair deste aparelho",
+      "signOutOne": "Sair",
+      "signOutOthers": "Sair de todos os outros",
+      "signedOutOthers": "Saiu dos outros aparelhos.",
+      "signedOutOne": "Aparelho desconectado.",
+      "failed": "Não deu agora. Atualize a página e tente de novo.",
+      "note": "Num aparelho desconectado, o acesso cai em até 1 hora.",
+      "signOutNamed": "Sair do aparelho {name}",
+      "empty": "Nenhum outro aparelho conectado."
+    },
+    "data": {
+      "title": "Seus dados na AgroCusto",
+      "text": "Baixe um arquivo com o que guardamos sobre você: conta, empresas, aceites dos termos e registros de acesso.",
+      "download": "Baixar meus dados",
+      "limit": "Você já baixou seus dados várias vezes hoje. Tente amanhã.",
+      "dialogTitle": "Baixar meus dados",
+      "ready": "Baixar arquivo"
+    },
+    "delete": {
+      "title": "Excluir conta",
+      "text": "Apaga sua conta na hora. Empresas em que só você trabalha são apagadas junto, com tudo o que há nelas. Os registros de acesso ficam, sem o seu nome. Não dá para desfazer.",
+      "confirmLabel": "Para confirmar, digite seu e-mail ({email})",
+      "submit": "Excluir minha conta",
+      "submitting": "Excluindo…",
+      "dialogTitle": "Excluir conta"
+    },
+    "reauth": {
+      "title": "Confirme que é você",
+      "text": "Para trocar o e-mail ou a senha, baixar seus dados ou excluir a conta, digite sua senha. Vale por 10 minutos.",
+      "open": "Confirmar que é você",
+      "password": "Senha atual",
+      "submit": "Confirmar",
+      "submitting": "Confirmando…",
+      "done": "Pronto. Por 10 minutos, as ações abaixo estão liberadas.",
+      "forgot": "Esqueci a senha",
+      "code": "Código",
+      "codeHelp": "Os 6 números do e-mail. Pode colar.",
+      "codeText": "Mandamos um código de 6 dígitos para {email}.",
+      "codeSent": "Código enviado para {email}. Vale por 1 hora.",
+      "sendCode": "Mandar código por e-mail",
+      "resendCode": "Mandar outro código",
+      "sendingCode": "Mandando…",
+      "submitCode": "Confirmar código",
+      "useCode": "Prefiro receber um código por e-mail",
+      "usePassword": "Prefiro digitar a senha"
+    },
+    "errors": {
+      "nameTooLong": "Use no máximo 120 caracteres.",
+      "emailRequired": "Digite o e-mail novo.",
+      "emailInvalid": "Este e-mail não parece completo. Confira se tem @ e o domínio.",
+      "sameEmail": "Este já é o seu e-mail.",
+      "passwordRequired": "Digite sua senha.",
+      "invalidCredentials": "Senha errada. Confira e tente de novo.",
+      "captcha": "Não conseguimos confirmar que você não é um robô. Recarregue a página e tente de novo.",
+      "tooMany": "Muitas tentativas em pouco tempo. Espere alguns minutos e tente de novo.",
+      "reauthRequired": "Por segurança, confirme que é você (os 10 minutos passaram).",
+      "confirmEmailMismatch": "O e-mail digitado não é o da sua conta.",
+      "ownerOfShared": "Você é o único titular de: {orgs}. Essas empresas têm outras pessoas; passe a posse para alguém antes de excluir a conta.",
+      "generic": "Não deu agora. Confira sua internet e tente de novo.",
+      "codeInvalid": "Digite os 6 números do código.",
+      "codeWrong": "Código errado ou vencido. Confira ou peça outro."
+    },
+    "notices": {
+      "reauth": "Por segurança, confirme que é você de novo: os 10 minutos passaram.",
+      "exportLimit": "Você já baixou seus dados várias vezes hoje. Tente amanhã."
     }
   }
 }

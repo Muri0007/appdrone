@@ -35,6 +35,13 @@
   local fica desligado (nenhum envio real). Tela `/convite/[token]` com os estados (sem conta, outro e-mail, vencido,
   cancelado, usado); quem cria conta pelo convite volta para ele depois de confirmar o e-mail (o destino vai no link do
   e-mail), e "Sair" na tela do convite volta para ela.
+- T2.7: Minha conta (`/mais/conta`, também no "Conta" da lateral e em Mais): nome, trocar e-mail (link nos dois e-mails),
+  trocar senha, aparelhos conectados (navegador, sistema, último uso com hora; "Sair" de um aparelho ou de todos os outros),
+  baixar meus dados (JSON) e excluir conta (digitando o e-mail; empresa só da pessoa vai junto; se houver outras pessoas,
+  pede para passar a posse antes; auditoria fica anonimizada). Trocar e-mail ou senha, baixar dados e excluir pedem
+  confirmação (senha ou código por e-mail) se o último login passou de 10 minutos. Correção no banco: quem já tinha
+  convidado ou aceitado convite não conseguia excluir a conta.
+- Correção: o aviso de erro dos formulários, vazio, abria um vão acima do primeiro campo em todas as telas.
 ### F1 – Fundação (10/12/2026) · concluída
 - T1.1 Next.js 16.5 + TS strict + pnpm, ESLint (fronteira do motor testada), Prettier, Husky/lint-staged, Vitest.
 - T1.2 Workflow de CI e Dependabot; repositório no GitHub (público, ADR-0015), CI verde e `main` protegida exigindo o check "CI".

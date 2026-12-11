@@ -23,6 +23,11 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
+/** Login feito nos últimos 10 minutos? (ações sensíveis, ADR-0016 §9). */
+export function hasRecentLogin(user: SessionUser): boolean {
+  return isRecentLogin(user.claims, Math.floor(Date.now() / 1000));
+}
+
 /** Exige login feito nos últimos 10 minutos (ações sensíveis, ADR-0016 §9). */
 export async function requireRecentLogin(): Promise<SessionUser> {
   const user = await requireUser();
