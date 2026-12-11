@@ -1,4 +1,4 @@
-# F3 – Plano do motor de cálculo (aguardando escolha do dono)
+# F3 – Plano do motor de cálculo (aprovado em 11/12/2026: "seguir com as recomendações")
 
 Data: 11/12/2026. Branch `f3-motor`, que entra na `main` por pull request com o CI verde.
 A F3 não tem tela, então não passa pela revisão de design (CLAUDE.md §7.2). A primeira tela que usa o motor é a da F5.
