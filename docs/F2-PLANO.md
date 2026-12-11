@@ -1,4 +1,4 @@
-# F2 – Plano e revisão de design (aguardando "ok")
+# F2 – Plano e revisão de design (aprovado em 10/12/2026: "seguir com as recomendações")
 
 Data: 10/12/2026. Branch `f2-autenticacao` (a `main` está protegida: a F2 entra por pull request com o CI verde).
 Plugin `frontend-design` 1.1.1 usado para o plano de design (seção 5).
