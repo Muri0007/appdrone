@@ -5,3 +5,4 @@ pnpm-lock.yaml
 coverage/
 supabase/.temp/
 *.md
+supabase/config.jsonc
