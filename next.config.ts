@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
     // Logotipo da empresa vai até 2 MB (bucket org-logos); o padrão das server actions é 1 MB.
     serverActions: { bodySizeLimit: "3mb" },
   },
+  // O PDF da proposta lê as fontes de src/assets/fonts em tempo de execução: elas precisam ir junto com a função.
+  outputFileTracingIncludes: {
+    "/servicos/[id]/propostas/[q]/pdf": ["./src/assets/fonts/**"],
+    "/p/[token]/pdf": ["./src/assets/fonts/**"],
+  },
   devIndicators: false,
   turbopack: {
     rules: {

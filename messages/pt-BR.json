@@ -2407,7 +2407,8 @@
         "superseded": "Substituída por uma versão mais nova",
         "revoked": "A empresa desativou este link",
         "preview": "Prévia: ainda não emitida"
-      }
+      },
+      "page": "Página {page} de {pages}"
     },
     "list": {
       "title": "Propostas deste serviço",
@@ -2512,7 +2513,9 @@
       "back": "Propostas do serviço",
       "newVersion": "Nova versão",
       "newVersionHelp": "Faz um rascunho com as mesmas escolhas. A versão emitida continua valendo até você emitir a nova.",
-      "frozen": "Esta proposta já foi emitida e não muda mais. O preço e os textos ficam como estavam no dia da emissão, mesmo que você mude Parâmetros ou equipamentos depois."
+      "frozen": "Esta proposta já foi emitida e não muda mais. O preço e os textos ficam como estavam no dia da emissão, mesmo que você mude Parâmetros ou equipamentos depois.",
+      "downloadPdf": "Baixar PDF",
+      "downloadPdfHelp": "Abre o PDF em A4 da proposta, pronto para imprimir ou enviar."
     }
   }
 }

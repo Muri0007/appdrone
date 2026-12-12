@@ -167,6 +167,33 @@ test.describe("titular (Ana)", () => {
     expect(links).toHaveLength(1);
     expect(links[0].token_hash).toMatch(/^[0-9a-f]{64}$/);
 
+    // PDF A4: abre pelo botão, é um PDF de verdade e só entra quem está logado.
+    const pdfLink = page.getByRole("link", { name: "Baixar PDF" });
+    await expect(pdfLink).toHaveAttribute("href", new RegExp(`/propostas/${rows[0].id}/pdf$`));
+    const pdf = await page.request.get(`/servicos/${id}/propostas/${rows[0].id}/pdf`);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()["content-type"]).toBe("application/pdf");
+    expect(pdf.headers()["content-disposition"]).toContain(
+      `proposta-${String(firstNumber).padStart(4, "0")}-v1.pdf`,
+    );
+    expect(pdf.headers()["cache-control"]).toContain("no-store");
+    const pdfBytes = await pdf.body();
+    expect(pdfBytes.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(pdfBytes.length).toBeGreaterThan(5000);
+    const anon = await page
+      .context()
+      .browser()!
+      .newContext({
+        baseURL: page.url().split("/servicos")[0],
+        storageState: { cookies: [], origins: [] }, // sem a sessão do teste
+      });
+    const denied = await anon.request.get(`/servicos/${id}/propostas/${rows[0].id}/pdf`, {
+      maxRedirects: 0,
+    });
+    expect([302, 303, 307, 308]).toContain(denied.status());
+    expect(denied.headers()["location"]).toContain("/entrar");
+    await anon.close();
+
     // Congelada: mudar um parâmetro depois não muda a proposta emitida.
     await updateSettings(ANA.orgId, { taxPct: 0.2 });
     await page.reload();

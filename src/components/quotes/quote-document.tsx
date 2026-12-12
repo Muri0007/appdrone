@@ -4,12 +4,12 @@ import { useTranslations } from "next-intl";
 import { formatIsoDate } from "@/domain/quotes/dates";
 import type { QuoteDocument } from "@/domain/quotes/document";
 import { formatQuoteNumber } from "@/domain/quotes/share";
-import type { QuoteDisplayStatus } from "@/domain/quotes/status";
+import { stampText } from "@/domain/quotes/stamp";
+import type { StampState } from "@/domain/quotes/stamp-state";
 import { formatTaxId } from "@/domain/tax-id";
-import { formatDateTime, formatMoney, formatNumber } from "@/lib/format";
+import { formatMoney, formatNumber } from "@/lib/format";
 
-/** Situação como o documento mostra no carimbo. `revoked`: o dono desativou o link (só na página pública). */
-export type StampState = QuoteDisplayStatus | "revoked" | "preview";
+export type { StampState };
 
 export type QuoteDocumentViewProps = {
   document: QuoteDocument;
@@ -59,25 +59,10 @@ function Stamp({
 }: Pick<QuoteDocumentViewProps, "state" | "acceptance" | "closedAt"> & { doc: QuoteDocument }) {
   const t = useTranslations("quotes.view.stamp");
   const { tone, icon: Icon } = STAMP[state];
-  const until = formatIsoDate(doc.conditions.validUntil);
-  const text =
-    state === "issued"
-      ? t("issued", { date: until })
-      : state === "expired"
-        ? t("expired", { date: until })
-        : state === "accepted"
-          ? acceptance
-            ? t("accepted", { date: formatDateTime(acceptance.at), name: acceptance.name })
-            : t("acceptedPlain")
-          : state === "rejected"
-            ? closedAt
-              ? t("rejectedOn", { date: formatDateTime(closedAt) })
-              : t("rejected")
-            : state === "superseded"
-              ? t("superseded")
-              : state === "revoked"
-                ? t("revoked")
-                : t("preview");
+  const text = stampText(
+    { state, validUntil: doc.conditions.validUntil, acceptance, closedAt },
+    (key, values) => t(key as "issued", values),
+  );
   return (
     <p
       className={cn(

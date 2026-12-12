@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { Button } from "@/components/ui/button";
 import { QuoteDocumentView } from "@/components/quotes/quote-document";
 import { QuoteEditor } from "@/components/quotes/quote-editor";
 import { QuoteStatusBadge } from "@/components/quotes/quote-status";
@@ -103,6 +104,14 @@ export default async function QuotePage({ params }: PageProps<"/servicos/[id]/pr
           logoUrl={logoUrl}
         />
       ) : null}
+      <div className="flex flex-col items-start gap-2 border-t border-line pt-4">
+        <Button asChild variant="secondary">
+          <a href={`/servicos/${id}/propostas/${q}/pdf`} target="_blank" rel="noopener">
+            {t("downloadPdf")}
+          </a>
+        </Button>
+        <p className="max-w-prose text-sm">{t("downloadPdfHelp")}</p>
+      </div>
       {canNew ? (
         <div className="flex flex-col items-start gap-2 border-t border-line pt-4">
           <StartQuoteButton mode="newVersion" jobId={id} quoteId={quote.id} variant="secondary" />
