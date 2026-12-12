@@ -99,7 +99,9 @@
       "pending": "{count, plural, one {# passo pendente} other {# passos pendentes}}",
       "reviewed": "Tudo revisado",
       "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
-      "signOut": "Sair da conta"
+      "signOut": "Sair da conta",
+      "quote": "Modelo da proposta",
+      "quoteDetail": "Logotipo, cor, contato e termos"
     }
   },
   "errors": {
@@ -2274,6 +2276,87 @@
       "paymentForm": "Forma: {form}.",
       "validity": "Esta proposta vale por {days} dias."
     },
-    "whatsapp": "Olá, {client}! Segue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}: {url}"
+    "whatsapp": "Olá, {client}! Segue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}: {url}",
+    "settings": {
+      "title": "Modelo da proposta",
+      "intro": "O que aparece em todas as propostas da empresa. Cada proposta guarda uma cópia do que valia quando você a emitiu: mudar aqui não altera propostas já emitidas.",
+      "save": "Salvar modelo",
+      "saved": "Modelo da proposta salvo.",
+      "logo": {
+        "title": "Logotipo",
+        "help": "PNG ou JPG, até 2 MB. É o mesmo logotipo do cadastro da empresa.",
+        "choose": "Escolher logotipo",
+        "change": "Trocar logotipo",
+        "remove": "Remover logotipo",
+        "uploading": "Enviando…",
+        "uploaded": "Logotipo atualizado.",
+        "removed": "Logotipo removido.",
+        "current": "Logotipo atual de {name}",
+        "empty": "Sem logotipo. A proposta sai só com o nome da empresa.",
+        "webp": "Este logotipo é WebP: aparece na página do cliente, mas não no PDF. Envie um PNG ou JPG para sair nos dois.",
+        "errors": {
+          "logoType": "Use uma imagem PNG, JPG ou WebP.",
+          "logoSize": "Imagem grande demais. Use até 2 MB.",
+          "notAllowed": "Só o titular e os administradores mudam o logotipo.",
+          "generic": "Não foi possível enviar o logotipo. Tente de novo em instantes."
+        }
+      },
+      "color": {
+        "title": "Cor da proposta",
+        "help": "Aparece no traço, no valor total e no botão. As seis cores têm contraste bom para ler."
+      },
+      "colors": {
+        "green": "Verde",
+        "blue": "Azul",
+        "teal": "Verde-água",
+        "brown": "Marrom",
+        "plum": "Ameixa",
+        "graphite": "Grafite"
+      },
+      "contact": {
+        "title": "Contato",
+        "phone": "Telefone ou WhatsApp",
+        "phoneHelp": "Aparece na proposta para o cliente ligar.",
+        "email": "E-mail de contato"
+      },
+      "conditions": {
+        "title": "Condições padrão",
+        "validity": "Validade",
+        "days": "dias",
+        "validityHelp": "Quantos dias a proposta vale depois de emitida. Você muda em cada proposta, se quiser.",
+        "payment": "Forma de pagamento",
+        "paymentHelp": "Por exemplo, Pix ou boleto. O prazo em dias vem dos Parâmetros da empresa.",
+        "footer": "Rodapé",
+        "footerHelp": "Frase curta no fim da proposta, como a cidade. Pode ficar em branco."
+      },
+      "terms": {
+        "title": "Termos",
+        "template": "Texto-modelo, revise. Estes termos vêm da planilha de exemplo. Leia, ajuste ao jeito da sua empresa e marque que revisou. O app não dá orientação jurídica nem agronômica.",
+        "empty": "Sem termos. A proposta sai sem esta parte.",
+        "termTitle": "Título do termo",
+        "termText": "Texto do termo",
+        "add": "Adicionar termo",
+        "remove": "Remover o termo {title}",
+        "reviewed": "Já revisei estes termos",
+        "reviewedHelp": "Tira o aviso de texto-modelo."
+      },
+      "preview": {
+        "title": "Como a proposta fica",
+        "totalLabel": "Valor total",
+        "sampleTotal": "R$ 0.000,00",
+        "accept": "Aceitar proposta",
+        "note": "Só o visual. A proposta de verdade usa os valores do serviço."
+      },
+      "errors": {
+        "required": "Preencha este campo.",
+        "tooLong": "Texto longo demais.",
+        "min": "Use pelo menos 1 dia.",
+        "max": "Use até {max} dias.",
+        "email": "E-mail inválido. Confira o @ e o final (por exemplo, .com).",
+        "tooMany": "Use no máximo {max} termos.",
+        "invalid": "Confira este campo.",
+        "generic": "Não foi possível salvar. Tente de novo em instantes."
+      }
+    }
   }
 }

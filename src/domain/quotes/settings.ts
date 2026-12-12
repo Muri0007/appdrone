@@ -18,6 +18,15 @@ export const BRAND_COLORS = [
   "#2F3B45", // grafite
 ] as const;
 export type BrandColor = (typeof BRAND_COLORS)[number];
+/** Chave do nome de cada cor no catálogo (`quotes.settings.colors.<chave>`). */
+export const BRAND_COLOR_NAMES: Record<BrandColor, string> = {
+  "#1F5C3A": "green",
+  "#1B4F8A": "blue",
+  "#0E6B6F": "teal",
+  "#7A4B1E": "brown",
+  "#6B2D5C": "plum",
+  "#2F3B45": "graphite",
+};
 export const DEFAULT_BRAND_COLOR: BrandColor = BRAND_COLORS[0];
 
 export const MAX_TERMS = 8;
