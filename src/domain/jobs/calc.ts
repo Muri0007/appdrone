@@ -23,7 +23,18 @@ import {
 
 export type JobCalc =
   | { ok: true; input: ReturnType<typeof toJobInput>; result: JobResult }
-  | { ok: false; missing: MissingField[] };
+  /** `tooBig`: tudo está preenchido, mas um número é tão grande que a conta não cabe (ou não é finita). */
+  | { ok: false; missing: MissingField[]; tooBig?: true };
+
+/** Maior valor que as colunas `numeric(14,4)` guardam (menos de 10 bilhões). */
+export const MAX_STORED = 9_999_999_999;
+
+const isSane = (v: unknown): boolean => {
+  if (typeof v === "number") return Number.isFinite(v) && Math.abs(v) < MAX_STORED;
+  if (Array.isArray(v)) return v.every(isSane);
+  if (v && typeof v === "object") return Object.values(v).every(isSane);
+  return true;
+};
 
 export function calculateJob(args: {
   draft: JobDraft;
@@ -47,11 +58,13 @@ export function calculateJob(args: {
       })),
     };
   }
-  return {
-    ok: true,
-    input,
-    result: computeJob({ job: input, ...(scenarios ? { scenarios } : {}) }, settings, equipment),
-  };
+  const result = computeJob(
+    { job: input, ...(scenarios ? { scenarios } : {}) },
+    settings,
+    equipment,
+  );
+  if (!isSane(result)) return { ok: false, missing: [], tooBig: true };
+  return { ok: true, input, result };
 }
 
 /** O que `jobs` guarda para a lista, a partir do resultado do motor. `null` = ainda incompleto. */
@@ -69,7 +82,7 @@ const round4 = (n: number) => Math.round(n * 1e4) / 1e4;
 export function jobCopies(calc: JobCalc, areaHa: number | null): JobCopies {
   if (!calc.ok) {
     return {
-      area_ha: areaHa !== null && areaHa > 0 ? areaHa : null,
+      area_ha: areaHa !== null && areaHa > 0 && areaHa < MAX_STORED ? areaHa : null,
       adopted_price_per_ha: null,
       total_cost: null,
       price_per_ha: null,

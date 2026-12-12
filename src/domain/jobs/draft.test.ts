@@ -59,6 +59,7 @@ describe("rascunho do serviço", () => {
 
   it("linha de produto com valor inválido: só o campo ruim fica vazio", () => {
     const d = example();
+    d.before.suppliesProducts = true;
     d.before.products = [{ name: "Fungicida", dosePerHa: -1, unit: "L/ha", unitPrice: 10 }];
     const clean = sanitizeDraft(d);
     expect(clean.before.products[0]).toEqual({
@@ -112,13 +113,13 @@ describe("rascunho do serviço", () => {
   });
 });
 
-describe("cálculo do serviço: nunca NaN nem infinito", () => {
-  const base = () => ({
-    purchases: exampleJob.purchases,
-    settings: exampleSettings,
-    equipment: exampleEquipment,
-  });
+const base = () => ({
+  purchases: exampleJob.purchases,
+  settings: exampleSettings,
+  equipment: exampleEquipment,
+});
 
+describe("cálculo do serviço: nunca NaN nem infinito", () => {
   it("completo: calcula com o motor", () => {
     const calc = calculateJob({ draft: example(), ...base() });
     expect(calc.ok).toBe(true);
@@ -205,10 +206,99 @@ describe("cálculo do serviço: nunca NaN nem infinito", () => {
           }
           const calc = calculateJob({ draft: normalizeDraft(raw), ...base() });
           if (calc.ok) expect(finiteDeep(calc.result)).toBe(true);
-          else expect(calc.missing.length).toBeGreaterThan(0);
+          else expect(calc.tooBig === true || calc.missing.length > 0).toBe(true);
         },
       ),
       { numRuns: 300 },
     );
+  });
+});
+
+import { fillHidden, isVisible } from "./visibility";
+import { fieldIssues } from "./draft";
+
+describe("campos que dependem de Sim/Não", () => {
+  it("escondido e vazio conta como 0: não falta nada que a pessoa não vê", () => {
+    const d = example();
+    d.before.technicalVisit = false;
+    d.before.visitHoursOnSite = null;
+    d.before.visitPeople = null;
+    d.before.mapping = false;
+    d.before.mappingDeliveryHours = null;
+    d.after.monitoring = false;
+    d.after.monitoringAreaPct = null;
+    expect(paths(d)).toEqual([]);
+    const filled = fillHidden(d);
+    expect(filled.before.visitHoursOnSite).toBe(0);
+    expect(filled.after.monitoringAreaPct).toBe(0);
+    expect(completeData(d)).not.toBeNull();
+  });
+
+  it("aparecendo (Sim), passa a faltar", () => {
+    const d = example();
+    d.before.technicalVisit = true;
+    d.before.visitHoursOnSite = null;
+    expect(paths(d)).toEqual(["before.visitHoursOnSite"]);
+    expect(isVisible(d, "before.visitHoursOnSite")).toBe(true);
+  });
+
+  it("sem resposta (nulo) nas perguntas Sim/Não: falta a pergunta, não os campos escondidos", () => {
+    const d = example();
+    d.before.technicalVisit = null;
+    d.before.visitHoursOnSite = null;
+    expect(paths(d)).toEqual(["before.technicalVisit"]);
+  });
+
+  it("auxiliar só viaja se dorme na fazenda", () => {
+    const d = example();
+    d.before.helpers = 1;
+    d.before.returnsDaily = true;
+    d.before.helperTravelDays = null;
+    expect(paths(d)).toEqual([]);
+    d.before.returnsDaily = false;
+    expect(paths(d)).toEqual(["before.helperTravelDays"]);
+    d.before.returnsDaily = false;
+    d.before.helpers = 0;
+    expect(paths(d)).toEqual([]);
+  });
+
+  it("produtos escondidos com lacuna não travam o serviço", () => {
+    const d = example();
+    d.before.suppliesProducts = false;
+    d.before.products = [{ name: "x", dosePerHa: null, unit: null, unitPrice: null }];
+    expect(paths(d)).toEqual([]);
+    d.before.suppliesProducts = true;
+    expect(paths(d)).toEqual([
+      "before.products.0.dosePerHa",
+      "before.products.0.unit",
+      "before.products.0.unitPrice",
+    ]);
+  });
+
+  it("erro por campo diz se está vazio ou com valor ruim", () => {
+    const d = example();
+    d.before.distanceKm = null;
+    d.before.inFarmKmPerDay = -3;
+    const issues = fieldIssues(d);
+    expect(issues.get("before.distanceKm")).toEqual({ code: "numberRequired", empty: true });
+    expect(issues.get("before.inFarmKmPerDay")).toEqual({ code: "notNegative", empty: false });
+  });
+});
+
+describe("número grande demais", () => {
+  it("tudo preenchido, mas a conta estoura: não mostra preço, avisa que é grande demais", () => {
+    const d = example();
+    d.after.packagesPer100Ha = 6.4e306;
+    const calc = calculateJob({ draft: d, ...base() });
+    expect(calc.ok).toBe(false);
+    if (!calc.ok) expect(calc.tooBig).toBe(true);
+  });
+
+  it("valor que não cabe na coluna do banco também é recusado", () => {
+    const d = example();
+    d.before.areaHa = 5e11;
+    const calc = calculateJob({ draft: d, ...base() });
+    expect(calc.ok).toBe(false);
+    expect(jobCopies(calc, 5e11).area_ha).toBeNull();
   });
 });

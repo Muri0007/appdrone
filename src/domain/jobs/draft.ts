@@ -11,6 +11,7 @@
 import { exampleJob } from "@/domain/calc/examples";
 import { jobInputSchema, unknownDrones } from "@/domain/calc/schemas";
 import type { Equipment, JobInput, JobPurchase } from "@/engine";
+import { fillHidden } from "./visibility";
 
 /** Todo valor pode ser `null` (campo ainda não preenchido); itens de lista simples (ids de drone) nunca são nulos. */
 export type DeepNullable<T> = T extends readonly (infer U)[]
@@ -129,14 +130,31 @@ const pathOf = (path: readonly PropertyKey[]) => path.map(String).join(".");
 
 /** Campos que ainda faltam (ou lista vazia, ou drone repetido), na ordem do formulário. */
 export function missingFields(draft: JobDraft): MissingField[] {
-  const parsed = jobDataSchema.safeParse(draft);
+  const parsed = jobDataSchema.safeParse(fillHidden(draft));
   if (parsed.success) return [];
   return parsed.error.issues.map((i) => ({ path: pathOf(i.path), code: i.message }));
 }
 
+/** Um erro por campo: o código da regra e se o campo está vazio (falta) ou preenchido com valor ruim. */
+export type FieldIssue = { code: string; empty: boolean };
+
+export function fieldIssues(draft: JobDraft): Map<FieldPath, FieldIssue> {
+  const filled = fillHidden(draft);
+  const map = new Map<FieldPath, FieldIssue>();
+  const parsed = jobDataSchema.safeParse(filled);
+  if (parsed.success) return map;
+  for (const i of parsed.error.issues) {
+    const value = getAt(filled, i.path);
+    const path = pathOf(i.path);
+    if (!map.has(path))
+      map.set(path, { code: i.message, empty: value === null || value === undefined });
+  }
+  return map;
+}
+
 /** O serviço pronto para o motor, ou `null` enquanto faltar campo. */
 export function completeData(draft: JobDraft): JobData | null {
-  const parsed = jobDataSchema.safeParse(draft);
+  const parsed = jobDataSchema.safeParse(fillHidden(draft));
   return parsed.success ? (parsed.data as JobData) : null;
 }
 

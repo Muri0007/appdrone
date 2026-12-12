@@ -1774,5 +1774,147 @@
       "purchase": "Compra"
     },
     "divisor": "÷ {n}"
+  },
+  "jobs": {
+    "status": {
+      "draft": "Rascunho",
+      "quoted": "Orçado",
+      "approved": "Aprovado",
+      "in_progress": "Em andamento",
+      "done": "Concluído",
+      "closed": "Fechado",
+      "cancelled": "Cancelado"
+    },
+    "steps": {
+      "nav": "Etapas do serviço",
+      "before": "Antes",
+      "during": "Durante",
+      "after": "Após",
+      "purchases": "Compras",
+      "summary": "Resumo",
+      "perHa": "{value} por ha",
+      "missing": "{count, plural, one {falta # campo} other {faltam # campos}}",
+      "stepOf": "Passo {n} de {total}",
+      "subtotal": "Subtotal {name}",
+      "next": "Próximo: {name}",
+      "toSummary": "Ver o resumo",
+      "menu": "Menu do serviço",
+      "menuTitle": "Este serviço",
+      "back": "Voltar aos serviços",
+      "scenarios": "Cenários",
+      "extras": "Imprevistos",
+      "history": "Histórico"
+    },
+    "sections": {
+      "data": "Dados do serviço",
+      "team": "Equipe",
+      "travel": "Deslocamento",
+      "visit": "Visita técnica",
+      "planning": "Planejamento e documentos",
+      "mapping": "Mapeamento prévio",
+      "setup": "Montagem e EPIs",
+      "products": "Calda e produtos",
+      "window": "Janela de trabalho",
+      "generator": "Gerador",
+      "drones": "Drones usados",
+      "cleaning": "Limpeza e embalagens",
+      "report": "Relatório",
+      "monitoring": "Monitoramento depois do serviço",
+      "cost": "Custo desta seção"
+    },
+    "fields": {
+      "client": "Cliente",
+      "property": "Propriedade",
+      "crop": "Cultura",
+      "cropHelp": "Soja, milho, algodão… só para identificar o serviço.",
+      "title": "Nome do serviço",
+      "titleHelp": "Aparece nas listas e nos documentos.",
+      "plannedStart": "Início previsto",
+      "noClient": "Sem cliente ainda",
+      "noProperty": "Sem propriedade",
+      "clientHelp": "Pode ficar em branco para orçar rápido; para marcar como orçado, escolha o cliente e a propriedade.",
+      "newClient": "Novo cliente",
+      "yes": "Sim",
+      "no": "Não",
+      "addProduct": "Adicionar produto",
+      "removeProduct": "Remover o produto {n}",
+      "productRow": "Produto {n}",
+      "productsEmpty": "Nenhum produto. Adicione os que você fornece ou marque Não acima.",
+      "noGeneratorNote": "Você marcou que não tem gerador: toda a energia vem da rede.",
+      "noMappingNote": "Você marcou que não tem drone de mapeamento: o mapeamento prévio fica desligado.",
+      "dronesNone": "Nenhum drone cadastrado.",
+      "dronesHelp": "Escolha de 1 a 3. A área é dividida entre eles pela produtividade de cada um.",
+      "dronesRemoved": "Um drone deste serviço foi removido dos cadastros e saiu da lista. Confira os drones usados.",
+      "optional": "opcional",
+      "ppeMode": "Como contar os EPIs"
+    },
+    "choices": {
+      "ppeMode": {
+        "depreciation": "Pela depreciação (rateio do que já comprou)",
+        "purchase": "Comprar novos para este serviço"
+      }
+    },
+    "bar": {
+      "label": "Resumo do serviço",
+      "ok": "OK",
+      "below_target": "ALERTA: abaixo da margem pedida",
+      "loss": "ALERTA: prejuízo",
+      "okLong": "OK: dentro da margem pedida",
+      "incomplete": "{count, plural, one {Falta # campo} other {Faltam # campos}}",
+      "incompleteList": "{count, plural, one {Falta # campo} other {Faltam # campos}}: {fields}",
+      "goTo": "Ir para o primeiro",
+      "margin": "margem {value}",
+      "totalCost": "Custo total",
+      "flightHour": "Preço por hora de voo",
+      "profit": "Lucro do dono",
+      "marginLabel": "Margem",
+      "viewAccount": "Ver conta",
+      "accountTitle": "Conta do serviço",
+      "close": "Fechar",
+      "price": "Preço sugerido por hectare",
+      "minimum": "Preço mínimo (lucro zero)",
+      "days": "Dias de campo",
+      "unavailable": "Preencha os campos obrigatórios para ver o preço."
+    },
+    "panel": {
+      "title": "Resultado",
+      "stageCosts": "Custos desta etapa",
+      "stageTotal": "Total da etapa"
+    },
+    "save": {
+      "conflict": "Este serviço mudou em outro aparelho.",
+      "seeNew": "Ver a versão nova",
+      "recover": "Encontramos mudanças deste aparelho que não chegaram a ser enviadas.",
+      "recoverAction": "Recuperar",
+      "discard": "Descartar",
+      "offline": "Sem internet. Suas mudanças estão guardadas neste aparelho e serão enviadas quando a internet voltar.",
+      "failed": "Não foi possível salvar agora. Vamos tentar de novo; suas mudanças estão guardadas neste aparelho.",
+      "locked": "Este serviço está “{status}”: o previsto não pode mais ser alterado.",
+      "frozen": "Este serviço está “{status}” e não pode mais ser alterado.",
+      "archived": "Este serviço está arquivado.",
+      "frozenNote": "Parâmetros e equipamentos como estavam na aprovação."
+    },
+    "drift": {
+      "message": "O preço mudou de {from} para {to} por hectare porque os parâmetros ou equipamentos da empresa mudaram.",
+      "update": "Atualizar"
+    },
+    "errors": {
+      "generic": "Não foi possível concluir. Tente de novo.",
+      "conflict": "Este serviço mudou em outro aparelho.",
+      "notFound": "Não encontramos este serviço.",
+      "notAllowed": "Você não tem permissão para fazer isso.",
+      "locked": "O previsto deste serviço não pode mais ser alterado.",
+      "closed": "Este serviço está fechado.",
+      "limitReached": "Chegou ao limite de linhas deste serviço.",
+      "equipmentMissing": "Cadastre os equipamentos antes de criar um serviço.",
+      "incomplete": "Faltam campos obrigatórios.",
+      "clientRequired": "Escolha o cliente e a propriedade para marcar como orçado.",
+      "invalidTransition": "Esta mudança de situação não é permitida.",
+      "adminRequired": "Só o titular ou um administrador pode fazer esta mudança.",
+      "noteRequired": "Escreva o motivo (pelo menos 3 letras).",
+      "onlyDraft": "Só rascunho pode ser excluído.",
+      "nameRequired": "Dê um nome ao serviço.",
+      "alreadyExists": "Já existe um item com este nome."
+    }
   }
 }
