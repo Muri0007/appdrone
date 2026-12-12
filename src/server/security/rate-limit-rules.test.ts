@@ -22,4 +22,11 @@ describe("rateLimitChecks", () => {
   it("convite conta por pessoa e por empresa", () => {
     expect(rateLimitChecks("invite", { user: "u1", org: "o1" })).toHaveLength(2);
   });
+  it("proposta pública: aceitar e pedir ajuste contam por IP e por link; endereço errado só por IP", () => {
+    expect(rateLimitChecks("quote-accept", { ip: "1.1.1.1", link: "abc" })).toHaveLength(2);
+    expect(rateLimitChecks("quote-adjust", { ip: "1.1.1.1", link: "abc" })).toHaveLength(2);
+    expect(rateLimitChecks("quote-miss", { ip: "1.1.1.1", link: "abc" })).toHaveLength(1);
+    const [, byLink] = rateLimitChecks("quote-accept", { ip: "1.1.1.1", link: "abc" });
+    expect(byLink.key).not.toContain("abc");
+  });
 });

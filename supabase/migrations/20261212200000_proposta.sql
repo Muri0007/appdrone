@@ -282,17 +282,22 @@ $$;
 create trigger public_links_guard before update on public.public_links
   for each row execute function private.public_links_guard();
 
--- Comprovantes não mudam e não saem; o histórico só ganha a marca de lido.
-create function private.immutable_row()
+-- Comprovantes não mudam e não saem; o histórico só ganha a marca de lido. A única saída é em cascata: ao excluir a
+-- empresa ou a conta (LGPD) a proposta já foi apagada quando esta linha vai junto, e aí o comprovante sai também.
+-- Apagar só o comprovante, com a proposta ainda existindo, continua proibido.
+create function private.quote_acceptances_guard()
 returns trigger
-language plpgsql set search_path = ''
+language plpgsql security definer set search_path = ''
 as $$
 begin
+  if tg_op = 'DELETE' and not exists (select 1 from public.quotes where id = old.quote_id) then
+    return old;
+  end if;
   raise exception 'este registro não muda' using errcode = 'check_violation', hint = 'immutable';
 end;
 $$;
 create trigger quote_acceptances_immutable before update or delete on public.quote_acceptances
-  for each row execute function private.immutable_row();
+  for each row execute function private.quote_acceptances_guard();
 
 create function private.quote_events_guard()
 returns trigger
@@ -617,7 +622,7 @@ begin
     return jsonb_build_object('result', 'expired');
   end if;
   insert into public.quote_acceptances (organization_id, quote_id, name, tax_id, ip, user_agent)
-  values (q.organization_id, q.id, v_name, v_tax, left(p_ip, 64), left(p_ua, 300))
+  values (q.organization_id, q.id, v_name, v_tax, nullif(left(btrim(coalesce(p_ip, '')), 64), ''), nullif(left(btrim(coalesce(p_ua, '')), 300), ''))
   returning * into v_acc;
   update public.quotes set status = 'accepted', accepted_at = v_acc.accepted_at where id = q.id;
   insert into public.quote_events (organization_id, quote_id, kind, actor_name)
@@ -688,5 +693,5 @@ grant execute on function public.public_quote_view(text, boolean), public.public
 -- A restrição de `quotes` chama esta função com o papel de quem grava.
 grant execute on function private.quote_snapshot_ok(jsonb) to authenticated, service_role;
 revoke execute on function private.today_br(), private.quote_link_expiry(date), private.actor_name(),
-  private.quotes_insert_guard(), private.quotes_guard(), private.public_links_guard(), private.immutable_row(),
+  private.quotes_insert_guard(), private.quotes_guard(), private.public_links_guard(), private.quote_acceptances_guard(),
   private.quote_events_guard(), private.audit_quote_settings() from public, anon;

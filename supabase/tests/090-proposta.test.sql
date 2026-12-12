@@ -404,5 +404,14 @@ select is((select count(*)::int from public.audit_log where action = 'quote.reje
 select is((select count(*)::int from public.audit_log where action = 'quote.draft_removed'), 1, 'auditoria: 1 rascunho excluído');
 select is((select count(*)::int from public.audit_log where action = 'quote_settings.updated'), 2, 'auditoria: modelo da empresa gravado 2 vezes');
 
+-- ───────── Excluir a empresa (ou a conta) leva tudo junto, inclusive o comprovante de aceite ─────────
+reset role;
+select is((select count(*)::int from public.quote_acceptances), 1, 'antes: há um comprovante de aceite');
+select lives_ok($$ delete from public.organizations where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' $$,
+  'excluir a empresa apaga propostas, links e comprovantes em cascata');
+select is((select count(*)::int from public.quote_acceptances), 0, 'nenhum comprovante sobrou');
+select is((select count(*)::int from public.quotes where organization_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, 'nenhuma proposta sobrou');
+select is((select count(*)::int from public.quotes where organization_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 1, 'a proposta da outra empresa continua');
+
 select * from finish();
 rollback;

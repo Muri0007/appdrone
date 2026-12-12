@@ -18,7 +18,7 @@ drop table if exists private.quote_counters;
 
 drop function if exists private.audit_quote_settings();
 drop function if exists private.quote_events_guard();
-drop function if exists private.immutable_row();
+drop function if exists private.quote_acceptances_guard();
 drop function if exists private.public_links_guard();
 drop function if exists private.quotes_guard();
 drop function if exists private.quotes_insert_guard();

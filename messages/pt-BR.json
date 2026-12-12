@@ -2517,5 +2517,83 @@
       "downloadPdf": "Baixar PDF",
       "downloadPdfHelp": "Abre o PDF em A4 da proposta, pronto para imprimir ou enviar."
     }
+  },
+  "publicQuote": {
+    "metaTitle": "Proposta {number} · {company}",
+    "metaTitleFallback": "Proposta",
+    "barLabel": "O que você pode fazer com esta proposta",
+    "accept": "Aceitar proposta",
+    "adjust": "Pedir ajuste",
+    "pdf": "Baixar PDF",
+    "banner": {
+      "expired": "Esta proposta venceu e não pode mais ser aceita. Se ainda tem interesse, peça um ajuste ou fale com a empresa.",
+      "superseded": "A empresa fez uma versão mais nova desta proposta. Peça o link novo à empresa.",
+      "rejected": "A empresa marcou esta proposta como encerrada. Se precisar, fale com ela.",
+      "accepted": "Proposta aceita. A empresa já foi avisada. O comprovante fica guardado com a data e a hora."
+    },
+    "acceptForm": {
+      "title": "Aceitar a proposta {number} de {total}",
+      "name": "Nome completo",
+      "taxId": "CPF ou CNPJ",
+      "taxIdHelp": "Não é obrigatório. Pode escrever só os números.",
+      "agree": "Li e aceito esta proposta",
+      "agreeHelp": "Valor, itens incluídos e condições como estão neste documento.",
+      "notice": "Vamos guardar a data, a hora, o seu IP e o seu navegador como comprovante. Isto não é assinatura digital.",
+      "submit": "Aceitar proposta",
+      "sending": "Enviando…"
+    },
+    "adjustForm": {
+      "title": "Pedir ajuste",
+      "description": "Conte o que precisa mudar. A empresa recebe o seu pedido e responde com uma proposta nova.",
+      "name": "Seu nome",
+      "message": "O que precisa mudar",
+      "messageHelp": "Até 500 letras. Faltam {left}.",
+      "submit": "Enviar pedido",
+      "sending": "Enviando…",
+      "sent": "Pedido enviado. A empresa vai responder com uma proposta nova."
+    },
+    "fieldErrors": {
+      "name": {
+        "required": "Escreva seu nome completo.",
+        "tooLong": "O nome passou de 120 letras."
+      },
+      "taxId": {
+        "invalid": "CPF ou CNPJ inválido. Confira os números ou deixe em branco."
+      },
+      "agree": {
+        "required": "Marque a caixa para aceitar."
+      },
+      "message": {
+        "required": "Escreva o que precisa mudar (pelo menos 3 letras).",
+        "tooLong": "A mensagem passou de 500 letras."
+      }
+    },
+    "errors": {
+      "offline": "Sem internet. O aceite só vale quando enviado. Tente de novo.",
+      "offlineAdjust": "Sem internet. O pedido só vale quando enviado. Tente de novo.",
+      "notFound": "Este link não existe mais. Peça um novo à empresa.",
+      "revoked": "A empresa desativou este link. Peça um novo.",
+      "expired": "Esta proposta venceu e não pode mais ser aceita.",
+      "superseded": "A empresa fez uma versão mais nova. Peça o link novo.",
+      "closed": "Esta proposta não aceita mais respostas.",
+      "tooMany": "Muitas tentativas. Espere alguns minutos.",
+      "generic": "Não foi possível enviar agora. Tente de novo em instantes."
+    },
+    "already": "Esta proposta já foi aceita por {name} em {date}.",
+    "states": {
+      "notFound": {
+        "title": "Link não encontrado",
+        "body": "Confira o endereço ou peça um novo à empresa."
+      },
+      "revoked": {
+        "title": "Link desativado",
+        "body": "{company} desativou este link. Peça um novo."
+      },
+      "revokedAnon": "A empresa desativou este link. Peça um novo.",
+      "tooMany": {
+        "title": "Muitas tentativas",
+        "body": "Espere alguns minutos e tente de novo."
+      }
+    }
   }
 }

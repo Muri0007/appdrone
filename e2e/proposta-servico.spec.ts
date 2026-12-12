@@ -1,12 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
-import {
-  adminRest,
-  ANA,
-  giveJobClient,
-  saveSession,
-  seedCadastros,
-  updateSettings,
-} from "./helpers";
+import { expect, test } from "@playwright/test";
+import { adminRest, ANA, saveSession, seedCadastros, updateSettings } from "./helpers";
+import { doc, readyJob } from "./quote-helpers";
 
 /*
  * F6 T6.4 – Proposta do serviço: "Fazer proposta" no Resumo, "Antes de emitir" (valor de exemplo bloqueia), prévia que é
@@ -15,39 +9,6 @@ import {
  */
 const SESSION = "test-results/.auth/ana-proposta-servico.json";
 test.use({ viewport: { width: 1280, height: 900 } });
-
-async function createJob(page: Page) {
-  await page.goto("/servicos");
-  await page.getByRole("link", { name: "Novo serviço" }).first().click();
-  await page.getByLabel("Cultura").fill("soja");
-  await page.getByRole("button", { name: "Criar serviço" }).click();
-  await expect(page).toHaveURL(/\/servicos\/[0-9a-f-]+\/editar\/antes/);
-}
-
-async function fillExample(page: Page) {
-  await page.getByLabel(/^Área a aplicar/).fill("200");
-  await page.getByLabel(/^Distância da base até a propriedade/).fill("45");
-  await page
-    .getByRole("radiogroup", { name: /fornecer os produtos/ })
-    .getByText("Não", { exact: true })
-    .click();
-  await expect(page.getByRole("banner")).toContainText("Salvo");
-}
-
-const jobIdOf = (page: Page) => /\/servicos\/([0-9a-f-]{36})/.exec(page.url())![1];
-const doc = (page: Page) => page.getByTestId("quote-document");
-
-/** Serviço de exemplo pronto, com cliente e propriedade, aberto no Resumo. Devolve o id do serviço. */
-async function readyJob(page: Page): Promise<string> {
-  await createJob(page);
-  await fillExample(page);
-  const id = jobIdOf(page);
-  await giveJobClient(ANA.orgId, id);
-  await page.goto(`/servicos/${id}/resultado`);
-  // Em desenvolvimento a página hidrata depois de carregar: clicar antes não faz nada.
-  await page.waitForLoadState("networkidle");
-  return id;
-}
 
 async function quotesOf(jobId: string) {
   const res = await adminRest(

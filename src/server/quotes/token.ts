@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, createHmac } from "node:crypto";
+import { QUOTE_TOKEN_RE } from "@/domain/quotes/public";
 import { serverEnv } from "@/server/env";
 
 /**
@@ -8,7 +9,7 @@ import { serverEnv } from "@/server/env";
  * dono logado reabre o link sem que o token fique guardado em lugar nenhum (ele é refeito a partir do id do link).
  * Trocar a chave invalida todos os links já enviados.
  */
-export const QUOTE_TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+export { QUOTE_TOKEN_RE };
 
 export function signLinkToken(linkId: string, secret: string): string {
   return createHmac("sha256", secret).update(linkId).digest("base64url");
