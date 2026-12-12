@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { FieldSync } from "@/components/campo/field-sync";
 import { OfflineShell } from "@/components/campo/offline-shell";
 import { BottomNav, SideNav } from "@/components/shell/nav";
 import { Logo } from "@/components/shell/logo";
@@ -31,7 +32,9 @@ export default async function FieldLayout({ children }: LayoutProps<"/">) {
           tabIndex={-1}
           className="min-w-0 px-4 pt-5 pb-28 outline-none md:px-8 lg:pb-12"
         >
-          <div className="mx-auto max-w-[640px] lg:mx-0 lg:max-w-[880px]">{children}</div>
+          <div className="mx-auto max-w-[640px] lg:mx-0 lg:max-w-[880px]">
+            <FieldSync>{children}</FieldSync>
+          </div>
         </main>
       </div>
       <BottomNav />

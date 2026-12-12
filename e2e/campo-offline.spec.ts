@@ -30,6 +30,8 @@ test("o campo abre sem internet depois de visitado pelo menu", async ({ page, co
   await expect(page.evaluate(() => fetch("/termos").then((r) => r.status))).rejects.toThrow();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Campo" })).toBeVisible();
+  // A tela não é só a casca: o código roda e lê o aparelho.
+  await expect(page.getByRole("status")).toContainText("Sem internet. Pode continuar lançando.");
   await page.goto("/campo?s=qualquer");
   await expect(page.getByRole("heading", { name: "Campo" })).toBeVisible();
 });

@@ -2676,5 +2676,24 @@
         "body": "Espere alguns minutos e tente de novo."
       }
     }
+  },
+  "campo": {
+    "sync": {
+      "allSent": "Tudo enviado",
+      "pending": "{count, plural, one {1 lançamento para enviar} other {# lançamentos para enviar}}",
+      "sending": "Enviando {current} de {total}…",
+      "offlinePending": "{count, plural, one {Sem internet. 1 lançamento guardado neste aparelho.} other {Sem internet. # lançamentos guardados neste aparelho.}}",
+      "offline": "Sem internet. Pode continuar lançando.",
+      "needsYou": "{count, plural, one {1 lançamento precisa de você} other {# lançamentos precisam de você}}",
+      "signedOut": "{count, plural, one {Entre de novo para enviar. 1 lançamento guardado neste aparelho.} other {Entre de novo para enviar. # lançamentos guardados neste aparelho.}}",
+      "error": "Não consegui enviar. Vou tentar de novo.",
+      "sendNow": "Enviar agora"
+    },
+    "signOut": {
+      "title": "Há lançamentos sem enviar",
+      "warning": "{count, plural, one {Há 1 lançamento que ainda não foi enviado. Se sair, ele some deste aparelho.} other {Há # lançamentos que ainda não foram enviados. Se sair, eles somem deste aparelho.}}",
+      "stay": "Continuar aqui",
+      "discard": "Sair e apagar"
+    }
   }
 }
