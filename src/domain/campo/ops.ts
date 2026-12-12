@@ -104,6 +104,12 @@ export const EMPTY_VALUES: Record<FieldKind, Record<string, unknown>> = {
   extra: { category: null, note: "" },
 };
 
+/** Campos fora do limite, para mostrar o erro no formulário antes de guardar. */
+export function invalidFields(kind: FieldKind, data: Record<string, unknown>): string[] {
+  const parsed = shapes[kind].partial().safeParse(data);
+  return parsed.success ? [] : [...new Set(parsed.error.issues.map((i) => String(i.path[0])))];
+}
+
 export const opSchema = z
   .strictObject({
     opId: uuid,

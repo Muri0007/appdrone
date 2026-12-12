@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { opSchema, syncRequestSchema } from "./ops";
+import { invalidFields, opSchema, syncRequestSchema } from "./ops";
 
 const ids = {
   opId: "0b000000-0000-4000-8000-000000000001",
@@ -54,5 +54,18 @@ describe("operação da fila do celular", () => {
     expect(syncRequestSchema.safeParse({ ops: [] }).success).toBe(false);
     expect(syncRequestSchema.safeParse({ ops: Array(51).fill({}) }).success).toBe(false);
     expect(syncRequestSchema.safeParse({ ops: [{}] }).success).toBe(true);
+  });
+});
+
+describe("conferência antes de salvar no aparelho", () => {
+  it("diz quais campos estão fora do limite", () => {
+    expect(invalidFields("field_log", { day: "2026-12-12", crew_hours: 30, km: 10 })).toEqual([
+      "crew_hours",
+    ]);
+    expect(invalidFields("application", { day: "", humidity_pct: 101 }).sort()).toEqual([
+      "day",
+      "humidity_pct",
+    ]);
+    expect(invalidFields("field_log", { day: "2026-12-12", hectares: 86 })).toEqual([]);
   });
 });

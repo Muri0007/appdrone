@@ -3,7 +3,14 @@ import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { FieldOp, OpResult } from "@/domain/campo/ops";
 import { type FieldDb, openFieldDb } from "./db";
-import { applyPackage, deleteRecord, pendingCount, resolveConflict, saveRecord } from "./outbox";
+import {
+  applyPackage,
+  deleteRecord,
+  discardOp,
+  pendingCount,
+  resolveConflict,
+  saveRecord,
+} from "./outbox";
 import { flush, type Send } from "./sync";
 
 const JOB = "00000000-0000-4000-8000-000000000001";
@@ -221,5 +228,28 @@ describe("fila do campo", () => {
     await saveRecord(db, day({ day: "2026-12-12" }));
     expect((await flush(db, async () => ({ kind: "signed-out" }))).status).toBe("signed-out");
     expect(await pendingCount(db)).toBe(1);
+  });
+});
+
+describe("descartar o que não foi aceito", () => {
+  it("o que nunca chegou some do aparelho", async () => {
+    await saveRecord(db, day({ day: "2026-12-12" }));
+    await flush(db, server(() => ({ status: "rejected", reason: "job_not_open" })).send);
+    const [op] = await ops();
+    await discardOp(db, op.seq!);
+    expect(await record()).toBeUndefined();
+    expect(await pendingCount(db)).toBe(0);
+  });
+  it("o que já existia volta a ser a cópia do servidor", async () => {
+    await applyPackage(db, {
+      jobs: [],
+      records: [{ kind: "field_log", id: ID, jobId: JOB, version: 1, data: { hectares: 80 } }],
+    });
+    await saveRecord(db, day({ hectares: 86 }));
+    await flush(db, server(() => ({ status: "rejected", reason: "job_not_open" })).send);
+    const [op] = await ops();
+    await discardOp(db, op.seq!);
+    expect((await record())?.data.hectares).toBe(80);
+    expect(await pendingCount(db)).toBe(0);
   });
 });

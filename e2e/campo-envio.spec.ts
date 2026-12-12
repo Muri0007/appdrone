@@ -13,7 +13,7 @@ test("pacote e envio do campo: só com sessão e vindo do próprio app", async (
   await signIn(page, ANA.email, ANA.password);
   await expect(page).toHaveURL(/\/inicio/);
   await page.goto("/campo");
-  await expect(page.getByRole("status")).toContainText("Tudo enviado");
+  await expect(page.getByRole("status").filter({ hasText: "Tudo enviado" })).toBeVisible();
 
   const pkg = await (await page.request.get("/api/campo/pacote")).json();
   expect(pkg.userId).toBeTruthy();

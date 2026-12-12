@@ -5,24 +5,32 @@ import type { FieldDb } from "@/lib/campo/db";
 import { useFieldSync } from "@/lib/campo/use-field-sync";
 import { SyncChipView } from "./sync-chip";
 
-const Ctx = React.createContext<{ db: FieldDb | null } | null>(null);
+export type FieldContextValue = {
+  db: FieldDb | null;
+  /** Já se sabe o que existe no aparelho (antes disso, "carregando"). */
+  ready: boolean;
+  /** Envia agora o que estiver na fila. */
+  sync: () => void;
+};
+
+export const FieldContext = React.createContext<FieldContextValue | null>(null);
 
 /** Uma fila por aba: o indicador no topo e o banco do aparelho para as telas do campo. */
 export function FieldSync({ children }: { children: React.ReactNode }) {
-  const { db, view, sync } = useFieldSync();
-  const value = React.useMemo(() => ({ db }), [db]);
+  const { db, ready, view, sync } = useFieldSync();
+  const value = React.useMemo(() => ({ db, ready, sync: () => void sync() }), [db, ready, sync]);
   return (
-    <Ctx.Provider value={value}>
+    <FieldContext.Provider value={value}>
       <div className="mb-4">
-        <SyncChipView view={view} onSend={() => void sync()} />
+        <SyncChipView view={view} onSend={value.sync} />
       </div>
       {children}
-    </Ctx.Provider>
+    </FieldContext.Provider>
   );
 }
 
-export function useFieldDb() {
-  const ctx = React.useContext(Ctx);
-  if (!ctx) throw new Error("useFieldDb precisa de <FieldSync>");
-  return ctx.db;
+export function useField() {
+  const ctx = React.useContext(FieldContext);
+  if (!ctx) throw new Error("useField precisa de <FieldSync>");
+  return ctx;
 }

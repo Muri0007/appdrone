@@ -6,6 +6,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import * as React from "react";
+import { useOnline } from "@/lib/use-online";
 import type { SyncView } from "@/components/campo/sync-chip";
 import { type FieldDb, openFieldDb } from "./db";
 import { FIELD_USER_KEY, fieldUser } from "./device";
@@ -26,25 +27,14 @@ async function downloadPackage(): Promise<
   }
 }
 
-function watchConnection(onChange: () => void) {
-  window.addEventListener("online", onChange);
-  window.addEventListener("offline", onChange);
-  return () => {
-    window.removeEventListener("online", onChange);
-    window.removeEventListener("offline", onChange);
-  };
-}
-
 export function useFieldSync() {
   const [db, setDb] = React.useState<FieldDb | null>(null);
   const [state, setState] = React.useState<SyncView["state"]>("idle");
   const [progress, setProgress] = React.useState({ sent: 0, total: 0 });
-  const online = React.useSyncExternalStore(
-    watchConnection,
-    () => navigator.onLine,
-    () => true,
-  );
+  const online = useOnline();
   const running = React.useRef(false);
+  const askedAgain = React.useRef(false);
+  const [ready, setReady] = React.useState(false);
 
   const counts = useLiveQuery(
     async () => {
@@ -64,9 +54,7 @@ export function useFieldSync() {
     });
   }, []);
 
-  const sync = React.useCallback(async () => {
-    if (running.current || !navigator.onLine) return;
-    running.current = true;
+  const syncOnce = React.useCallback(async () => {
     try {
       const userId = fieldUser();
       if (userId) {
@@ -94,9 +82,27 @@ export function useFieldSync() {
       }
       setState("idle");
     } finally {
-      running.current = false;
+      setReady(true);
     }
   }, [open]);
+
+  // Um envio por vez; o que for pedido no meio do caminho roda logo depois.
+  const sync = React.useCallback(async () => {
+    if (!navigator.onLine) return;
+    if (running.current) {
+      askedAgain.current = true;
+      return;
+    }
+    running.current = true;
+    try {
+      do {
+        askedAgain.current = false;
+        await syncOnce();
+      } while (askedAgain.current && navigator.onLine);
+    } finally {
+      running.current = false;
+    }
+  }, [syncOnce]);
 
   React.useEffect(() => {
     // O iPhone apaga dados de sites pouco usados: pede para guardar.
@@ -109,6 +115,7 @@ export function useFieldSync() {
     void Promise.resolve().then(() => {
       const userId = fieldUser();
       if (userId) open(userId);
+      if (userId || !navigator.onLine) setReady(true);
       run();
     });
     window.addEventListener("online", run);
@@ -126,5 +133,5 @@ export function useFieldSync() {
   }, [counts.pending, sync]);
 
   const view: SyncView = { state, ...counts, ...progress, online };
-  return { db, view, sync };
+  return { db, ready, view, sync };
 }

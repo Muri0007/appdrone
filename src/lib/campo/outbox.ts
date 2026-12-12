@@ -102,6 +102,19 @@ export async function deleteRecord(db: FieldDb, kind: FieldKind, id: string): Pr
   });
 }
 
+/** Desiste de um lançamento recusado: volta à cópia do servidor, ou some se nunca chegou lá. */
+export async function discardOp(db: FieldDb, seq: number): Promise<void> {
+  await db.transaction("rw", db.records, db.ops, async () => {
+    const op = await db.ops.get(seq);
+    if (!op) return;
+    const record = await db.records.get(op.key);
+    await clearOps(db, op.key);
+    if (!record) return;
+    if (!record.base) return db.records.delete(op.key);
+    await db.records.put({ ...record, data: record.base, deleted: false });
+  });
+}
+
 export const pendingCount = (db: FieldDb) => db.ops.count();
 
 export async function applyPackage(db: FieldDb, pkg: FieldPackage): Promise<void> {

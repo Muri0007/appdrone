@@ -13,6 +13,9 @@
 - T7.2: núcleo sem internet: banco no aparelho (um por usuário), fila que envia em ordem e não duplica, mescla por campo
   no conflito, rotas `/api/campo/pacote` e `/api/campo/sync` (sessão, origem, tamanho e 60 pedidos/min), indicador de envio
   no campo e aviso ao sair com lançamento não enviado.
+- T7.3: tela "Hoje no campo": número do dia e régua do serviço, lançar o dia, aplicação e imprevisto sem internet,
+  lista com o estado de cada lançamento, telas de conflito e de recusa (nada é apagado sozinho), aviso de que fora
+  do Campo é preciso internet, duas colunas e painel lateral no computador.
 
 ### F6 – Proposta ao cliente (em andamento)
 - Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).

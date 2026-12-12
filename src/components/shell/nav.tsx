@@ -4,17 +4,30 @@ import { cn } from "cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { NAV_ITEMS, isActive } from "./nav-items";
+import { useOnline } from "@/lib/use-online";
+import { NAV_ITEMS, type NavKey, isActive } from "./nav-items";
+
+/** Sem internet, as páginas fora do campo não carregam: o item avisa e não navega. */
+function useBlocked() {
+  const online = useOnline();
+  return (key: NavKey) =>
+    online || key === "field"
+      ? {}
+      : { "aria-disabled": true, onClick: (e: React.MouseEvent) => e.preventDefault() };
+}
 
 /** Celular e tablet: barra inferior com 5 itens. Item ativo = barra de 3 px no topo + rótulo em negrito. */
 export function BottomNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const blocked = useBlocked();
+  const online = useOnline();
   return (
     <nav
       aria-label={t("main")}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
+      {online ? null : <p className="pt-2 text-center text-base">{t("offlineOnlyField")}</p>}
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {NAV_ITEMS.map(({ key, href, Icon }) => {
           const active = isActive(pathname, href);
@@ -22,9 +35,10 @@ export function BottomNav() {
             <li key={key}>
               <Link
                 href={href}
+                {...blocked(key)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 flex-col items-center justify-center gap-1 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-700",
+                  "relative flex h-16 flex-col items-center justify-center gap-1 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-700 aria-disabled:opacity-50",
                   active && "font-bold text-brand-900",
                 )}
               >
@@ -41,6 +55,9 @@ export function BottomNav() {
                   aria-hidden
                 />
                 {t(key)}
+                {!online && key !== "field" ? (
+                  <span className="sr-only">, {t("needsInternet")}</span>
+                ) : null}
               </Link>
             </li>
           );
@@ -54,6 +71,8 @@ export function BottomNav() {
 export function SideNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const blocked = useBlocked();
+  const online = useOnline();
   return (
     <nav aria-label={t("main")} className="mt-2">
       <ul className="flex flex-col">
@@ -63,9 +82,10 @@ export function SideNav() {
             <li key={key}>
               <Link
                 href={href}
+                {...blocked(key)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-12 items-center gap-3 px-5 text-base text-ink outline-none hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700",
+                  "relative flex min-h-12 items-center gap-3 px-5 text-base text-ink outline-none hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700 aria-disabled:opacity-50",
                   active && "bg-paper font-bold text-brand-900",
                 )}
               >
@@ -81,7 +101,12 @@ export function SideNav() {
                   strokeWidth={active ? 2.25 : 1.75}
                   aria-hidden
                 />
-                {t(key)}
+                <span className="flex flex-col">
+                  {t(key)}
+                  {!online && key !== "field" ? (
+                    <span className="text-sm font-normal">{t("needsInternet")}</span>
+                  ) : null}
+                </span>
               </Link>
             </li>
           );
