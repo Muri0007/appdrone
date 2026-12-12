@@ -9,5 +9,6 @@ Rodar: `pnpm db:test` (com o banco local no ar: `pnpm db:start`). O CI roda o me
 | `020-rls-isolation.test.sql` | Usuário da empresa A nunca lê nem escreve dados da empresa B (e vice-versa), em todas as tabelas e no Storage. |
 | `030-rules.test.sql` | Empresa nunca fica sem titular, papéis, convites (validade, uso único, e-mail), auditoria imutável, limite de tentativas. |
 | `070-cadastros.test.sql` | Parâmetros, equipamentos, clientes e propriedades: isolamento entre empresas, membro só lê equipamento mas cadastra cliente, limite de 3 drones e de 40 EPIs, chaves que não cruzam empresas, divisores nunca zero, busca sem acento, exclusão suave e auditoria. |
+| `080-servicos.test.sql` | Serviços: isolamento entre empresas, mudança de situação (matriz inteira, membro × admin, motivo ao cancelar e reabrir, foto do cálculo), previsto travado a partir de "Em andamento" e tudo travado ao fechar, fotos e histórico que só recebem inserção, exclusão suave só de rascunho, duplicar, limites, busca e auditoria. |
 
 Regra: tabela nova com `organization_id` entra no `020` (ou num arquivo próprio, como o `070`) com teste de leitura e escrita cruzada.
