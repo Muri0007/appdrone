@@ -28,13 +28,29 @@ export const RATE_LIMITS = {
   "org-create": [{ scope: "user", limit: 10, windowSeconds: 24 * 60 * 60 }],
   "email-change": [{ scope: "user", limit: 5, windowSeconds: 60 * 60 }],
   "account-delete": [{ scope: "user", limit: 5, windowSeconds: 60 * 60 }],
+  // Página pública da proposta (F6): quem erra o endereço muitas vezes, quem tenta aceitar/pedir ajuste em excesso.
+  "quote-miss": [{ scope: "ip", limit: 60, windowSeconds: 10 * 60 }],
+  "quote-email": [{ scope: "user", limit: 20, windowSeconds: 60 * 60 }],
+  "quote-file": [{ scope: "ip", limit: 40, windowSeconds: 10 * 60 }],
+  "quote-accept": [
+    { scope: "ip", limit: 15, windowSeconds: 60 * 60 },
+    { scope: "link", limit: 15, windowSeconds: 60 * 60 },
+  ],
+  "quote-adjust": [
+    { scope: "ip", limit: 10, windowSeconds: 60 * 60 },
+    { scope: "link", limit: 10, windowSeconds: 60 * 60 },
+  ],
 } as const satisfies Record<
   string,
-  readonly { scope: "ip" | "email" | "user" | "org"; limit: number; windowSeconds: number }[]
+  readonly {
+    scope: "ip" | "email" | "user" | "org" | "link";
+    limit: number;
+    windowSeconds: number;
+  }[]
 >;
 
 export type RateLimitAction = keyof typeof RATE_LIMITS;
-export type RateLimitIds = Partial<Record<"ip" | "email" | "user" | "org", string | null>>;
+export type RateLimitIds = Partial<Record<"ip" | "email" | "user" | "org" | "link", string | null>>;
 export type RateLimitCheck = { key: string; limit: number; windowSeconds: number };
 
 /** Chaves a contar. E-mail e IP entram só como hash (o banco não guarda o dado pessoal). */

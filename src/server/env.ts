@@ -6,6 +6,8 @@ const schema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
   SUPABASE_SECRET_KEY: z.string().min(20),
+  /** Chave que assina os links públicos das propostas (HMAC). Trocar invalida todos os links já enviados. */
+  QUOTE_LINK_SECRET: z.string().min(32),
 });
 
 export type ServerEnv = z.infer<typeof schema>;

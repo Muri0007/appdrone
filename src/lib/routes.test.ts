@@ -9,6 +9,8 @@ describe("rotas públicas e protegidas", () => {
     "/criar-conta",
     "/auth/confirmar",
     "/convite/abc",
+    "/p/abc",
+    "/p/abc/pdf",
     "/termos",
   ])("%s é pública", (p) => expect(isPublicPath(p)).toBe(true));
   it.each([
@@ -19,6 +21,8 @@ describe("rotas públicas e protegidas", () => {
     "/nova-senha",
     "/entrarx",
     "/convites",
+    "/pagina",
+    "/proposta/abc",
   ])("%s exige login", (p) => expect(isPublicPath(p)).toBe(false));
   it("telas de entrada", () => {
     expect(isAuthPage("/entrar")).toBe(true);

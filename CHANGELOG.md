@@ -1,7 +1,34 @@
 # Changelog
 
 ## [Não lançado]
-### F5 – Serviços (em andamento)
+### F6 – Proposta ao cliente (em andamento)
+- Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).
+- T6.0/T6.5: PDF A4 de uma página feito no servidor (`@react-pdf/renderer`, fontes embutidas, logotipo PNG/JPG, número de
+  página), baixado pelo dono logado e pelo cliente com o link; o texto do PDF é conferido nos testes.
+- T6.1: migração `proposta` (`quote_settings`, `quotes`, `public_links`, `quote_acceptances`, `quote_events`): proposta emitida
+  não muda mais, número por empresa sem buraco, nova versão a cada emissão, link público guardado só por impressão digital
+  (SHA-256), aceite imutável, 3 funções que só o servidor chama (ver, aceitar, pedir ajuste); `090-proposta.test.sql` (483
+  verificações no total).
+- T6.2: documento do cliente com formato fechado (`domain/quotes`): nenhuma chave de custo, lucro, margem ou mínimo passa pela
+  validação, nem no banco; frases das condições a partir da planilha; total do exemplo R$ 24.000,00.
+- T6.3: Modelo da proposta (Mais → Proposta): contato, uma de 6 cores, logotipo, validade, forma de pagamento, rodapé e termos
+  com "Já revisei estes termos" (textos-modelo **a confirmar**).
+- T6.4: Propostas do serviço: lista, editor com prévia, "Antes de emitir" (exemplo pendente é recusado com atalhos), emitir e
+  nova versão; emitir também passa o serviço para "Orçado".
+- T6.6: página pública `/p/<link>` sem login: ver, **Aceitar** (nome, CPF/CNPJ opcional, caixa de aceite; guarda data, hora, IP
+  e navegador como comprovante, "não é assinatura digital"), **Pedir ajuste**, **Baixar PDF**; estados de link vencido,
+  desativado, substituído, já aceito e "Link não encontrado" (404 sempre igual); sem índice de buscador, sem cache, sem
+  referência; freio por IP e por link.
+- T6.7: Enviar ao cliente (copiar link, WhatsApp com a mensagem pronta, tela de e-mail; envio real fica desligado, em teste cai no
+  Mailpit), desativar e gerar link novo, marcar como recusada com motivo, histórico; avisos de aceite e pedido de ajuste no
+  Início e na lista; depois do aceite o serviço pede **Aprovar o serviço** (o aceite não aprova sozinho).
+- T6.8: testes de segurança: nenhum número interno no banco, na página, no documento e no texto dos dois PDFs; visitante sem
+  login não lê tabela nem roda as funções; outra empresa recebe "página não existe" e 404 no PDF; nome com HTML aparece só
+  como texto; freio ao errar o endereço. E2E mais estável (login zera os contadores de teste, limpar cadastros apaga os
+  serviços antes).
+- Revisão de design: `docs/capturas/F6/` (autocrítica no README) e PDF de exemplo.
+
+### F5 – Serviços (concluída)
 - Plano e revisão de design aprovados (`docs/F5-PLANO.md`: 12 decisões, recomendações seguidas).
 - T5.1: migração `servicos` (`jobs`, `job_inputs`, `job_purchases`, `job_extras`, `job_results`, `job_events`,
   `purchase_templates`), com RLS por empresa, sem DELETE pela API, trava do previsto a partir de "Em andamento", troca de

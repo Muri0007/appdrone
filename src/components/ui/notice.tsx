@@ -7,14 +7,16 @@ export function Notice({
   tone,
   children,
   className,
+  ...rest
 }: {
   tone: "confirm" | "ok";
   children: React.ReactNode;
   className?: string;
-}) {
+} & Omit<React.ComponentProps<"div">, "className" | "children" | "role">) {
   const Icon = tone === "ok" ? CircleCheck : Info;
   return (
     <div
+      {...rest}
       role="status"
       className={cn(
         "flex gap-3 rounded-app border-2 p-3 text-ink",

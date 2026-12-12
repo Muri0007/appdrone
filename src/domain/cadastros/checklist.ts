@@ -37,7 +37,7 @@ export type ChecklistInput = {
   support: Marks[];
 };
 
-const HREF = {
+export const HREF = {
   settings: "/mais/parametros",
   drones: "/mais/equipamentos/drones",
   generator: "/mais/equipamentos/gerador",

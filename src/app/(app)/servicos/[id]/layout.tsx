@@ -7,6 +7,7 @@ import { roleAtLeast } from "@/domain/roles";
 import { requireMember } from "@/server/auth/organization";
 import { loadClientsWithProperties } from "@/server/jobs/registry";
 import { loadCalcContext, loadJob } from "@/server/jobs/jobs";
+import { listJobQuotes } from "@/server/quotes/quotes";
 
 /**
  * Serviço aberto: carrega tudo uma vez e entrega ao espaço de trabalho (conta ao vivo e salvamento automático).
@@ -19,10 +20,21 @@ export default async function JobLayout({ children, params }: LayoutProps<"/serv
   const job = await loadJob(membership.orgId, id);
   if (!job) notFound();
 
-  const [ctx, registry] = await Promise.all([
+  const [ctx, registry, quotes] = await Promise.all([
     loadCalcContext(membership.orgId, job),
     loadClientsWithProperties(membership.orgId, job),
+    job.status === "quoted" ? listJobQuotes(membership.orgId, job.id) : Promise.resolve([]),
   ]);
+  // O cliente aceitou a proposta e o serviço ainda está "Orçado": falta aprovar (o aceite não aprova sozinho).
+  const accepted = quotes.find((q) => q.status === "accepted" && q.acceptance && q.number !== null);
+  const pendingAcceptance = accepted
+    ? {
+        quoteId: accepted.id,
+        number: accepted.number ?? 0,
+        name: accepted.acceptance?.name ?? "",
+        at: accepted.acceptance?.at ?? accepted.acceptedAt ?? "",
+      }
+    : null;
   const fleet = ctx.state.drones.map((d) => ({ id: d.id, name: d.values.name }));
   const knownIds = new Set(ctx.equipment.sprayDrones.map((d) => d.id));
   const picked = job.draft.during.dronesInUse ?? [];
@@ -60,7 +72,7 @@ export default async function JobLayout({ children, params }: LayoutProps<"/serv
       registry={registry}
       scenarios={parseScenarioDoc(job.scenarios)}
     >
-      <JobShell>{children}</JobShell>
+      <JobShell pendingAcceptance={pendingAcceptance}>{children}</JobShell>
     </JobWorkspace>
   );
 }

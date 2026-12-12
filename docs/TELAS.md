@@ -30,6 +30,7 @@ Navegação no celular: barra inferior **Início · Serviços · Campo · Client
 | 23 | Propostas do serviço (versões, status, enviar) | `/servicos/[id]/propostas` | F6 | A | – |
 | 24 | Editor da proposta (itens visíveis, validade, condições) | `/servicos/[id]/propostas/[q]` | F6 | C | – |
 | 25 | Proposta pública com aceite / pedir ajuste | `/p/[token]` | F6 | C | – |
+| 25a | Modelo da proposta da empresa (logotipo, cor, contato, termos) | `/mais/proposta` | F6 | A | – |
 | 26 | Hoje no campo (diário em 3 toques, + Aplicação, + Imprevisto, resumo do dia) | `/campo` | F7 | A (≥ 56 px) | **sim** |
 | 27 | Aplicações (cartões no celular, tabela no desktop, conferência de ha) | `/servicos/[id]/aplicacoes` | F7 | A | **sim** |
 | 28 | Importar CSV do drone (upload, prévia, mapeamento, desfazer) | `/servicos/[id]/importar` | F7 | A | – |

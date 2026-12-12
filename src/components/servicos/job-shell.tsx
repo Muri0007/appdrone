@@ -9,7 +9,13 @@ import { displayTitle } from "@/domain/jobs/title";
 import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { MoreActions, MoveProvider } from "./job-actions";
+import {
+  MoreActions,
+  MoveProvider,
+  PendingApprovalBanner,
+  PendingAcceptanceProvider,
+  type PendingAcceptance,
+} from "./job-actions";
 import { ResultBar, ResultPanel } from "./result-bar";
 import { StatusChip } from "./status-chip";
 import { StepStrip } from "./step-strip";
@@ -84,40 +90,57 @@ function Banners() {
 }
 
 /** Moldura do serviço aberto: cabeçalho, avisos, faixa de etapas, conteúdo e a conta (painel ou barra). */
-export function JobShell({ children }: { children: React.ReactNode }) {
+export function JobShell({
+  children,
+  pendingAcceptance = null,
+}: {
+  children: React.ReactNode;
+  /** Cliente aceitou a proposta e o serviço ainda não foi aprovado. */
+  pendingAcceptance?: PendingAcceptance | null;
+}) {
   const ws = useJobWorkspace();
   const t = useTranslations("jobs");
   // As grades de Cenários são largas: nessa tela o painel do lado sai (o preço segue no topo) e a página usa a largura toda.
-  const wide = usePathname().endsWith("/cenarios");
+  const pathname = usePathname();
+  const wide = pathname.endsWith("/cenarios");
+  // Propostas têm tela própria (editor com prévia): sem faixa de etapas nem painel da conta.
+  const slim = pathname.includes("/propostas");
   return (
-    <MoveProvider>
-      <div className={wide ? undefined : "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"}>
-        <div className="min-w-0">
-          <div className="mb-4 flex flex-col items-start gap-2">
-            <Link
-              href="/servicos"
-              className="-ml-2 inline-flex min-h-touch items-center gap-1 px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
-            >
-              <ArrowLeft className="size-4" aria-hidden />
-              {t("header.back")}
-            </Link>
-            <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="text-2xl md:text-3xl">
-                {displayTitle(ws.header.title || ws.job.title)}
-              </h1>
-              <StatusChip status={ws.job.status} />
-              <div className="ml-auto">
-                <MoreActions />
+    <PendingAcceptanceProvider value={pendingAcceptance}>
+      <MoveProvider>
+        <div
+          className={
+            wide || slim ? undefined : "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"
+          }
+        >
+          <div className="min-w-0">
+            <div className="mb-4 flex flex-col items-start gap-2">
+              <Link
+                href="/servicos"
+                className="-ml-2 inline-flex min-h-touch items-center gap-1 px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+              >
+                <ArrowLeft className="size-4" aria-hidden />
+                {t("header.back")}
+              </Link>
+              <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
+                <h1 className="text-2xl md:text-3xl">
+                  {displayTitle(ws.header.title || ws.job.title)}
+                </h1>
+                <StatusChip status={ws.job.status} />
+                <div className="ml-auto">
+                  <MoreActions />
+                </div>
               </div>
             </div>
+            <PendingApprovalBanner />
+            <Banners />
+            {slim ? null : <StepStrip />}
+            <div className="pt-6 pb-32 lg:pb-8">{children}</div>
           </div>
-          <Banners />
-          <StepStrip />
-          <div className="pt-6 pb-32 lg:pb-8">{children}</div>
+          {wide || slim ? null : <ResultPanel />}
+          {slim ? null : <ResultBar />}
         </div>
-        {wide ? null : <ResultPanel />}
-        <ResultBar />
-      </div>
-    </MoveProvider>
+      </MoveProvider>
+    </PendingAcceptanceProvider>
   );
 }

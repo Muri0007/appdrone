@@ -120,7 +120,11 @@ test.describe("titular (Ana)", () => {
     await page.getByRole("dialog").getByRole("button", { name: "Remover", exact: true }).click();
     await expect(page).toHaveURL(/\/mais\/equipamentos\/drones$/);
     await expect(page.getByText("Drone removido.")).toBeVisible();
-    await page.getByRole("button", { name: "Desfazer" }).click();
+    // Desfazer não mostra aviso próprio: espera a resposta do servidor antes de recarregar, senão o reload corta o pedido.
+    await Promise.all([
+      page.waitForResponse((r) => r.request().method() === "POST"),
+      page.getByRole("button", { name: "Desfazer" }).click(),
+    ]);
     await page.reload();
     await expect(droneRows(page)).toHaveCount(1);
   });

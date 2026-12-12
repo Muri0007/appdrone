@@ -24,5 +24,10 @@ export const AUDIT_ACTIONS = [
   "property.removed",
   "job.status_changed",
   "job.removed",
+  "quote.link_revoked",
+  "quote.accepted",
+  "quote.rejected",
+  "quote.draft_removed",
+  "quote_settings.updated",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

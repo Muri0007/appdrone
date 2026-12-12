@@ -24,6 +24,12 @@ const PUBLIC_ACTIONS: Record<string, Record<string, string>> = {
     signOutAction: "sair (sem sessão não faz nada)",
     googleSignInAction: "entrar com Google (oculto até existir credencial)",
   },
+  "public-quote.ts": {
+    acceptQuoteAction:
+      "cliente aceita a proposta pelo link (token conferido no banco, limite por IP e por link, só a chave secreta executa)",
+    requestQuoteAdjustAction:
+      "cliente pede ajuste pelo link (token conferido no banco, limite por IP e por link)",
+  },
 };
 
 const ROOT = join(__dirname, "..", "..", "..");

@@ -8,7 +8,7 @@ import { formatMoney, formatNumber, formatPercent } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { FieldWithHelp, NumberField } from "@/components/ui/field";
 import { CostDetail } from "./cost-detail";
-import { AdvanceButton } from "./job-actions";
+import { PrimaryAction } from "./job-actions";
 import { MissingNotice, StatusBadge } from "./result-body";
 import { useJobWorkspace } from "./job-workspace";
 
@@ -229,11 +229,16 @@ export function ResultForm() {
               <Link href={`/servicos/${ws.job.id}/cenarios`}>{t("scenariosLink")}</Link>
             </Button>
           </li>
+          <li>
+            <Button asChild variant="secondary">
+              <Link href={`/servicos/${ws.job.id}/propostas`}>{t("quotesLink")}</Link>
+            </Button>
+          </li>
         </ul>
       </nav>
 
       <div className="border-t-2 border-ink pt-6">
-        <AdvanceButton />
+        <PrimaryAction />
       </div>
     </div>
   );

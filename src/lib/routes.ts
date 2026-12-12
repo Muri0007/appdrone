@@ -10,6 +10,7 @@ const PUBLIC_PREFIXES = [
   ...AUTH_PAGES,
   "/auth", // rotas técnicas de confirmação e retorno do login
   "/convite",
+  "/p", // proposta pública do cliente (F6): quem abre o link não tem conta
   "/termos",
   "/privacidade",
   "/dev", // galeria de componentes: só existe em desenvolvimento (404 em produção)
