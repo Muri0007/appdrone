@@ -52,3 +52,13 @@ export function priceDrift(
   if (stored === null || current === null) return null;
   return Math.abs(stored - current) >= 0.005 ? { from: stored, to: current } : null;
 }
+
+/** Cópias do resultado que a lista e o topo mostram (gravadas pelo servidor em `jobs`). */
+export type JobCopiesView = {
+  areaHa: number | null;
+  pricePerHa: number | null;
+  adoptedPricePerHa: number | null;
+  totalCost: number | null;
+  priceStatus: "ok" | "below_target" | "loss" | null;
+  engineVersion: string | null;
+};

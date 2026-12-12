@@ -242,3 +242,22 @@ describe("resumo e aviso de preço", () => {
     expect(priceDrift(120, null)).toBeNull();
   });
 });
+
+import { jobErrorOf } from "./errors";
+
+describe("erros do banco → código da tela", () => {
+  it("usa a dica do banco quando existe", () => {
+    expect(jobErrorOf({ code: "23514", hint: "job_locked" })).toBe("locked");
+    expect(jobErrorOf({ code: "23514", hint: "job_closed" })).toBe("closed");
+    expect(jobErrorOf({ code: "42501", hint: "admin_required" })).toBe("adminRequired");
+    expect(jobErrorOf({ code: "23514", hint: "note_required" })).toBe("noteRequired");
+    expect(jobErrorOf({ code: "23514", hint: "client_required" })).toBe("clientRequired");
+    expect(jobErrorOf({ code: "23514", hint: "only_draft" })).toBe("onlyDraft");
+  });
+  it("sem dica, pelo código", () => {
+    expect(jobErrorOf({ code: "P0002" })).toBe("notFound");
+    expect(jobErrorOf({ code: "42501" })).toBe("notAllowed");
+    expect(jobErrorOf({ code: "23505" })).toBe("alreadyExists");
+    expect(jobErrorOf({ code: "xx" })).toBe("generic");
+  });
+});
