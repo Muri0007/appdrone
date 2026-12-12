@@ -6,6 +6,9 @@
 - T7.0: prova de conceito do modo sem internet: service worker (Serwist), manifest e casca própria do `/campo` sem dado
   pessoal no HTML; no build de produção a tela recarrega sem internet (`e2e/campo-offline.spec.ts`). Peso: `sw.js` 11 KB
   comprimido, 1,7 MB de arquivos guardados no aparelho; Dexie + hooks 33 KB comprimidos (entra na T7.2).
+- T7.1: migração `campo` (diário, aplicações, lotes e mapeamentos de importação, anexos, bucket privado e a função de envio
+  `apply_field_op`, que não duplica e devolve conflito); o primeiro lançamento põe o serviço aprovado em andamento;
+  `100-campo.test.sql`; o motor passa a exportar o resumo das aplicações (nenhum número muda).
 
 ### F6 – Proposta ao cliente (em andamento)
 - Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).

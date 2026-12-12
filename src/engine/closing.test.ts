@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { computeClosing } from "@/engine/closing";
+import { applicationsSummary, computeClosing } from "@/engine/closing";
 import { computeEquipmentCosts } from "@/engine/equipment";
 import { computePricing } from "@/engine/pricing";
 import { computeProductivity } from "@/engine/productivity";
@@ -195,5 +195,21 @@ describe("computeClosing: dados do app", () => {
     const { closing: c } = run({ applications: [application({ areaHa: 20 })] });
     expect(c.applications.sprayVolumeLByLine).toEqual([null]);
     expect(c.applications.averageSprayRateLHa).toBeNull();
+  });
+});
+
+describe("resumo das aplicações usado pelo modo campo (F7)", () => {
+  const apps = [application({ areaHa: 100, sprayVolumeLHa: 10, dosePerHa: 0.5 })];
+  it("é o mesmo do fechamento, sem precisar do resto do serviço", () => {
+    const summary = applicationsSummary(apps, 100);
+    // No fechamento sem diário, a área do diário é 0.
+    expect(applicationsSummary(apps, 0)).toEqual(run({ applications: apps }).closing.applications);
+    expect(summary.sprayVolumeL).toBe(1000);
+    expect(summary.productUsedByLine).toEqual([50]);
+  });
+  it("avisa só quando a diferença passa de 0,5 ha", () => {
+    expect(applicationsSummary(apps, 99.5).areaCheck).toBe("ok");
+    expect(applicationsSummary(apps, 99.4).areaCheck).toBe("mismatch");
+    expect(applicationsSummary(apps, 0).areaCheck).toBe("missing");
   });
 });

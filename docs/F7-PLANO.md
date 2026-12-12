@@ -26,6 +26,12 @@ nuvem. Ela só **grava e mostra** os dados do campo; quem usa esses dados para r
 | CSP já libera `worker-src 'self' blob:` e `manifest-src 'self'`; `Permissions-Policy` já libera a câmera | Nada a abrir |
 | Sessão de 30 dias | Quem fica dias sem sinal continua logado; ao voltar, a fila envia |
 
+## Ajustes feitos na execução
+- `field_sync_ops` guarda só as operações **aplicadas**. Conflito e recusa não mudam nada e são conferidos de novo se o
+  celular reenviar (assim um serviço reaberto volta a aceitar).
+- A função de envio roda como o usuário logado; por isso cada pessoa pode inserir as **próprias** linhas em `field_sync_ops`
+  (nunca mudar nem apagar).
+
 ## 1. Decisões técnicas (alternativas + recomendação)
 
 | # | Decisão | A | B | C | Recomendo |

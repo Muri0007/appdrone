@@ -211,7 +211,11 @@ const average = (values: (number | null)[]) => {
 };
 const positive = (v: number | null) => v !== null && v > 0;
 
-function applicationsSummary(apps: FieldApplication[], logAreaHa: number): ApplicationsSummary {
+/** Também usada pelo modo campo (F7) para totais, médias e conferência de hectares. */
+export function applicationsSummary(
+  apps: FieldApplication[],
+  logAreaHa: number,
+): ApplicationsSummary {
   const n = (v: number | null) => v ?? 0;
   const sprayVolumeLByLine = apps.map((a) =>
     n(a.sprayVolumeLHa) > 0 && n(a.areaHa) > 0 ? n(a.sprayVolumeLHa) * n(a.areaHa) : null,
