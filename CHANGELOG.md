@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Não lançado]
+- Visual: conteúdo, topo e telas de entrada centralizados no computador (pedido do dono).
 ### F7 – Modo campo (em andamento)
 - Plano aprovado (`docs/F7-PLANO.md`: 19 decisões, recomendações seguidas; sem CSV real do app do drone por enquanto).
 - T7.0: prova de conceito do modo sem internet: service worker (Serwist), manifest e casca própria do `/campo` sem dado

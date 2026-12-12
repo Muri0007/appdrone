@@ -45,9 +45,9 @@ export default async function Page() {
     loadLastJobData(membership.orgId),
   ]);
   return (
-    <>
+    <div className="mx-auto w-full max-w-lg">
       <PageHeader title={t("title")} />
       <NewJobForm registry={registry} fromLast={last !== null} />
-    </>
+    </div>
   );
 }

@@ -85,7 +85,7 @@ export default async function Page({ searchParams }: PageProps<"/servicos">) {
   return (
     <>
       <PageHeader title={t("title")}>{newButton}</PageHeader>
-      <div className="max-w-3xl">
+      <div>
         <JobFilters q={q} statuses={statuses} month={month} archived={archived} />
         <p className="mt-3 text-sm text-ink" role="status" aria-live="polite">
           {filtered ? tl("count", { count: list.items.length }) : null}

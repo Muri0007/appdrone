@@ -59,7 +59,7 @@ export default async function Page({
           </Button>
         </ClientFormDialog>
       </PageHeader>
-      <div className="max-w-3xl">
+      <div>
         <ClientSearch initial={query} />
         <p className="mt-3 text-sm text-ink" role="status" aria-live="polite">
           {query ? tc("count", { count: list.total }) : null}

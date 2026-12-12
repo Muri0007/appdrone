@@ -63,7 +63,7 @@ export function TopBar({ orgName }: { orgName: string }) {
   }, []);
   return (
     <header ref={ref} className="sticky top-0 z-30 border-b border-line bg-paper-2 px-4 md:px-8">
-      <div className="mx-auto flex max-w-[640px] items-start gap-3 py-2.5 lg:mx-0 lg:max-w-[880px] lg:items-center lg:py-3">
+      <div className="mx-auto flex max-w-[640px] items-start gap-3 py-2.5 lg:max-w-[880px] lg:items-center lg:py-3">
         <div className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-baseline lg:gap-6">
           <p className="truncate font-bold text-ink">{job ? job.name : orgName}</p>
           <div aria-live="polite" aria-atomic="true">

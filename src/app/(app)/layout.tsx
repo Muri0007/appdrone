@@ -57,7 +57,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
               tabIndex={-1}
               className="flex-1 px-4 pt-5 pb-28 outline-none md:px-8 lg:pb-12"
             >
-              <div className="mx-auto max-w-[640px] lg:mx-0 lg:max-w-[880px]">{children}</div>
+              <div className="mx-auto max-w-[640px] lg:max-w-[880px]">{children}</div>
             </main>
           </div>
         </div>

@@ -26,7 +26,7 @@ export default async function QuotesPage({ params }: PageProps<"/servicos/[id]/p
     listUnseenNotices(membership.orgId, 50),
   ]);
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <Link
         href={`/servicos/${id}/resultado`}
         className="-ml-2 inline-flex min-h-touch items-center self-start px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"

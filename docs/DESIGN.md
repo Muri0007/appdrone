@@ -81,6 +81,10 @@ resultado) com A4 sem corte. Relatório interno só para a empresa.
 **Painel (F9).** Números grandes com pouco ruído; gráficos de barras e linhas simples com as cores do papel de cada dado.
 **Login e cadastro (F2), planos (F10).** Formulários curtos, um passo por tela no celular, erros que dizem o que fazer.
 
+**Centralização (pedido do dono em 12/12/2026).** A coluna de conteúdo (até 880 px), o topo e as telas de entrada ficam
+centralizados no espaço ao lado da barra lateral; o texto dentro da coluna continua alinhado à esquerda. Substitui o
+"alinhado à esquerda" do F2-PLANO §5.3.
+
 ## 8. Página de venda (nova fase F13)
 - **Primeira dobra:** uma **calculadora real e simples** (hectares, diesel, diária) que devolve o preço por hectare ao vivo,
   sobre um talhão em SVG com faixas de voo desenhadas **uma vez** ao carregar. É o momento memorável; o resto fica quieto.

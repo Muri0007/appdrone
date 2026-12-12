@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default async function Loading() {
   const t = await getTranslations("ui");
   return (
-    <div role="status" aria-live="polite" className="flex max-w-3xl flex-col gap-3">
+    <div role="status" aria-live="polite" className="flex flex-col gap-3">
       <span className="sr-only">{t("loading")}</span>
       <Skeleton className="h-11 w-48" />
       <Skeleton className="h-11 w-full" />
