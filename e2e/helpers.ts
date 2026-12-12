@@ -280,3 +280,33 @@ export async function updateSettings(orgId: string, patch: object): Promise<void
   });
   if (!res.ok) throw new Error(`Mudar parâmetros falhou: ${res.status} ${await res.text()}`);
 }
+
+/** Dá um cliente e uma propriedade ao serviço (para poder marcar como orçado sem passar pela tela de cadastro). */
+export async function giveJobClient(orgId: string, jobId: string): Promise<void> {
+  const created = await adminRest("clients?select=id", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ organization_id: orgId, name: "João da Silva", city: "Sorriso" }),
+  });
+  if (!created.ok)
+    throw new Error(`Criar cliente falhou: ${created.status} ${await created.text()}`);
+  const [client] = (await created.json()) as { id: string }[];
+  const prop = await adminRest("properties?select=id", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({
+      organization_id: orgId,
+      client_id: client.id,
+      name: "Fazenda Boa Vista",
+      city: "Sorriso",
+    }),
+  });
+  if (!prop.ok) throw new Error(`Criar propriedade falhou: ${prop.status} ${await prop.text()}`);
+  const [property] = (await prop.json()) as { id: string }[];
+  const res = await adminRest(`jobs?id=eq.${jobId}&organization_id=eq.${orgId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ client_id: client.id, property_id: property.id }),
+  });
+  if (!res.ok)
+    throw new Error(`Ligar cliente ao serviço falhou: ${res.status} ${await res.text()}`);
+}

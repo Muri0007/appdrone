@@ -55,3 +55,14 @@ export const purchasesForEngine = (rows: PurchaseRecord[]): JobPurchase[] =>
       void _u;
       return p;
     });
+
+/** Imprevisto do serviço (gasto que não estava previsto). */
+export type JobExtra = {
+  id: string;
+  occurredOn: string;
+  description: string;
+  category: string | null;
+  stage: "before" | "during" | "after";
+  amount: number;
+  note: string;
+};

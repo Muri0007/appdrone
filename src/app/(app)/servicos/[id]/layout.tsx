@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { JobShell } from "@/components/servicos/job-shell";
 import { JobWorkspace } from "@/components/servicos/job-workspace";
+import { parseScenarioDoc } from "@/domain/jobs/scenarios";
 import { roleAtLeast } from "@/domain/roles";
 import { requireMember } from "@/server/auth/organization";
 import { loadClientsWithProperties } from "@/server/jobs/registry";
@@ -57,6 +58,7 @@ export default async function JobLayout({ children, params }: LayoutProps<"/serv
       storedPricePerHa={job.copies.pricePerHa}
       dronesRemoved={picked.some((x) => !knownIds.has(x))}
       registry={registry}
+      scenarios={parseScenarioDoc(job.scenarios)}
     >
       <JobShell>{children}</JobShell>
     </JobWorkspace>

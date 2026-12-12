@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import * as React from "react";
 import {
   fieldIssues,
@@ -14,7 +13,8 @@ import { autoTitle } from "@/domain/jobs/title";
 import { canEditInputs, isFrozen, type JobRole, type JobStatus } from "@/domain/jobs/status";
 import { summaryOf, type JobSummary, type StageKey } from "@/domain/jobs/summary";
 import type { CompanySettings, Equipment } from "@/engine";
-import { saveJobAction, savePurchasesAction } from "@/server/actions/jobs";
+import type { ScenarioDoc } from "@/domain/jobs/scenarios";
+import { saveJobAction, savePurchasesAction, saveScenariosAction } from "@/server/actions/jobs";
 import { useShellStatus, type SaveState } from "@/components/shell/shell-status";
 
 export type WorkspaceJob = {
@@ -60,6 +60,8 @@ export type WorkspaceProps = {
   /** Havia drone no serviço que saiu dos cadastros. */
   dronesRemoved: boolean;
   registry: Registry;
+  /** Cenários guardados no serviço (cenário personalizado e os com nome). */
+  scenarios: ScenarioDoc;
   children: React.ReactNode;
 };
 
@@ -111,7 +113,13 @@ type Workspace = {
   drift: { from: number; to: number } | null;
   /** Aceita o preço novo: grava de novo para o serviço guardar a conta de hoje. */
   acceptDrift: () => void;
+  /** Cenários guardados no serviço. */
+  scenarios: ScenarioDoc;
+  /** Guarda os cenários (espera o salvamento das entradas, confere a versão). */
+  saveScenarios: (doc: ScenarioDoc) => Promise<"saved" | "conflict" | "error">;
   flush: () => Promise<void>;
+  /** Espera o salvamento terminar (usado antes de mudar a situação). `false` = não deu certo. */
+  settle: () => Promise<boolean>;
 };
 
 const Ctx = React.createContext<Workspace | null>(null);
@@ -138,7 +146,6 @@ const sameHeader = (a: JobHeader, b: JobHeader) => JSON.stringify(a) === JSON.st
 
 export function JobWorkspace(props: WorkspaceProps) {
   const { job, settings, equipment, role } = props;
-  const t = useTranslations("jobs");
   const shell = useShellStatus();
   const setShellSave = shell.setSave;
   const setShellJob = shell.setJob;
@@ -152,6 +159,7 @@ export function JobWorkspace(props: WorkspaceProps) {
   const [storedPrice, setStoredPrice] = React.useState(props.storedPricePerHa);
   const [registry, setRegistry] = React.useState(props.registry);
   const [recovery, setRecovery] = React.useState<Workspace["recovery"]>(null);
+  const [scenarios, setScenarios] = React.useState(props.scenarios);
 
   const editable = canEditInputs(job.status) && !locked;
   const headerEditable = !isFrozen(job.status) && !locked;
@@ -327,6 +335,43 @@ export function JobWorkspace(props: WorkspaceProps) {
     saveRef.current = flush;
   }, [flush]);
 
+  const settle = React.useCallback(async () => {
+    for (let i = 0; i < 40; i++) {
+      await flush();
+      const pending = dirty.current.draft || dirty.current.header || dirty.current.purchases;
+      if (stopped.current) return false;
+      if (!inFlight.current && !pending) return true;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return false;
+  }, [flush]);
+
+  const saveScenarios = React.useCallback(
+    async (doc: ScenarioDoc): Promise<"saved" | "conflict" | "error"> => {
+      if (!(await settle())) return "error";
+      try {
+        const res = await saveScenariosAction({
+          id: job.id,
+          expectedUpdatedAt: token.current,
+          doc,
+        });
+        if (res.status === "success") {
+          token.current = res.inputsUpdatedAt;
+          setScenarios(doc);
+          return "saved";
+        }
+        if (res.error === "conflict") {
+          setConflict(true);
+          return "conflict";
+        }
+        return "error";
+      } catch {
+        return "error";
+      }
+    },
+    [job.id, settle],
+  );
+
   const touch = React.useCallback(
     (what: "draft" | "header" | "purchases") => {
       dirty.current[what] = true;
@@ -470,9 +515,10 @@ export function JobWorkspace(props: WorkspaceProps) {
   }, []);
 
   // ── cálculo ao vivo ──
+  // Linha sem nome ainda não conta (e não é salva): a conta ao vivo é a mesma que o servidor vai refazer.
   const purchasesEngine = React.useMemo(
-    () => purchasesForEngine(props.purchases),
-    [props.purchases],
+    () => purchasesForEngine(purchases.filter((p) => p.name.trim() !== "")),
+    [purchases],
   );
   const calc = React.useMemo(
     () => calculateJob({ draft, purchases: purchasesEngine, settings, equipment }),
@@ -553,8 +599,10 @@ export function JobWorkspace(props: WorkspaceProps) {
       touch("draft");
       void flush();
     },
+    scenarios,
+    saveScenarios,
     flush,
+    settle,
   };
-  void t;
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;
 }

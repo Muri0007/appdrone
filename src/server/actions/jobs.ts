@@ -9,6 +9,7 @@ import { newJobDraft } from "@/domain/jobs/defaults";
 import { normalizeDraft } from "@/domain/jobs/draft";
 import { jobErrorOf, type JobErrorCode } from "@/domain/jobs/errors";
 import { purchasesForEngine } from "@/domain/jobs/rows";
+import { scenarioDocSchema } from "@/domain/jobs/scenarios";
 import { buildSnapshot } from "@/domain/jobs/snapshot";
 import { canTransition, isJobStatus, JOB_STATUSES, transitionOf } from "@/domain/jobs/status";
 import type { JobCopiesView } from "@/domain/jobs/summary";
@@ -220,6 +221,40 @@ export async function saveJobAction(input: unknown): Promise<SaveJobResult> {
     },
     missing: calc.ok ? 0 : calc.missing.length,
   };
+}
+
+// ───────────────────────── Cenários ─────────────────────────
+const scenariosInput = z.object({
+  id: z.uuid(),
+  expectedUpdatedAt: z.string().min(1).max(100),
+  doc: scenarioDocSchema,
+});
+export type SaveScenariosResult = { status: "success"; inputsUpdatedAt: string } | Fail;
+
+/** Guarda o cenário personalizado e os cenários com nome. Vale em qualquer situação, até fechar o serviço. */
+export async function saveScenariosAction(input: unknown): Promise<SaveScenariosResult> {
+  const { membership } = await requireMember();
+  const request = scenariosInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  const { id, expectedUpdatedAt, doc } = request.data;
+  const db = await createClient();
+  const { data, error } = await db
+    .from("job_inputs")
+    .update({ scenarios: doc as unknown as NonNullable<Json> })
+    .eq("job_id", id)
+    .eq("organization_id", membership.orgId)
+    .eq("updated_at", expectedUpdatedAt)
+    .select("updated_at");
+  if (error) return fail(jobErrorOf(error));
+  if (!data?.length) {
+    const { data: now } = await db
+      .from("job_inputs")
+      .select("updated_at")
+      .eq("job_id", id)
+      .maybeSingle();
+    return fail("conflict", { currentUpdatedAt: now?.updated_at ?? null });
+  }
+  return { status: "success", inputsUpdatedAt: data[0].updated_at };
 }
 
 // ───────────────────────── Compras ─────────────────────────

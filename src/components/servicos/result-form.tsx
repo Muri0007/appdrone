@@ -1,11 +1,14 @@
 "use client";
 
 import { cn } from "cn";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { pricePartsOf, type PricePartKey } from "@/domain/jobs/summary";
 import { formatMoney, formatNumber, formatPercent } from "@/lib/format";
+import { Button } from "@/components/ui/button";
 import { FieldWithHelp, NumberField } from "@/components/ui/field";
 import { CostDetail } from "./cost-detail";
+import { AdvanceButton } from "./job-actions";
 import { MissingNotice, StatusBadge } from "./result-body";
 import { useJobWorkspace } from "./job-workspace";
 
@@ -212,6 +215,26 @@ export function ResultForm() {
       </section>
 
       <CostDetail />
+
+      <nav aria-label={t("explore")} className="border-t border-line pt-6">
+        <h2 className="mb-2 text-xl">{t("explore")}</h2>
+        <ul className="flex flex-wrap gap-3">
+          <li>
+            <Button asChild variant="secondary">
+              <Link href={`/servicos/${ws.job.id}/imprevistos`}>{t("extrasLink")}</Link>
+            </Button>
+          </li>
+          <li>
+            <Button asChild variant="secondary">
+              <Link href={`/servicos/${ws.job.id}/cenarios`}>{t("scenariosLink")}</Link>
+            </Button>
+          </li>
+        </ul>
+      </nav>
+
+      <div className="border-t-2 border-ink pt-6">
+        <AdvanceButton />
+      </div>
     </div>
   );
 }

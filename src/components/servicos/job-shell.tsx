@@ -8,6 +8,7 @@ import * as React from "react";
 import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { MoreActions, MoveProvider } from "./job-actions";
 import { ResultBar, ResultPanel } from "./result-bar";
 import { StatusChip } from "./status-chip";
 import { StepStrip } from "./step-strip";
@@ -86,29 +87,34 @@ export function JobShell({ children }: { children: React.ReactNode }) {
   const ws = useJobWorkspace();
   const t = useTranslations("jobs");
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
-      <div className="min-w-0">
-        <div className="mb-4 flex flex-col items-start gap-2">
-          <Link
-            href="/servicos"
-            className="-ml-2 inline-flex min-h-touch items-center gap-1 px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            {t("header.back")}
-          </Link>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-2xl md:text-3xl">{ws.header.title || ws.job.title}</h1>
-            <StatusChip status={ws.job.status} />
+    <MoveProvider>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
+        <div className="min-w-0">
+          <div className="mb-4 flex flex-col items-start gap-2">
+            <Link
+              href="/servicos"
+              className="-ml-2 inline-flex min-h-touch items-center gap-1 px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              {t("header.back")}
+            </Link>
+            <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="text-2xl md:text-3xl">{ws.header.title || ws.job.title}</h1>
+              <StatusChip status={ws.job.status} />
+              <div className="ml-auto">
+                <MoreActions />
+              </div>
+            </div>
           </div>
+          <Banners />
+          <div className="mt-3">
+            <StepStrip />
+          </div>
+          <div className="pt-6 pb-32 lg:pb-8">{children}</div>
         </div>
-        <Banners />
-        <div className="mt-3">
-          <StepStrip />
-        </div>
-        <div className="pt-6 pb-32 lg:pb-8">{children}</div>
+        <ResultPanel />
+        <ResultBar />
       </div>
-      <ResultPanel />
-      <ResultBar />
-    </div>
+    </MoveProvider>
   );
 }
