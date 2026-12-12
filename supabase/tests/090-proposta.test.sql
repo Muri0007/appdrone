@@ -170,8 +170,8 @@ select tests.login_as('22222222-2222-2222-2222-222222222222');
 select throws_ok($$ select tests.emit((select id from public.quotes where job_id = tests.job('S1')), 94) $$, 'P0002', null,
   'B não emite proposta de A (nem enxerga o rascunho)');
 reset role;
-select is((select count(*)::int from public.quotes where status <> 'draft'), 0, 'nenhuma tentativa com erro emitiu proposta');
-select is((select count(*)::int from private.quote_counters), 0, 'nenhuma tentativa com erro gastou número');
+select is((select count(*)::int from public.quotes where status <> 'draft' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 0, 'nenhuma tentativa com erro emitiu proposta');
+select is((select count(*)::int from private.quote_counters where org_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 0, 'nenhuma tentativa com erro gastou número');
 select is((select status from public.jobs where title = 'S1'), 'draft', 'a falha não orçou o serviço');
 
 -- Emissões que dão certo.
@@ -397,12 +397,12 @@ reset role;
 select throws_ok($$ update public.quote_events set message = 'x' where kind = 'issued' $$, '23514', 'o histórico não muda',
   'nem o dono do banco muda o histórico');
 
-select is((select count(*)::int from public.audit_log where action = 'document.issued'), 6, 'auditoria: 6 emissões (S1 x3, S2 x2, B x1)');
-select is((select count(*)::int from public.audit_log where action = 'quote.accepted'), 1, 'auditoria: 1 aceite');
-select is((select count(*)::int from public.audit_log where action = 'quote.link_revoked'), 1, 'auditoria: 1 link revogado');
-select is((select count(*)::int from public.audit_log where action = 'quote.rejected'), 1, 'auditoria: 1 recusa');
-select is((select count(*)::int from public.audit_log where action = 'quote.draft_removed'), 1, 'auditoria: 1 rascunho excluído');
-select is((select count(*)::int from public.audit_log where action = 'quote_settings.updated'), 2, 'auditoria: modelo da empresa gravado 2 vezes');
+select is((select count(*)::int from public.audit_log where action = 'document.issued' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 6, 'auditoria: 6 emissões (S1 x3, S2 x2, B x1)');
+select is((select count(*)::int from public.audit_log where action = 'quote.accepted' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 1, 'auditoria: 1 aceite');
+select is((select count(*)::int from public.audit_log where action = 'quote.link_revoked' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 1, 'auditoria: 1 link revogado');
+select is((select count(*)::int from public.audit_log where action = 'quote.rejected' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 1, 'auditoria: 1 recusa');
+select is((select count(*)::int from public.audit_log where action = 'quote.draft_removed' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 1, 'auditoria: 1 rascunho excluído');
+select is((select count(*)::int from public.audit_log where action = 'quote_settings.updated' and organization_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 2, 'auditoria: modelo da empresa gravado 2 vezes');
 
 -- ───────── Excluir a empresa (ou a conta) leva tudo junto, inclusive o comprovante de aceite ─────────
 reset role;
