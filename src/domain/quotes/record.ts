@@ -24,3 +24,32 @@ export type QuoteRecord = {
   /** Quem aceitou, quando o cliente aceitou pelo link. */
   acceptance: { name: string; at: string } | null;
 };
+
+import type { QuoteEventKind } from "./status";
+
+/** Uma linha do histórico da proposta (emitida, aberta, pediu ajuste, aceita…). */
+export type QuoteEventRecord = {
+  id: string;
+  kind: QuoteEventKind;
+  at: string;
+  actorName: string | null;
+  message: string | null;
+  /** Ainda não vista por ninguém da empresa (só importa para aceite e pedido de ajuste). */
+  unseen: boolean;
+};
+
+/** Novidade de proposta que o dono ainda não viu (Início e lista de propostas). */
+export type QuoteNotice = {
+  eventId: string;
+  kind: "accepted" | "adjust_requested";
+  at: string;
+  actorName: string | null;
+  message: string | null;
+  quoteId: string;
+  jobId: string;
+  number: number;
+  version: number;
+};
+
+/** Contato do cliente do serviço, para preencher o WhatsApp e o e-mail. */
+export type ClientContact = { name: string; phone: string | null; email: string | null };

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { QuoteList } from "@/components/quotes/quote-list";
 import { requireMember } from "@/server/auth/organization";
 import { loadJob } from "@/server/jobs/jobs";
-import { listJobQuotes } from "@/server/quotes/quotes";
+import { listJobQuotes, listUnseenNotices } from "@/server/quotes/quotes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("quotes.list");
@@ -21,7 +21,10 @@ export default async function QuotesPage({ params }: PageProps<"/servicos/[id]/p
   const { membership } = await requireMember();
   const job = await loadJob(membership.orgId, id);
   if (!job) notFound();
-  const quotes = await listJobQuotes(membership.orgId, id);
+  const [quotes, notices] = await Promise.all([
+    listJobQuotes(membership.orgId, id),
+    listUnseenNotices(membership.orgId, 50),
+  ]);
   return (
     <div className="flex max-w-3xl flex-col gap-6">
       <Link
@@ -30,7 +33,12 @@ export default async function QuotesPage({ params }: PageProps<"/servicos/[id]/p
       >
         {t("back")}
       </Link>
-      <QuoteList jobId={id} jobStatus={job.status} quotes={quotes} />
+      <QuoteList
+        jobId={id}
+        jobStatus={job.status}
+        quotes={quotes}
+        notices={notices.filter((n) => n.jobId === id)}
+      />
     </div>
   );
 }

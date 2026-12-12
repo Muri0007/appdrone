@@ -7,6 +7,8 @@ import { formatQuoteNumber } from "@/domain/quotes/share";
 import { canStartNewVersion, displayStatus, jobAcceptsQuote } from "@/domain/quotes/status";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { List } from "@/components/ui/list";
+import { Badge } from "@/components/ui/badge";
+import type { QuoteNotice } from "@/domain/quotes/record";
 import { QuoteStatusBadge } from "./quote-status";
 import { StartQuoteButton } from "./start-quote-button";
 
@@ -15,10 +17,13 @@ export function QuoteList({
   jobId,
   jobStatus,
   quotes,
+  notices = [],
 }: {
   jobId: string;
   jobStatus: JobStatus;
   quotes: QuoteRecord[];
+  /** Aceites e pedidos de ajuste ainda não vistos (marca a linha da proposta). */
+  notices?: QuoteNotice[];
 }) {
   const t = useTranslations("quotes.list");
   const ts = useTranslations("jobs.status");
@@ -106,6 +111,13 @@ export function QuoteList({
                         : t("draftTitle")}
                     </span>
                     {when ? <span className="text-sm text-ink">{when}</span> : null}
+                    {notices
+                      .filter((n) => n.quoteId === q.id)
+                      .map((n) => (
+                        <Badge key={n.eventId} role="confirm" className="self-start">
+                          {t(n.kind === "accepted" ? "newAccepted" : "newAdjust")}
+                        </Badge>
+                      ))}
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-1 text-right">
                     {total !== undefined ? (

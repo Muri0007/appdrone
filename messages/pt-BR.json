@@ -2379,7 +2379,15 @@
       "incomplete": "Faltam campos obrigatórios do serviço.",
       "invalidOptions": "Confira a validade e os textos da proposta.",
       "logoCopy": "Não foi possível copiar o logotipo. Tente de novo ou troque o logotipo em Modelo da proposta.",
-      "rateLimited": "Muitas tentativas. Espere alguns minutos."
+      "rateLimited": "Muitas tentativas. Espere alguns minutos.",
+      "emailOff": "O envio real de e-mail está desligado até você liberar. Copie o link ou use o WhatsApp.",
+      "emailInvalid": "Escreva um e-mail válido.",
+      "emailFailed": "Não foi possível enviar o e-mail. Copie o link ou use o WhatsApp.",
+      "alreadyRevoked": "O link já estava desativado.",
+      "superseded": "Esta versão foi substituída. Envie a versão mais nova.",
+      "tooOld": "A proposta venceu há muito tempo. Faça uma nova versão.",
+      "reasonRequired": "Conte o motivo (pelo menos 3 letras).",
+      "invalidTransition": "Esta proposta não pode mais ser marcada como recusada."
     },
     "view": {
       "cnpj": "CNPJ {value}",
@@ -2429,7 +2437,9 @@
       "supersededOn": "Substituída em {date}",
       "draftNote": "Ainda não emitida: o número sai ao emitir.",
       "locked": "Este serviço está {status}: não aceita proposta nova.",
-      "errors": "Não foi possível abrir a proposta."
+      "errors": "Não foi possível abrir a proposta.",
+      "newAccepted": "Aceite novo",
+      "newAdjust": "Pedido de ajuste novo"
     },
     "editor": {
       "title": "Proposta nova",
@@ -2516,6 +2526,77 @@
       "frozen": "Esta proposta já foi emitida e não muda mais. O preço e os textos ficam como estavam no dia da emissão, mesmo que você mude Parâmetros ou equipamentos depois.",
       "downloadPdf": "Baixar PDF",
       "downloadPdfHelp": "Abre o PDF em A4 da proposta, pronto para imprimir ou enviar."
+    },
+    "share": {
+      "title": "Enviar ao cliente",
+      "intro": "O cliente abre o link no celular, sem criar conta, e aceita ou pede ajuste.",
+      "linkLabel": "Link da proposta",
+      "copy": "Copiar link",
+      "copied": "Link copiado.",
+      "copyFailed": "Não consegui copiar. Selecione o link e copie à mão.",
+      "whatsapp": "Enviar pelo WhatsApp",
+      "whatsappHelp": "Abre o seu WhatsApp com a mensagem pronta. Quem toca em enviar é você.",
+      "email": "Enviar por e-mail",
+      "emailTo": "E-mail do cliente",
+      "emailNote": "Recado (opcional)",
+      "emailSend": "Enviar e-mail",
+      "emailSending": "Enviando…",
+      "emailSent": "E-mail de teste enviado. Ele só aparece no Mailpit, nenhum cliente recebe.",
+      "emailOffNote": "O envio real de e-mail fica desligado até você liberar. Nesta tela o e-mail só cai na caixa de teste.",
+      "emailLocalNote": "Ambiente de teste: o e-mail cai no Mailpit, nenhum cliente recebe.",
+      "revoke": "Desativar link",
+      "revokeTitle": "Desativar o link?",
+      "revokeBody": "Quem abrir o link verá que ele foi desativado. A proposta continua guardada aqui e você pode gerar um link novo.",
+      "revokeConfirm": "Desativar link",
+      "revoked": "Link desativado.",
+      "renew": "Gerar link novo",
+      "renewed": "Link novo gerado. O anterior deixou de funcionar.",
+      "noLink": "Não há link ativo. Gere um link novo para enviar ao cliente.",
+      "supersededNote": "Esta versão foi substituída. O link dela avisa o cliente para pedir o link novo; envie a versão mais nova.",
+      "cancel": "Cancelar"
+    },
+    "reject": {
+      "action": "Marcar como recusada",
+      "title": "Marcar como recusada",
+      "body": "Use quando o cliente disse não. Fica registrado com o motivo e a proposta deixa de aceitar resposta.",
+      "reason": "Motivo",
+      "reasonHelp": "Pelo menos 3 letras. Só a sua equipe vê.",
+      "confirm": "Marcar como recusada",
+      "done": "Proposta marcada como recusada."
+    },
+    "history": {
+      "title": "O que aconteceu",
+      "empty": "Nada ainda.",
+      "new": "Novo",
+      "by": "por {name}",
+      "events": {
+        "issued": "Proposta emitida",
+        "viewed": "O cliente abriu a proposta",
+        "adjust_requested": "{name} pediu ajuste",
+        "accepted": "{name} aceitou a proposta",
+        "rejected": "Marcada como recusada",
+        "revoked": "Link desativado",
+        "link_renewed": "Link novo gerado",
+        "superseded": "Substituída por uma versão mais nova"
+      }
+    },
+    "notices": {
+      "title": "Novidades das propostas",
+      "accepted": "{name} aceitou a proposta {number}",
+      "adjust": "{name} pediu ajuste na proposta {number}",
+      "open": "Abrir proposta"
+    },
+    "pending": {
+      "accepted": "{name} aceitou a proposta {number} em {date}. Falta você aprovar o serviço.",
+      "see": "Ver proposta"
+    },
+    "mail": {
+      "clientSubject": "Proposta {number} da {company}",
+      "clientBody": "Olá, {client}!\n\nSegue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}.\n\nAbra pelo link: {url}",
+      "ownerAcceptedSubject": "{name} aceitou a proposta {number}",
+      "ownerAcceptedBody": "{name} aceitou a proposta {number} ({total}) em {date}.\n\nAbra a proposta: {url}",
+      "ownerAdjustSubject": "{name} pediu ajuste na proposta {number}",
+      "ownerAdjustBody": "{name} escreveu:\n\n{message}\n\nResponda emitindo uma versão nova: {url}"
     }
   },
   "publicQuote": {

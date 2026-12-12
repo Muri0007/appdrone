@@ -30,6 +30,7 @@ export const RATE_LIMITS = {
   "account-delete": [{ scope: "user", limit: 5, windowSeconds: 60 * 60 }],
   // Página pública da proposta (F6): quem erra o endereço muitas vezes, quem tenta aceitar/pedir ajuste em excesso.
   "quote-miss": [{ scope: "ip", limit: 60, windowSeconds: 10 * 60 }],
+  "quote-email": [{ scope: "user", limit: 20, windowSeconds: 60 * 60 }],
   "quote-file": [{ scope: "ip", limit: 40, windowSeconds: 10 * 60 }],
   "quote-accept": [
     { scope: "ip", limit: 15, windowSeconds: 60 * 60 },

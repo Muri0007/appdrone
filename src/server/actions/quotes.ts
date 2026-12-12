@@ -16,13 +16,23 @@ import {
   quoteOptionsSchema,
   type QuoteOptions,
 } from "@/domain/quotes/options";
-import { canStartNewVersion, displayStatus, jobAcceptsQuote } from "@/domain/quotes/status";
+import {
+  canMarkRejected,
+  canRenewLink,
+  canStartNewVersion,
+  displayStatus,
+  jobAcceptsQuote,
+  NOTICE_EVENTS,
+} from "@/domain/quotes/status";
 import { todayBR } from "@/domain/quotes/dates";
 import { requireMember } from "@/server/auth/organization";
 import type { Json } from "@/server/db/types";
 import { planEmission, documentFor } from "@/server/quotes/emission";
-import { linkCredentials } from "@/server/quotes/token";
-import { loadQuote } from "@/server/quotes/quotes";
+import { sendClientQuoteMail } from "@/server/quotes/mail";
+import { linkCredentials, publicQuoteUrl } from "@/server/quotes/token";
+import { mailDriver } from "@/server/mail";
+import { checkRateLimit } from "@/server/security/rate-limit";
+import { activeLinkId, loadQuote } from "@/server/quotes/quotes";
 import { loadQuoteSettings } from "@/server/quotes/settings";
 import { createAdminClient } from "@/server/supabase/admin";
 import { createClient } from "@/server/supabase/server";
@@ -329,4 +339,138 @@ export async function removeQuoteDraftAction(input: unknown): Promise<SimpleQuot
   if (!data?.length) return fail("alreadyIssued");
   revalidate(data[0].job_id);
   return { status: "success" };
+}
+
+// ───────────────────────── Compartilhar e acompanhar (T6.7) ─────────────────────────
+
+const rejectInput = z.object({ id: z.uuid(), reason: z.string().max(500) });
+const emailInput = z.object({
+  id: z.uuid(),
+  to: z.string().trim().max(200),
+  note: z.string().trim().max(500).optional(),
+});
+
+/** Serviço e situação da proposta, só se for da empresa de quem chama (a RLS também confere). */
+async function quoteJob(orgId: string, quoteId: string) {
+  const db = await createClient();
+  const { data } = await db
+    .from("quotes")
+    .select("job_id")
+    .eq("id", quoteId)
+    .eq("organization_id", orgId)
+    .is("deleted_at", null)
+    .maybeSingle();
+  return data?.job_id ?? null;
+}
+
+/** Desativa o link: quem abrir vê "Link desativado". A proposta continua guardada. */
+export async function revokeQuoteLinkAction(input: unknown): Promise<SimpleQuoteResult> {
+  const { membership } = await requireMember();
+  const request = idInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  const jobId = await quoteJob(membership.orgId, request.data.id);
+  if (!jobId) return fail("notFound");
+  const db = await createClient();
+  const { error } = await db.rpc("revoke_quote_link", { p_quote: request.data.id });
+  if (error) return fail(quoteErrorOf(error));
+  revalidate(jobId);
+  return { status: "success" };
+}
+
+/** Gera um link novo (o anterior, se ainda valia, é desativado). O token sai do id do link e da chave do servidor. */
+export async function renewQuoteLinkAction(input: unknown): Promise<SimpleQuoteResult> {
+  const { membership } = await requireMember();
+  const request = idInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  const jobId = await quoteJob(membership.orgId, request.data.id);
+  if (!jobId) return fail("notFound");
+  const linkId = randomUUID();
+  const db = await createClient();
+  const { error } = await db.rpc("renew_quote_link", {
+    p_quote: request.data.id,
+    p_link_id: linkId,
+    p_token_hash: linkCredentials(linkId).hash,
+  });
+  if (error) return fail(quoteErrorOf(error));
+  revalidate(jobId);
+  return { status: "success" };
+}
+
+/** O dono marca que o cliente recusou (o cliente só tem "Aceitar" e "Pedir ajuste"). Exige o motivo. */
+export async function markQuoteRejectedAction(input: unknown): Promise<SimpleQuoteResult> {
+  const { membership } = await requireMember();
+  const request = rejectInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  if (request.data.reason.trim().length < 3) return fail("reasonRequired");
+  const jobId = await quoteJob(membership.orgId, request.data.id);
+  if (!jobId) return fail("notFound");
+  const quote = await loadQuote(membership.orgId, jobId, request.data.id);
+  if (!quote) return fail("notFound");
+  if (!canMarkRejected(displayStatus(quote.status, quote.validUntil, todayBR()))) {
+    return fail("invalidTransition");
+  }
+  const db = await createClient();
+  const { error } = await db.rpc("mark_quote_rejected", {
+    p_quote: request.data.id,
+    p_reason: request.data.reason.trim(),
+  });
+  if (error) return fail(quoteErrorOf(error));
+  revalidate(jobId);
+  return { status: "success" };
+}
+
+/** Marca como vistos os avisos (aceite e pedido de ajuste) desta proposta: some do Início e da lista. */
+export async function markQuoteEventsSeenAction(input: unknown): Promise<SimpleQuoteResult> {
+  const { membership } = await requireMember();
+  const request = idInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  const db = await createClient();
+  const { error } = await db
+    .from("quote_events")
+    .update({ seen_at: new Date().toISOString() })
+    .eq("organization_id", membership.orgId)
+    .eq("quote_id", request.data.id)
+    .in("kind", [...NOTICE_EVENTS])
+    .is("seen_at", null);
+  if (error) return fail("generic");
+  revalidatePath("/inicio");
+  return { status: "success" };
+}
+
+export type SendEmailResult = { status: "success"; driver: "local" } | Fail;
+
+/**
+ * Manda o link por e-mail. O envio real está DESLIGADO (só com a liberação do dono do produto): com o motor desligado
+ * a ação recusa antes de fazer qualquer coisa; no ambiente local o e-mail cai no Mailpit, não chega a ninguém.
+ */
+export async function sendQuoteEmailAction(input: unknown): Promise<SendEmailResult> {
+  const { membership, user } = await requireMember();
+  const request = emailInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  if (!z.email().safeParse(request.data.to).success) return fail("emailInvalid");
+  if (mailDriver() === "off") return fail("emailOff");
+  if (!(await checkRateLimit("quote-email", { user: user.id }))) return fail("rateLimited");
+
+  const jobId = await quoteJob(membership.orgId, request.data.id);
+  if (!jobId) return fail("notFound");
+  const [quote, linkId] = await Promise.all([
+    loadQuote(membership.orgId, jobId, request.data.id),
+    activeLinkId(membership.orgId, request.data.id),
+  ]);
+  if (!quote?.document || quote.number === null || !quote.validUntil) return fail("notFound");
+  if (!canRenewLink(displayStatus(quote.status, quote.validUntil, todayBR())) || !linkId) {
+    return fail("superseded");
+  }
+  const sent = await sendClientQuoteMail({
+    to: request.data.to,
+    clientName: quote.document.client.name,
+    company: quote.document.company.name,
+    number: quote.number,
+    total: quote.document.total.amount,
+    validUntil: quote.validUntil,
+    url: publicQuoteUrl(linkCredentials(linkId).token),
+    note: request.data.note || null,
+  });
+  if (!sent.sent) return fail("emailFailed");
+  return { status: "success", driver: "local" };
 }

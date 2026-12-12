@@ -8,6 +8,7 @@ import {
   QUOTE_TOKEN_RE,
   type PublicFieldErrors,
 } from "@/domain/quotes/public";
+import { notifyQuoteOwners } from "@/server/quotes/mail";
 import { hashLinkToken } from "@/server/quotes/token";
 import { clientIp } from "@/server/request";
 import { checkRateLimit } from "@/server/security/rate-limit";
@@ -104,6 +105,9 @@ export async function acceptQuoteAction(input: unknown): Promise<AcceptQuoteResu
     return { status: "error", error: "generic" };
   }
   const r = resultOf(data);
+  if (r?.result === "ok" && r.name && r.at) {
+    await notifyQuoteOwners({ tokenHash: hash, kind: "accepted", actorName: r.name, at: r.at });
+  }
   if ((r?.result === "ok" || r?.result === "already") && r.name && r.at) {
     return { status: r.result === "ok" ? "success" : "already", name: r.name, at: r.at };
   }
@@ -135,6 +139,14 @@ export async function requestQuoteAdjustAction(input: unknown): Promise<AdjustQu
     return { status: "error", error: "generic" };
   }
   const r = resultOf(data);
-  if (r?.result === "ok") return { status: "success" };
+  if (r?.result === "ok") {
+    await notifyQuoteOwners({
+      tokenHash: hash,
+      kind: "adjust_requested",
+      actorName: checked.value.name,
+      message: checked.value.message,
+    });
+    return { status: "success" };
+  }
   return { status: "error", error: RESULT_ERRORS[r?.result ?? ""] ?? "generic" };
 }

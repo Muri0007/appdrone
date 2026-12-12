@@ -5,16 +5,27 @@ import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { QuoteDocumentView } from "@/components/quotes/quote-document";
+import { QuoteHistory } from "@/components/quotes/quote-history";
 import { QuoteEditor } from "@/components/quotes/quote-editor";
 import { QuoteStatusBadge } from "@/components/quotes/quote-status";
+import { RejectQuote, SharePanel } from "@/components/quotes/share-panel";
 import { StartQuoteButton } from "@/components/quotes/start-quote-button";
 import { todayBR } from "@/domain/quotes/dates";
 import { parseQuoteOptions } from "@/domain/quotes/options";
 import { formatQuoteNumber } from "@/domain/quotes/share";
-import { canStartNewVersion, displayStatus } from "@/domain/quotes/status";
+import { canMarkRejected, canStartNewVersion, displayStatus } from "@/domain/quotes/status";
 import { requireMember } from "@/server/auth/organization";
 import { planEmission, previewSourceOf } from "@/server/quotes/emission";
-import { listJobQuotes, loadQuote, signedLogoUrl } from "@/server/quotes/quotes";
+import { mailDriver } from "@/server/mail";
+import {
+  activeLinkId,
+  listJobQuotes,
+  listQuoteEvents,
+  loadClientContact,
+  loadQuote,
+  signedLogoUrl,
+} from "@/server/quotes/quotes";
+import { linkCredentials, publicQuoteUrl } from "@/server/quotes/token";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("quotes.editor");
@@ -70,10 +81,13 @@ export default async function QuotePage({ params }: PageProps<"/servicos/[id]/pr
   }
 
   const t = await getTranslations("quotes.issued");
-  const [all, plan, logoUrl] = await Promise.all([
+  const [all, plan, logoUrl, events, contact, linkId] = await Promise.all([
     listJobQuotes(membership.orgId, id),
     planEmission(membership.orgId, id),
     signedLogoUrl(quote.logoPath),
+    listQuoteEvents(membership.orgId, q),
+    loadClientContact(membership.orgId, id),
+    activeLinkId(membership.orgId, q),
   ]);
   const shown = displayStatus(quote.status, quote.validUntil, todayBR());
   const canNew =
@@ -93,6 +107,20 @@ export default async function QuotePage({ params }: PageProps<"/servicos/[id]/pr
         <QuoteStatusBadge status={shown} />
       </h2>
       <p className="max-w-prose rounded-app border-2 border-line-strong p-3">{t("frozen")}</p>
+      {quote.document && quote.validUntil ? (
+        <SharePanel
+          quoteId={quote.id}
+          url={linkId ? publicQuoteUrl(linkCredentials(linkId).token) : null}
+          contact={contact}
+          company={quote.document.company.name}
+          clientName={quote.document.client.name}
+          number={number}
+          total={quote.document.total.amount}
+          validUntil={quote.validUntil}
+          superseded={shown === "superseded"}
+          emailDriver={mailDriver()}
+        />
+      ) : null}
       {quote.document ? (
         <QuoteDocumentView
           document={quote.document}
@@ -112,6 +140,12 @@ export default async function QuotePage({ params }: PageProps<"/servicos/[id]/pr
         </Button>
         <p className="max-w-prose text-sm">{t("downloadPdfHelp")}</p>
       </div>
+      {canMarkRejected(shown) ? (
+        <div className="flex flex-col items-start gap-1">
+          <RejectQuote quoteId={quote.id} />
+        </div>
+      ) : null}
+      <QuoteHistory quoteId={quote.id} events={events} />
       {canNew ? (
         <div className="flex flex-col items-start gap-2 border-t border-line pt-4">
           <StartQuoteButton mode="newVersion" jobId={id} quoteId={quote.id} variant="secondary" />

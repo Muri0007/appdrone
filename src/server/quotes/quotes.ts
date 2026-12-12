@@ -1,7 +1,12 @@
 import "server-only";
 import { parseQuoteDocument } from "@/domain/quotes/document";
-import type { QuoteRecord } from "@/domain/quotes/record";
-import { isQuoteStatus, type QuoteEventKind } from "@/domain/quotes/status";
+import type {
+  ClientContact,
+  QuoteEventRecord,
+  QuoteNotice,
+  QuoteRecord,
+} from "@/domain/quotes/record";
+import { isQuoteStatus, NOTICE_EVENTS, type QuoteEventKind } from "@/domain/quotes/status";
 import { createClient } from "@/server/supabase/server";
 
 const COLUMNS =
@@ -104,20 +109,12 @@ export async function loadQuote(
   return recordOf(data as Row, accepted.get(data.id) ?? null);
 }
 
-export type QuoteEventRecord = {
-  id: string;
-  kind: QuoteEventKind;
-  at: string;
-  actorName: string | null;
-  message: string | null;
-};
-
 /** Histórico da proposta (emitida, aberta pelo cliente, pediu ajuste…), do mais novo para o mais antigo. */
 export async function listQuoteEvents(orgId: string, quoteId: string): Promise<QuoteEventRecord[]> {
   const db = await createClient();
   const { data, error } = await db
     .from("quote_events")
-    .select("id, kind, at, actor_name, message")
+    .select("id, kind, at, actor_name, message, seen_at")
     .eq("organization_id", orgId)
     .eq("quote_id", quoteId)
     .order("at", { ascending: false })
@@ -129,7 +126,73 @@ export async function listQuoteEvents(orgId: string, quoteId: string): Promise<Q
     at: e.at,
     actorName: e.actor_name,
     message: e.message,
+    unseen: e.seen_at === null && NOTICE_EVENTS.includes(e.kind as QuoteEventKind),
   }));
+}
+
+/** Aceites e pedidos de ajuste que ninguém da empresa viu ainda (mais novos primeiro). */
+export async function listUnseenNotices(orgId: string, limit = 8): Promise<QuoteNotice[]> {
+  const db = await createClient();
+  const { data: events, error } = await db
+    .from("quote_events")
+    .select("id, quote_id, kind, at, actor_name, message")
+    .eq("organization_id", orgId)
+    .in("kind", [...NOTICE_EVENTS])
+    .is("seen_at", null)
+    .order("at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Falha ao ler os avisos: ${error.message}`);
+  if (!events?.length) return [];
+  const { data: quotes, error: qError } = await db
+    .from("quotes")
+    .select("id, job_id, number, version")
+    .eq("organization_id", orgId)
+    .is("deleted_at", null)
+    .in(
+      "id",
+      events.map((e) => e.quote_id),
+    );
+  if (qError) throw new Error(`Falha ao ler as propostas dos avisos: ${qError.message}`);
+  const byId = new Map((quotes ?? []).map((q) => [q.id, q]));
+  return events.flatMap((e) => {
+    const q = byId.get(e.quote_id);
+    if (!q || q.number === null || q.version === null) return [];
+    return [
+      {
+        eventId: e.id,
+        kind: e.kind as QuoteNotice["kind"],
+        at: e.at,
+        actorName: e.actor_name,
+        message: e.message,
+        quoteId: q.id,
+        jobId: q.job_id,
+        number: q.number,
+        version: q.version,
+      },
+    ];
+  });
+}
+
+/** Contato do cliente do serviço (nome, telefone, e-mail), se o serviço tem cliente. */
+export async function loadClientContact(
+  orgId: string,
+  jobId: string,
+): Promise<ClientContact | null> {
+  const db = await createClient();
+  const { data: job } = await db
+    .from("jobs")
+    .select("client_id")
+    .eq("organization_id", orgId)
+    .eq("id", jobId)
+    .maybeSingle();
+  if (!job?.client_id) return null;
+  const { data: client } = await db
+    .from("clients")
+    .select("name, phone, email")
+    .eq("organization_id", orgId)
+    .eq("id", job.client_id)
+    .maybeSingle();
+  return client ? { name: client.name, phone: client.phone, email: client.email } : null;
 }
 
 /** O link ativo da proposta (o dono logado refaz o token a partir do id). */

@@ -16,6 +16,14 @@ export const QUOTE_ERROR_CODES = [
   /** O logotipo da empresa não pôde ser copiado para a proposta. */
   "logoCopy",
   "rateLimited",
+  "emailOff",
+  "emailInvalid",
+  "emailFailed",
+  "alreadyRevoked",
+  "superseded",
+  "tooOld",
+  "reasonRequired",
+  "invalidTransition",
 ] as const;
 export type QuoteErrorCode = (typeof QUOTE_ERROR_CODES)[number];
 
@@ -30,6 +38,11 @@ const BY_HINT: Record<string, QuoteErrorCode> = {
   invalid_options: "invalidOptions",
   invalid_validity: "invalidOptions",
   invalid_logo: "logoCopy",
+  already_revoked: "alreadyRevoked",
+  superseded: "superseded",
+  too_old: "tooOld",
+  note_required: "reasonRequired",
+  invalid_transition: "invalidTransition",
 };
 
 /** Código de erro da tela para um erro do banco. */
