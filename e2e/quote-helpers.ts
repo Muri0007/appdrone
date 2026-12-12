@@ -77,7 +77,8 @@ export function expireQuote(quoteId: string): void {
   const sql = [
     "begin;",
     "alter table public.quotes disable trigger quotes_guard;",
-    `update public.quotes set valid_until = private.today_br() - 1 where id = '${quoteId}';`,
+    // A data também muda dentro do documento guardado, para a tela e o carimbo contarem a mesma história.
+    `update public.quotes set valid_until = private.today_br() - 1, snapshot = jsonb_set(snapshot, '{conditions,validUntil}', to_jsonb((private.today_br() - 1)::text)) where id = '${quoteId}';`,
     "alter table public.quotes enable trigger quotes_guard;",
     "commit;",
   ].join(" ");

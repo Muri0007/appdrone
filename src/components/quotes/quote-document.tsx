@@ -115,7 +115,8 @@ export function QuoteDocumentView({
   return (
     <article
       className={cn(
-        "rounded-[2px] border border-line-strong bg-paper p-4 text-ink sm:p-6",
+        // Os títulos usam o texto normal: o verde do AgroCusto não entra na proposta (só a cor da empresa, no filete e no total).
+        "rounded-[2px] border border-line-strong bg-paper p-4 text-ink sm:p-6 [&_h2]:text-ink [&_h3]:text-ink",
         className,
       )}
       data-testid="quote-document"
