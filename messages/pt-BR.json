@@ -2542,7 +2542,7 @@
       "emailSend": "Enviar e-mail",
       "emailSending": "Enviando…",
       "emailSent": "E-mail de teste enviado. Ele só aparece no Mailpit, nenhum cliente recebe.",
-      "emailOffNote": "O envio real de e-mail fica desligado até você liberar. Nesta tela o e-mail só cai na caixa de teste.",
+      "emailOffNote": "O envio de e-mail está desligado até você liberar. Copie o link ou envie pelo WhatsApp.",
       "emailLocalNote": "Ambiente de teste: o e-mail cai no Mailpit, nenhum cliente recebe.",
       "revoke": "Desativar link",
       "revokeTitle": "Desativar o link?",

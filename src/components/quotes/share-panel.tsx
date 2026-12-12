@@ -281,7 +281,12 @@ function EmailForm({
           {result.text}
         </p>
       ) : null}
-      <Button type="submit" variant="secondary" disabled={sending} className="self-start">
+      <Button
+        type="submit"
+        variant="secondary"
+        disabled={sending || driver === "off"}
+        className="self-start"
+      >
         <Send aria-hidden />
         {sending ? t("emailSending") : t("emailSend")}
       </Button>

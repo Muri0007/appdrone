@@ -93,3 +93,15 @@ export function expireQuote(quoteId: string): void {
     sql,
   ]);
 }
+
+/**
+ * O e-mail do app só sai (para o Mailpit) no app de desenvolvimento; no build de produção, e na CI, fica desligado.
+ * Abre a tela de e-mail da proposta emitida e diz em qual dos dois modos o app está.
+ */
+export async function mailMode(page: Page): Promise<"local" | "off"> {
+  await page.getByRole("button", { name: "Enviar por e-mail" }).click();
+  await page.getByRole("button", { name: "Enviar e-mail" }).waitFor();
+  return (await page.getByText(/Ambiente de teste: o e-mail cai no Mailpit/).isVisible())
+    ? "local"
+    : "off";
+}

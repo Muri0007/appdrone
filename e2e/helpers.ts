@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
 /** Contas e empresas do `supabase/seed.sql` (só existem no banco local). */
@@ -48,8 +49,9 @@ export async function signOut(page: Page): Promise<void> {
 type MailSummary = { ID: string; Subject: string };
 
 /** Último e-mail para `to` com `subject` no assunto, lido pela API do Mailpit (nada é enviado de verdade). */
-export async function waitForMail(to: string, subject: string): Promise<string> {
-  const query = encodeURIComponent(`to:"${to}" subject:"${subject}"`);
+export async function waitForMail(to: string, subject: string, text?: string): Promise<string> {
+  // `text` (opcional) é um trecho do corpo que só este e-mail tem (ex.: o id da proposta), para não pegar um antigo.
+  const query = encodeURIComponent(`to:"${to}" subject:"${subject}"${text ? ` "${text}"` : ""}`);
   let found: MailSummary | undefined;
   await expect
     .poll(
@@ -125,6 +127,8 @@ export async function adminRest(path: string, init: RequestInit = {}) {
 
 /** Apaga tudo que a empresa cadastrou (parâmetros, equipamentos, clientes), para o teste partir do zero. */
 export async function resetCadastros(orgId: string): Promise<void> {
+  // Serviço (e a proposta dele) aponta para cliente, propriedade e equipamento: sai antes, senão o banco recusa.
+  await resetServicos(orgId);
   for (const table of [
     "properties",
     "clients",
@@ -166,6 +170,25 @@ export async function createMember(orgId: string, role: "admin" | "member") {
 }
 
 /**
+ * Zera só os contadores de tentativa de login no banco local. A suíte inteira entra mais de 8 vezes com a mesma conta em
+ * poucos minutos (um login por arquivo de teste) e o limite do app, de propósito, barra isso; os testes que
+ * conferem o limite não usam esta função.
+ */
+export function resetLoginLimits(): void {
+  execFileSync("docker", [
+    "exec",
+    "supabase_db_agrocusto",
+    "psql",
+    "-U",
+    "postgres",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-c",
+    "delete from private.rate_limits where key like 'login:%'",
+  ]);
+}
+
+/**
  * Entra uma vez e guarda a sessão em `file`. Os testes do arquivo reaproveitam com `test.use({ storageState: file })`:
  * o login do app limita a 8 tentativas por e-mail a cada 15 minutos (ADR-0016), então um login por teste estoura.
  */
@@ -175,6 +198,7 @@ export async function saveSession(
   email: string,
   password: string,
 ): Promise<void> {
+  resetLoginLimits();
   // `storageState: undefined`: este contexto parte sem sessão (o describe do teste já aponta para o arquivo a criar).
   const context = await browser.newContext({
     baseURL: test.info().project.use.baseURL,

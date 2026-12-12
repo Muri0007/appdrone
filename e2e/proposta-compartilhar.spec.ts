@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { adminRest, ANA, saveSession, seedCadastros, waitForMail } from "./helpers";
-import { activeLinkId, issueQuote, quoteToken } from "./quote-helpers";
+import { activeLinkId, issueQuote, mailMode, quoteToken } from "./quote-helpers";
 
 /*
  * F6 T6.7 – Compartilhar (copiar link, WhatsApp, e-mail de teste), desativar e gerar link novo, recusar, histórico e avisos
@@ -72,17 +72,26 @@ test.describe("compartilhar e acompanhar a proposta", () => {
     expect(waText).toContain("Pulveriza Exemplo MT");
     expect(waText).toContain(`/p/${token}`);
 
-    // E-mail: tela pronta; neste ambiente cai no Mailpit.
-    await page.getByRole("button", { name: "Enviar por e-mail" }).click();
-    await expect(page.getByText(/Ambiente de teste: o e-mail cai no Mailpit/)).toBeVisible();
-    await page.getByLabel(/^E-mail do cliente/).fill("sem-arroba");
-    await page.getByRole("button", { name: "Enviar e-mail" }).click();
-    await expect(page.getByText("Escreva um e-mail válido.")).toBeVisible();
-    const to = `cliente-${Date.now()}@exemplo.local`;
-    await page.getByLabel(/^E-mail do cliente/).fill(to);
-    await page.getByLabel(/^Recado/).fill("Qualquer dúvida, me chame.");
-    await page.getByRole("button", { name: "Enviar e-mail" }).click();
-    await expect(page.getByText(/E-mail de teste enviado/)).toBeVisible();
+    // E-mail: tela pronta. Em desenvolvimento cai no Mailpit; no build de produção (e na CI) o envio fica desligado.
+    const mode = await mailMode(page);
+    if (mode === "local") {
+      await page.getByLabel(/^E-mail do cliente/).fill("sem-arroba");
+      await page.getByRole("button", { name: "Enviar e-mail" }).click();
+      await expect(page.getByText("Escreva um e-mail válido.")).toBeVisible();
+      const to = `cliente-${Date.now()}@exemplo.local`;
+      await page.getByLabel(/^E-mail do cliente/).fill(to);
+      await page.getByLabel(/^Recado/).fill("Qualquer dúvida, me chame.");
+      await page.getByRole("button", { name: "Enviar e-mail" }).click();
+      await expect(page.getByText(/E-mail de teste enviado/)).toBeVisible();
+      const html = await waitForMail(to, "Proposta");
+      expect(html).toContain(`/p/${token}`);
+      expect(html).toContain("Qualquer dúvida, me chame.");
+    } else {
+      await expect(
+        page.getByText(/O envio de e-mail está desligado até você liberar/),
+      ).toBeVisible();
+      await expect(page.getByRole("button", { name: "Enviar e-mail" })).toBeDisabled();
+    }
     await page.screenshot({ path: "test-results/compartilhar-1280.png", fullPage: true });
     await page.setViewportSize({ width: 360, height: 780 });
     await page.screenshot({ path: "test-results/compartilhar-360.png", fullPage: true });
@@ -90,9 +99,6 @@ test.describe("compartilhar e acompanhar a proposta", () => {
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
     await page.setViewportSize({ width: 1280, height: 900 });
-    const html = await waitForMail(to, "Proposta");
-    expect(html).toContain(`/p/${token}`);
-    expect(html).toContain("Qualquer dúvida, me chame.");
 
     // Desativar: quem abrir o link vê o aviso; dá para gerar um link novo e o antigo continua morto.
     await page.getByRole("button", { name: "Desativar link" }).click();
@@ -130,13 +136,16 @@ test.describe("compartilhar e acompanhar a proposta", () => {
     baseURL,
   }) => {
     const { jobId, quoteId, token } = await issueQuote(page);
+    const mode = await mailMode(page);
     const { context, page: client } = await clientVisit(browser, baseURL, token);
     await clientAccepts(client, "João da Silva");
     await context.close();
 
-    // O dono recebe o e-mail de teste (Mailpit) e vê o aviso no Início.
-    const mail = await waitForMail(ANA.email, "aceitou a proposta");
-    expect(mail).toContain("João da Silva");
+    // O dono recebe o e-mail de teste (Mailpit, só no app de desenvolvimento) e vê o aviso no Início.
+    if (mode === "local") {
+      const mail = await waitForMail(ANA.email, "aceitou a proposta", quoteId);
+      expect(mail).toContain("João da Silva");
+    }
     await page.goto("/inicio");
     const notices = page.getByTestId("quote-notices");
     await expect(notices).toContainText(/João da Silva aceitou a proposta \d{4}/);
@@ -189,11 +198,14 @@ test.describe("compartilhar e acompanhar a proposta", () => {
     baseURL,
   }) => {
     const { jobId, quoteId, token } = await issueQuote(page);
+    const mode = await mailMode(page);
     const { context, page: client } = await clientVisit(browser, baseURL, token);
     await clientAsksAdjust(client, "Maria Souza", "Dá para fazer por R$ 115,00 o hectare?");
 
-    const mail = await waitForMail(ANA.email, "pediu ajuste");
-    expect(mail).toContain("Dá para fazer por R$ 115,00 o hectare?");
+    if (mode === "local") {
+      const mail = await waitForMail(ANA.email, "pediu ajuste", quoteId);
+      expect(mail).toContain("Dá para fazer por R$ 115,00 o hectare?");
+    }
     await page.goto("/inicio");
     await expect(page.getByTestId("quote-notices")).toContainText(
       /Maria Souza pediu ajuste na proposta \d{4}/,
