@@ -1,0 +1,298 @@
+{
+  "settings": {
+    "vehicleFuelPrice": 6.4,
+    "generatorFuelPrice": 6.4,
+    "gridEnergyPrice": 0.95,
+    "helperFieldDailyRate": 180,
+    "helperTravelDailyRate": 90,
+    "helperChargesPct": 0,
+    "pilotSharePct": 0.2,
+    "pilotFixedDailyRate": 0,
+    "officeHourlyRate": 40,
+    "mappingAnalystHourlyRate": 40,
+    "lodgingPerPersonNight": 0,
+    "capitalCostPct": 0.1,
+    "fieldDaysPerYear": 100,
+    "billableFieldHoursPerMonth": 50,
+    "taxPct": 0.06,
+    "badDebtPct": 0.02,
+    "paymentFeesPct": 0.01,
+    "paymentTermDays": 30,
+    "contingencyPct": 0.05,
+    "targetMarginPct": 0.25,
+    "pilotShareBase": "gross_revenue",
+    "monthlyFixedCosts": [
+      {
+        "name": "Contabilidade",
+        "amount": 450
+      },
+      {
+        "name": "Seguro de responsabilidade civil / aeronáutico do negócio",
+        "amount": 400
+      },
+      {
+        "name": "Softwares e assinaturas (mapas, gestão, processamento)",
+        "amount": 300
+      },
+      {
+        "name": "Internet, telefone e dados móveis",
+        "amount": 200
+      },
+      {
+        "name": "Registros, taxas anuais e licenças (valor anual ÷ 12)",
+        "amount": 100
+      },
+      {
+        "name": "Cursos, treinamentos e atualização (valor anual ÷ 12)",
+        "amount": 100
+      },
+      {
+        "name": "Marketing, site e comercial",
+        "amount": 200
+      },
+      {
+        "name": "Galpão, aluguel de base e armazenagem",
+        "amount": 600
+      },
+      {
+        "name": "Pró-labore do dono (só se NÃO estiver na mão de obra acima)",
+        "amount": 0
+      },
+      {
+        "name": "Outros custos fixos",
+        "amount": 0
+      }
+    ]
+  },
+  "drone": {
+    "name": "Agras T70P",
+    "purchase_price": 300000,
+    "resale_pct": 0.3,
+    "life_hours": 3000,
+    "life_years": 5,
+    "hours_per_year": 300,
+    "tank_l": 70,
+    "swath_m": 9,
+    "speed_kmh": 25,
+    "field_efficiency": 0.85,
+    "ground_time_min": 3.5,
+    "extra": {
+      "maintenancePerHour": 40,
+      "consumablesPerHour": 25,
+      "insurancePerYear": 6000,
+      "accidentReservePct": 0.03,
+      "enduranceMin": 9
+    }
+  },
+  "battery": {
+    "price": 14000,
+    "rated_cycles": 1500,
+    "cycle_use_pct": 0.8,
+    "quantity": 4,
+    "life_years": 4,
+    "cycles_per_year": 500,
+    "extra": {
+      "energyKwh": 2.16,
+      "dischargePct": 0.65,
+      "chargerEfficiencyPct": 0.9,
+      "chargeTimeMin": 12,
+      "chargers": 1,
+      "chargerPowerKw": 9.6
+    }
+  },
+  "generator": {
+    "name": "Gerador",
+    "purchase_price": 15000,
+    "resale_pct": 0.15,
+    "life_hours": 4000,
+    "life_years": 8,
+    "hours_per_year": 500,
+    "extra": {
+      "fuelLPerHour": 3.5,
+      "maintenancePerHour": 8,
+      "powerKw": 12,
+      "runningTimePct": 1
+    }
+  },
+  "vehicle": {
+    "name": "Veículo",
+    "purchase_price": 250000,
+    "resale_pct": 0.4,
+    "life_km": 300000,
+    "life_years": 8,
+    "km_per_year": 25000,
+    "km_per_l": 9,
+    "extra": {
+      "maintenancePerKm": 0.35,
+      "insurancePerYear": 9000,
+      "averageSpeedKmh": 60
+    }
+  },
+  "mapping": {
+    "name": "Mavic Enterprise (mapeamento)",
+    "purchase_price": 35000,
+    "resale_pct": 0.3,
+    "life_hours": 1500,
+    "life_years": 5,
+    "flight_hours_per_year": 150,
+    "extra": {
+      "maintenancePerHour": 15,
+      "insurancePerYear": 1500,
+      "batteryPrice": 1800,
+      "batteryCycles": 400,
+      "minutesPerBattery": 30,
+      "haPerHour": 40
+    }
+  },
+  "ppe": [
+    {
+      "name": "Macacão hidrorrepelente",
+      "price": 350,
+      "life_days": 60,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Luvas nitrílicas",
+      "price": 25,
+      "life_days": 5,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Respirador / máscara (peça)",
+      "price": 180,
+      "life_days": 300,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Filtros/cartuchos do respirador",
+      "price": 60,
+      "life_days": 20,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Óculos ou viseira de proteção",
+      "price": 45,
+      "life_days": 120,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Botas de borracha",
+      "price": 90,
+      "life_days": 120,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Touca árabe / capuz",
+      "price": 20,
+      "life_days": 30,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Avental impermeável",
+      "price": 60,
+      "life_days": 60,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Protetor auricular (gerador)",
+      "price": 15,
+      "life_days": 30,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Protetor solar e repelente (consumo por dia)",
+      "price": 8,
+      "life_days": 1,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    },
+    {
+      "name": "Boné / chapéu de proteção",
+      "price": 25,
+      "life_days": 90,
+      "buy_for_job": false,
+      "quantity_per_person": 1
+    }
+  ],
+  "support": [
+    {
+      "name": "Reboque / carretinha",
+      "price": 12000,
+      "resale_pct": 0.2,
+      "life_years": 10,
+      "maintenance_per_year": 400
+    },
+    {
+      "name": "Tanque IBC + bomba de abastecimento",
+      "price": 4500,
+      "resale_pct": 0.1,
+      "life_years": 5,
+      "maintenance_per_year": 300
+    },
+    {
+      "name": "Caixas e tanques de mistura de calda",
+      "price": 1500,
+      "resale_pct": 0.1,
+      "life_years": 5,
+      "maintenance_per_year": 100
+    },
+    {
+      "name": "Base RTK / GNSS",
+      "price": 12000,
+      "resale_pct": 0.2,
+      "life_years": 5,
+      "maintenance_per_year": 300
+    },
+    {
+      "name": "Tablet / celular de campo",
+      "price": 3000,
+      "resale_pct": 0.1,
+      "life_years": 3,
+      "maintenance_per_year": 0
+    },
+    {
+      "name": "Rádios de comunicação",
+      "price": 800,
+      "resale_pct": 0.1,
+      "life_years": 3,
+      "maintenance_per_year": 0
+    },
+    {
+      "name": "Kit de lavagem (mangueiras, bombas, baldes)",
+      "price": 1200,
+      "resale_pct": 0.1,
+      "life_years": 3,
+      "maintenance_per_year": 100
+    },
+    {
+      "name": "Tenda, mesa e cadeiras",
+      "price": 1500,
+      "resale_pct": 0.1,
+      "life_years": 5,
+      "maintenance_per_year": 0
+    },
+    {
+      "name": "Extintor e kit de primeiros socorros",
+      "price": 600,
+      "resale_pct": 0,
+      "life_years": 5,
+      "maintenance_per_year": 100
+    },
+    {
+      "name": "Ferramentas e peças sobressalentes",
+      "price": 3000,
+      "resale_pct": 0.1,
+      "life_years": 5,
+      "maintenance_per_year": 300
+    }
+  ]
+}

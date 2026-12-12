@@ -186,3 +186,127 @@ export async function saveSession(
   await context.storageState({ path: file });
   await context.close();
 }
+
+// ───────────────────────── Apoio dos testes de serviços (F5) ─────────────────────────
+type Fixture = {
+  settings: object;
+  drone: object;
+  battery: object;
+  generator: object;
+  vehicle: object;
+  mapping: object;
+  ppe: object[];
+  support: object[];
+};
+
+async function insertAdmin(table: string, rows: object | object[]) {
+  const res = await adminRest(table, { method: "POST", body: JSON.stringify(rows) });
+  if (!res.ok) throw new Error(`Inserir em ${table} falhou: ${res.status} ${await res.text()}`);
+  return (await res.json()) as { id: string }[];
+}
+
+/**
+ * Cadastros de exemplo da planilha, já confirmados (sem marca de "exemplo"): parâmetros, 1 drone com kit de baterias,
+ * gerador, veículo, drone de mapeamento, EPIs e apoio. Com isso o serviço de exemplo da planilha dá R$ 119,32/ha.
+ * O arquivo vem de src/domain/cadastros/e2e-fixture.test.ts. Apaga os cadastros e os serviços da empresa antes.
+ */
+export async function seedCadastros(orgId: string, overrides: { settings?: object } = {}) {
+  await resetServicos(orgId);
+  await resetCadastros(orgId);
+  const { default: fixture } = (await import("./fixtures/cadastros-exemplo.json", {
+    with: { type: "json" },
+  })) as { default: Fixture };
+  const org = { organization_id: orgId };
+  await insertAdmin("org_settings", {
+    ...org,
+    data: { ...fixture.settings, ...overrides.settings },
+    example_flags: [],
+    schema_version: 1,
+  });
+  const [drone] = await insertAdmin("drones", {
+    ...org,
+    ...fixture.drone,
+    slot: 1,
+    example_fields: [],
+  });
+  await insertAdmin("batteries", {
+    ...org,
+    ...fixture.battery,
+    drone_id: drone.id,
+    example_fields: [],
+  });
+  await insertAdmin("generators", { ...org, ...fixture.generator, example_fields: [] });
+  await insertAdmin("vehicles", { ...org, ...fixture.vehicle, example_fields: [] });
+  await insertAdmin("mapping_drones", { ...org, ...fixture.mapping, example_fields: [] });
+  await insertAdmin(
+    "ppe_items",
+    fixture.ppe.map((p, i) => ({ ...org, ...p, sort_order: i + 1, example_fields: [] })),
+  );
+  await insertAdmin(
+    "support_gear",
+    fixture.support.map((p, i) => ({ ...org, ...p, sort_order: i + 1, example_fields: [] })),
+  );
+  return { droneId: drone.id };
+}
+
+/** Apaga os serviços da empresa (e o que depende deles), para o teste partir do zero. */
+export async function resetServicos(orgId: string): Promise<void> {
+  // Sem DELETE para o app (nem soft delete de serviço aprovado): só a chave secreta consegue, por isso a ordem manual.
+  for (const table of [
+    "job_events",
+    "job_results",
+    "job_extras",
+    "job_purchases",
+    "job_inputs",
+    "jobs",
+  ]) {
+    const res = await adminRest(`${table}?organization_id=eq.${orgId}`, { method: "DELETE" });
+    if (!res.ok) throw new Error(`Limpar ${table} falhou: ${res.status} ${await res.text()}`);
+  }
+  const res = await adminRest(`purchase_templates?organization_id=eq.${orgId}`, {
+    method: "DELETE",
+  });
+  if (!res.ok)
+    throw new Error(`Limpar purchase_templates falhou: ${res.status} ${await res.text()}`);
+}
+
+/** Muda alguns parâmetros da empresa sem mexer nos equipamentos nem nos serviços. */
+export async function updateSettings(orgId: string, patch: object): Promise<void> {
+  const read = await adminRest(`org_settings?organization_id=eq.${orgId}&select=data`);
+  const [row] = (await read.json()) as { data: object }[];
+  const res = await adminRest(`org_settings?organization_id=eq.${orgId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ data: { ...row.data, ...patch } }),
+  });
+  if (!res.ok) throw new Error(`Mudar parâmetros falhou: ${res.status} ${await res.text()}`);
+}
+
+/** Dá um cliente e uma propriedade ao serviço (para poder marcar como orçado sem passar pela tela de cadastro). */
+export async function giveJobClient(orgId: string, jobId: string): Promise<void> {
+  const created = await adminRest("clients?select=id", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ organization_id: orgId, name: "João da Silva", city: "Sorriso" }),
+  });
+  if (!created.ok)
+    throw new Error(`Criar cliente falhou: ${created.status} ${await created.text()}`);
+  const [client] = (await created.json()) as { id: string }[];
+  const prop = await adminRest("properties?select=id", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({
+      organization_id: orgId,
+      client_id: client.id,
+      name: "Fazenda Boa Vista",
+      city: "Sorriso",
+    }),
+  });
+  if (!prop.ok) throw new Error(`Criar propriedade falhou: ${prop.status} ${await prop.text()}`);
+  const [property] = (await prop.json()) as { id: string }[];
+  const res = await adminRest(`jobs?id=eq.${jobId}&organization_id=eq.${orgId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ client_id: client.id, property_id: property.id }),
+  });
+  if (!res.ok)
+    throw new Error(`Ligar cliente ao serviço falhou: ${res.status} ${await res.text()}`);
+}

@@ -376,6 +376,391 @@ export type Database = {
           },
         ];
       };
+      job_events: {
+        Row: {
+          actor_id: string | null;
+          at: string;
+          from_status: string | null;
+          id: string;
+          job_id: string;
+          kind: string;
+          note: string | null;
+          organization_id: string;
+          to_status: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id?: string | null;
+          at?: string;
+          from_status?: string | null;
+          id?: string;
+          job_id: string;
+          kind: string;
+          note?: string | null;
+          organization_id: string;
+          to_status?: string | null;
+        };
+        Update: {
+          actor_id?: string | null;
+          at?: string;
+          from_status?: string | null;
+          id?: string;
+          job_id?: string;
+          kind?: string;
+          note?: string | null;
+          organization_id?: string;
+          to_status?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_events_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "job_events_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_extras: {
+        Row: {
+          amount: number;
+          category: string | null;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          description: string;
+          id: string;
+          job_id: string;
+          note: string;
+          occurred_on: string;
+          organization_id: string;
+          stage: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          category?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description: string;
+          id?: string;
+          job_id: string;
+          note?: string;
+          occurred_on: string;
+          organization_id: string;
+          stage: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          category?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description?: string;
+          id?: string;
+          job_id?: string;
+          note?: string;
+          occurred_on?: string;
+          organization_id?: string;
+          stage?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_extras_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "job_extras_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_inputs: {
+        Row: {
+          created_at: string;
+          data: NonNullable<Json>;
+          job_id: string;
+          organization_id: string;
+          scenarios: NonNullable<Json>;
+          schema_version: number;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          data: NonNullable<Json>;
+          job_id: string;
+          organization_id: string;
+          scenarios?: NonNullable<Json>;
+          schema_version?: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          data?: NonNullable<Json>;
+          job_id?: string;
+          organization_id?: string;
+          scenarios?: NonNullable<Json>;
+          schema_version?: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_inputs_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "job_inputs_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_purchases: {
+        Row: {
+          actual_amount: number | null;
+          basis: string;
+          category: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          included: boolean;
+          job_id: string;
+          name: string;
+          organization_id: string;
+          position: number;
+          quantity: number;
+          unit: string;
+          unit_price: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actual_amount?: number | null;
+          basis: string;
+          category: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          included?: boolean;
+          job_id: string;
+          name: string;
+          organization_id: string;
+          position?: number;
+          quantity: number;
+          unit?: string;
+          unit_price: number;
+          updated_at?: string;
+        };
+        Update: {
+          actual_amount?: number | null;
+          basis?: string;
+          category?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          included?: boolean;
+          job_id?: string;
+          name?: string;
+          organization_id?: string;
+          position?: number;
+          quantity?: number;
+          unit?: string;
+          unit_price?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_purchases_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "job_purchases_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_results: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          engine_version: string;
+          id: string;
+          inputs_snapshot: NonNullable<Json>;
+          job_id: string;
+          organization_id: string;
+          reason: string;
+          result: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          engine_version: string;
+          id?: string;
+          inputs_snapshot: NonNullable<Json>;
+          job_id: string;
+          organization_id: string;
+          reason: string;
+          result: NonNullable<Json>;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          engine_version?: string;
+          id?: string;
+          inputs_snapshot?: NonNullable<Json>;
+          job_id?: string;
+          organization_id?: string;
+          reason?: string;
+          result?: NonNullable<Json>;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_results_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "job_results_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      jobs: {
+        Row: {
+          adopted_price_per_ha: number | null;
+          archived_at: string | null;
+          area_ha: number | null;
+          client_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          crop_target: string | null;
+          deleted_at: string | null;
+          duplicated_from: string | null;
+          engine_version: string | null;
+          id: string;
+          organization_id: string;
+          planned_start: string | null;
+          price_per_ha: number | null;
+          price_status: string | null;
+          property_id: string | null;
+          search_text: string;
+          status: string;
+          title: string;
+          total_cost: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          adopted_price_per_ha?: number | null;
+          archived_at?: string | null;
+          area_ha?: number | null;
+          client_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          crop_target?: string | null;
+          deleted_at?: string | null;
+          duplicated_from?: string | null;
+          engine_version?: string | null;
+          id?: string;
+          organization_id: string;
+          planned_start?: string | null;
+          price_per_ha?: number | null;
+          price_status?: string | null;
+          property_id?: string | null;
+          search_text?: string;
+          status?: string;
+          title: string;
+          total_cost?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          adopted_price_per_ha?: number | null;
+          archived_at?: string | null;
+          area_ha?: number | null;
+          client_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          crop_target?: string | null;
+          deleted_at?: string | null;
+          duplicated_from?: string | null;
+          engine_version?: string | null;
+          id?: string;
+          organization_id?: string;
+          planned_start?: string | null;
+          price_per_ha?: number | null;
+          price_status?: string | null;
+          property_id?: string | null;
+          search_text?: string;
+          status?: string;
+          title?: string;
+          total_cost?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "jobs_client_fk";
+            columns: ["organization_id", "client_id"];
+            isOneToOne: false;
+            referencedRelation: "clients";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "jobs_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "jobs_property_fk";
+            columns: ["organization_id", "client_id", "property_id"];
+            isOneToOne: false;
+            referencedRelation: "properties";
+            referencedColumns: ["organization_id", "client_id", "id"];
+          },
+        ];
+      };
       legal_acceptances: {
         Row: {
           accepted_at: string;
@@ -722,6 +1107,51 @@ export type Database = {
           },
         ];
       };
+      purchase_templates: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          is_example: boolean;
+          items: NonNullable<Json>;
+          name: string;
+          organization_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          is_example?: boolean;
+          items: NonNullable<Json>;
+          name: string;
+          organization_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          is_example?: boolean;
+          items?: NonNullable<Json>;
+          name?: string;
+          organization_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "purchase_templates_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       support_gear: {
         Row: {
           created_at: string;
@@ -851,10 +1281,36 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      change_job_status: {
+        Args: {
+          p_engine_version?: string;
+          p_inputs?: Json;
+          p_job: string;
+          p_note?: string;
+          p_result?: Json;
+          p_to: string;
+        };
+        Returns: undefined;
+      };
+      create_job: {
+        Args: {
+          p_area: number;
+          p_client: string;
+          p_crop: string;
+          p_data: Json;
+          p_org: string;
+          p_property: string;
+          p_purchases?: Json;
+          p_title: string;
+        };
+        Returns: string;
+      };
       create_organization: {
         Args: { p_name: string; p_services: string[]; p_state: string; p_tax_id: string };
         Returns: string;
       };
+      duplicate_job: { Args: { p_job: string; p_title: string }; Returns: string };
+      job_purchases_token: { Args: { p_job: string }; Returns: string };
       my_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -880,6 +1336,10 @@ export type Database = {
         Returns: boolean;
       };
       revoke_my_session: { Args: { p_session_id: string }; Returns: boolean };
+      save_job_purchases: {
+        Args: { p_items: Json; p_job: string; p_token: string };
+        Returns: string;
+      };
     };
     Enums: {
       org_role: "owner" | "admin" | "member";

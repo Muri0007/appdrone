@@ -87,6 +87,8 @@
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    /* Âncoras e campos focados não ficam escondidos atrás das barras fixas (topo, etapas, conta e navegação). */
+    scroll-padding-block: 9rem;
   }
   body {
     @apply bg-paper font-sans text-base text-ink antialiased;

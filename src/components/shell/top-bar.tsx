@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { CircleAlert, CircleCheck, CloudOff, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
+import * as React from "react";
 import { formatMoney } from "@/lib/format";
 import { useShellStatus, type SaveState } from "./shell-status";
 
@@ -45,8 +46,23 @@ export function SaveIndicator() {
 export function TopBar({ orgName }: { orgName: string }) {
   const t = useTranslations("shell");
   const { job } = useShellStatus();
+  // A altura do topo muda (duas linhas no celular, uma no computador): quem fica grudado logo abaixo (faixa de etapas) lê daqui.
+  const ref = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      root.style.setProperty("--topbar-h", `${el.getBoundingClientRect().height}px`),
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--topbar-h");
+    };
+  }, []);
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper-2 px-4 md:px-8">
+    <header ref={ref} className="sticky top-0 z-30 border-b border-line bg-paper-2 px-4 md:px-8">
       <div className="mx-auto flex max-w-[640px] items-start gap-3 py-2.5 lg:mx-0 lg:max-w-[880px] lg:items-center lg:py-3">
         <div className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-baseline lg:gap-6">
           <p className="truncate font-bold text-ink">{job ? job.name : orgName}</p>
