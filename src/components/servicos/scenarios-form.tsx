@@ -68,17 +68,26 @@ function Grid({ name, help, rowHead, colHead, rows, cols }: GridProps) {
         aria-label={t("gridScroll", { name })}
         className="overflow-x-auto rounded-app border-2 border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
       >
-        <table className="w-full border-collapse text-sm tabular">
+        <table className="relative w-full border-collapse text-sm tabular">
           <caption className="sr-only">{name}</caption>
           <thead>
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-10 border-r-2 border-b-2 border-ink bg-paper px-2 py-2 text-left font-bold"
+                rowSpan={2}
+                className="sticky left-0 z-10 border-r-2 border-b-2 border-ink bg-paper px-2 py-2 text-left align-bottom font-bold"
               >
-                <span className="block">{rowHead}</span>
-                <span className="block font-normal">{colHead} →</span>
+                {rowHead}
               </th>
+              <th
+                scope="colgroup"
+                colSpan={cols.length}
+                className="border-b border-line px-2 py-1.5 text-left font-normal"
+              >
+                {colHead} →
+              </th>
+            </tr>
+            <tr>
               {cols.map((c) => (
                 <th
                   key={c}
@@ -227,7 +236,7 @@ export function ScenariosForm() {
   );
 
   const customFields = (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid items-end gap-4 sm:grid-cols-2">
       <FieldWithHelp id="sc-area" label={tf("areaHa.label")} unit="ha">
         {(a11y) => <NumberField {...a11y} value={custom.areaHa} onValueChange={set("areaHa")} />}
       </FieldWithHelp>
@@ -294,6 +303,7 @@ export function ScenariosForm() {
           <Button
             type="button"
             variant="quiet"
+            className="-ml-4"
             onClick={() => {
               setSaveState("idle");
               setCustom(defaultCustom(ws.draft, ws.settings));
@@ -391,11 +401,14 @@ export function ScenariosForm() {
             aria-label={t("gridScroll", { name: t("blockSaved") })}
             className="overflow-x-auto rounded-app border-2 border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
-            <table className="w-full border-collapse text-sm tabular">
+            <table className="relative w-full border-collapse text-sm tabular">
               <caption className="sr-only">{t("blockSaved")}</caption>
               <thead>
                 <tr className="border-b-2 border-ink">
-                  <th scope="col" className="px-2 py-2 text-left">
+                  <th
+                    scope="col"
+                    className="sticky left-0 z-10 border-r-2 border-ink bg-paper px-2 py-2 text-left"
+                  >
                     {t("colName")}
                   </th>
                   <th scope="col" className="px-2 py-2 text-right">
@@ -416,16 +429,41 @@ export function ScenariosForm() {
                   <th scope="col" className="px-2 py-2 text-right">
                     {t("colProfit")}
                   </th>
-                  <th scope="col" className="px-2 py-2">
-                    <span className="sr-only">{t("use")}</span>
-                  </th>
                 </tr>
               </thead>
               <tbody>
                 {savedCalcs.map(({ s: item, calc: c }) => (
                   <tr key={item.id} className="border-t border-line">
-                    <th scope="row" className="px-2 py-2 text-left font-bold">
-                      {item.name}
+                    <th
+                      scope="row"
+                      className="sticky left-0 z-10 min-w-36 border-r-2 border-ink bg-paper px-2 py-2 text-left"
+                    >
+                      <span className="block font-bold break-words">{item.name}</span>
+                      <span className="mt-1 flex items-center gap-1">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          className="min-h-9 px-3 text-sm"
+                          aria-label={t("useLabel", { name: item.name })}
+                          onClick={() => {
+                            setSaveState("idle");
+                            setCustom(item.custom);
+                          }}
+                        >
+                          {t("use")}
+                        </Button>
+                        {!frozen ? (
+                          <Button
+                            type="button"
+                            variant="quiet"
+                            className="min-h-9 px-2"
+                            aria-label={t("removeLabel", { name: item.name })}
+                            onClick={() => void removeNamed(item.id)}
+                          >
+                            <Trash2 aria-hidden />
+                          </Button>
+                        ) : null}
+                      </span>
                     </th>
                     <td className="px-2 py-2 text-right whitespace-nowrap">
                       {item.custom.areaHa === null ? "" : `${formatNumber(item.custom.areaHa)} ha`}
@@ -451,29 +489,6 @@ export function ScenariosForm() {
                     <td className="px-2 py-2 text-right whitespace-nowrap">
                       {c.ok ? money(c.scenarios.custom.ownerProfit) : "—"}
                     </td>
-                    <td className="px-2 py-1 text-right whitespace-nowrap">
-                      <Button
-                        type="button"
-                        variant="quiet"
-                        aria-label={t("useLabel", { name: item.name })}
-                        onClick={() => {
-                          setSaveState("idle");
-                          setCustom(item.custom);
-                        }}
-                      >
-                        {t("use")}
-                      </Button>
-                      {!frozen ? (
-                        <Button
-                          type="button"
-                          variant="quiet"
-                          aria-label={t("removeLabel", { name: item.name })}
-                          onClick={() => void removeNamed(item.id)}
-                        >
-                          <Trash2 aria-hidden />
-                        </Button>
-                      ) : null}
-                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -484,6 +499,23 @@ export function ScenariosForm() {
 
       {calc.ok && s && job ? (
         <div className="flex flex-col gap-8">
+          <ul className="flex flex-col gap-1 border-y border-line py-3 text-sm">
+            <li>
+              {t("legendPrice", {
+                ok: t("symOk"),
+                low: t("symLow"),
+                price: money(calc.adoptedPricePerHa),
+              })}
+            </li>
+            <li>
+              {t("legendMargin", {
+                ok: t("symOk"),
+                low: t("symLow"),
+                loss: t("symLoss"),
+                target: formatPercent(s.targetMarginPct),
+              })}
+            </li>
+          </ul>
           <Grid
             name={t("gridAreaDistance")}
             help={t("gridAreaDistanceHelp")}
@@ -530,7 +562,7 @@ export function ScenariosForm() {
               key: String(r.value),
               head: `${formatNumber(r.value)}`,
               cells: r.cells.map((v, i) => ({
-                value: formatPercent(v),
+                value: `${formatNumber(v * 100, { min: 1, max: 1 })}%`,
                 state: marginCellState(v, s.targetMarginPct),
                 job:
                   r.value === job.before.areaHa &&
@@ -538,23 +570,6 @@ export function ScenariosForm() {
               })),
             }))}
           />
-          <ul className="flex flex-col gap-1 text-sm">
-            <li>
-              {t("legendPrice", {
-                ok: t("symOk"),
-                low: t("symLow"),
-                price: money(calc.adoptedPricePerHa),
-              })}
-            </li>
-            <li>
-              {t("legendMargin", {
-                ok: t("symOk"),
-                low: t("symLow"),
-                loss: t("symLoss"),
-                target: formatPercent(s.targetMarginPct),
-              })}
-            </li>
-          </ul>
         </div>
       ) : null}
     </div>

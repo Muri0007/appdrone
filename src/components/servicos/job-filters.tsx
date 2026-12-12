@@ -98,7 +98,7 @@ export function JobFilters({
         </div>
       </form>
 
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className="sr-only">{t("statusLabel")}</legend>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
           <button

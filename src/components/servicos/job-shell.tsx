@@ -2,9 +2,10 @@
 
 import { ArrowLeft, Lock } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
+import { displayTitle } from "@/domain/jobs/title";
 import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -86,9 +87,11 @@ function Banners() {
 export function JobShell({ children }: { children: React.ReactNode }) {
   const ws = useJobWorkspace();
   const t = useTranslations("jobs");
+  // As grades de Cenários são largas: nessa tela o painel do lado sai (o preço segue no topo) e a página usa a largura toda.
+  const wide = usePathname().endsWith("/cenarios");
   return (
     <MoveProvider>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
+      <div className={wide ? undefined : "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"}>
         <div className="min-w-0">
           <div className="mb-4 flex flex-col items-start gap-2">
             <Link
@@ -99,7 +102,9 @@ export function JobShell({ children }: { children: React.ReactNode }) {
               {t("header.back")}
             </Link>
             <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="text-2xl md:text-3xl">{ws.header.title || ws.job.title}</h1>
+              <h1 className="text-2xl md:text-3xl">
+                {displayTitle(ws.header.title || ws.job.title)}
+              </h1>
               <StatusChip status={ws.job.status} />
               <div className="ml-auto">
                 <MoreActions />
@@ -107,12 +112,10 @@ export function JobShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <Banners />
-          <div className="mt-3">
-            <StepStrip />
-          </div>
+          <StepStrip />
           <div className="pt-6 pb-32 lg:pb-8">{children}</div>
         </div>
-        <ResultPanel />
+        {wide ? null : <ResultPanel />}
         <ResultBar />
       </div>
     </MoveProvider>

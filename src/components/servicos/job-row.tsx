@@ -1,3 +1,4 @@
+import { displayTitle } from "@/domain/jobs/title";
 import { TriangleAlert, CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -24,7 +25,7 @@ export function JobRow({ job }: { job: JobListItem }) {
         className="flex min-h-16 items-center gap-4 px-1 py-3 hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="font-bold text-pretty text-ink">{job.title}</span>
+          <span className="font-bold text-pretty text-ink">{displayTitle(job.title)}</span>
           <span className="text-sm text-ink">{detail.join(" · ")}</span>
           {job.archived ? (
             <span className="text-sm font-bold text-ink">{t("archivedTag")}</span>

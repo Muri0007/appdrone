@@ -1,7 +1,29 @@
 # Changelog
 
 ## [Não lançado]
-### F4 – Cadastros (em andamento)
+### F5 – Serviços (em andamento)
+- Plano e revisão de design aprovados (`docs/F5-PLANO.md`: 12 decisões, recomendações seguidas).
+- T5.1: migração `servicos` (`jobs`, `job_inputs`, `job_purchases`, `job_extras`, `job_results`, `job_events`,
+  `purchase_templates`), com RLS por empresa, sem DELETE pela API, trava do previsto a partir de "Em andamento", troca de
+  situação só pela função do banco (`change_job_status`), duplicar, busca sem acento e limites de linhas;
+  `080-servicos.test.sql` e `081-job-purchases.test.sql` (322 verificações no total com os anteriores).
+- T5.2/T5.3: o assistente Antes → Durante → Após com a conta ao vivo (o motor roda no navegador e de novo no servidor),
+  salvamento automático com aviso de conflito entre aparelhos, cópia local e recuperação, campos Sim/Não que escondem o que
+  não se aplica, painel do resultado (computador) e barra fixa com "Ver conta" (celular).
+- T5.4: Compras salvas de uma vez no banco com conferência de versão, modelos de lista (até 10) e "realizado" a partir de
+  "Em andamento".
+- T5.5: Imprevistos (registrar, corrigir, excluir) com total.
+- T5.6/T5.8: Resumo com preço a praticar, régua do preço (mínimo, sugerido, você cobra), "para onde vai cada hectare" e
+  "Por que este valor?" em cada linha de custo (parcelas × fatores, vindos do motor).
+- T5.7: Cenários: cenário personalizado salvo sozinho, até 5 cenários com nome e três grades (área × distância, vento ×
+  margem, área × preço cobrado) com ✓ ● ▲ além da cor.
+- T5.9/T5.10: situação do serviço (orçar, aprovar, começar, concluir, fechar, cancelar, reabrir) com motivo quando precisa e
+  regras por papel, duplicar, arquivar, excluir rascunho e histórico.
+- Conferência do serviço de exemplo (200 ha, 45 km, 1 drone): sugerido R$ 119,32/ha, adotado R$ 120,00, custo total
+  R$ 10.780,94, lucro do dono R$ 6.061,80 e margem 25,26%, nos testes de ponta a ponta.
+- Revisão de design: `docs/capturas/F5/` (autocrítica no README).
+
+### F4 – Cadastros (concluída)
 - Plano e revisão de design aprovados (`docs/F4-PLANO.md`: 12 decisões, recomendações seguidas).
 - T4.1: migração `cadastros` com `org_settings`, `drones` (até 3, por lugar), `batteries` (kit por drone), `generators`,
   `vehicles`, `mapping_drones`, `ppe_items`, `support_gear`, `clients` e `properties`:

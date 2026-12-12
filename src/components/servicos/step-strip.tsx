@@ -18,6 +18,9 @@ export function StepStrip() {
   const t = useTranslations("jobs.steps");
   const pathname = usePathname();
   const nav = React.useRef<HTMLElement>(null);
+  const list = React.useRef<HTMLOListElement>(null);
+  // No celular nem todas as etapas cabem: enquanto houver mais à direita, a borda some aos poucos para avisar.
+  const [more, setMore] = React.useState(false);
   const base = `/servicos/${ws.job.id}`;
 
   const items = [
@@ -45,13 +48,32 @@ export function StepStrip() {
       ?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [pathname]);
 
+  React.useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    el.addEventListener("scroll", check, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", check);
+    };
+  }, []);
+
   return (
     <nav
       ref={nav}
       aria-label={t("nav")}
-      className="sticky top-[var(--topbar-h,4.25rem)] z-20 -mx-4 border-b border-line bg-paper md:-mx-8 lg:mx-0"
+      className="sticky top-[var(--topbar-h,4.25rem)] z-20 -mx-4 mt-3 border-b border-line bg-paper md:-mx-8 lg:mx-0"
     >
-      <ol className="flex overflow-x-auto px-4 md:px-8 lg:px-0">
+      <ol
+        ref={list}
+        className={cn(
+          "flex overflow-x-auto px-4 md:px-8 lg:px-0",
+          more && "[mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)]",
+        )}
+      >
         {items.map((it) => {
           const active = pathname === it.href || pathname.startsWith(`${it.href}/`);
           return (

@@ -21,3 +21,6 @@ export function autoTitle(parts: {
   const title = [who, parts.crop?.trim(), monthLabel(parts.date)].filter(Boolean).join(" · ");
   return title.length <= MAX_TITLE ? title : `${title.slice(0, MAX_TITLE - 1).trimEnd()}…`;
 }
+
+/** O nome para mostrar: o ponto do meio fica grudado na palavra de antes, para nunca começar uma linha. */
+export const displayTitle = (title: string) => title.replaceAll(" · ", "\u00a0· ");
