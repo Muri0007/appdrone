@@ -2254,5 +2254,26 @@
       "cellJob": "{row}, {col}: {value}, {state} (este serviço)",
       "gridScroll": "Tabela: {name}. Role para os lados para ver todas as colunas."
     }
+  },
+  "quotes": {
+    "doc": {
+      "application": "Aplicação aérea com drone (equipe, equipamentos, deslocamento e logística)",
+      "mapping": "Mapeamento da área",
+      "mappingYes": "Incluso no valor",
+      "mappingNo": "Não contratado",
+      "visit": "Visita técnica prévia",
+      "visitYes": "Inclusa no valor",
+      "visitNo": "Não contratada",
+      "monitoring": "Monitoramento pós-aplicação",
+      "monitoringYes": "Incluso no valor",
+      "monitoringNo": "Não contratado",
+      "products": "Produtos (defensivos e adjuvantes)",
+      "productsYes": "Fornecidos pela contratada e inclusos",
+      "productsNo": "Fornecidos pelo contratante",
+      "payment": "Prazo de {days} dias após a conclusão do serviço.",
+      "paymentForm": "Forma: {form}.",
+      "validity": "Esta proposta vale por {days} dias."
+    },
+    "whatsapp": "Olá, {client}! Segue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}: {url}"
   }
 }
