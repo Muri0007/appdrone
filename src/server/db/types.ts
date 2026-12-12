@@ -1107,6 +1107,55 @@ export type Database = {
           },
         ];
       };
+      public_links: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          expires_at: string;
+          id: string;
+          organization_id: string;
+          quote_id: string;
+          revoked_at: string | null;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          expires_at: string;
+          id: string;
+          organization_id: string;
+          quote_id: string;
+          revoked_at?: string | null;
+          token_hash: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          expires_at?: string;
+          id?: string;
+          organization_id?: string;
+          quote_id?: string;
+          revoked_at?: string | null;
+          token_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "public_links_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "public_links_quote_fk";
+            columns: ["organization_id", "quote_id"];
+            isOneToOne: false;
+            referencedRelation: "quotes";
+            referencedColumns: ["organization_id", "id"];
+          },
+        ];
+      };
       purchase_templates: {
         Row: {
           created_at: string;
@@ -1145,6 +1194,228 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "purchase_templates_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      quote_acceptances: {
+        Row: {
+          accepted_at: string;
+          id: string;
+          ip: string | null;
+          name: string;
+          organization_id: string;
+          quote_id: string;
+          tax_id: string | null;
+          user_agent: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string;
+          id?: string;
+          ip?: string | null;
+          name: string;
+          organization_id: string;
+          quote_id: string;
+          tax_id?: string | null;
+          user_agent?: string | null;
+        };
+        Update: {
+          accepted_at?: string;
+          id?: string;
+          ip?: string | null;
+          name?: string;
+          organization_id?: string;
+          quote_id?: string;
+          tax_id?: string | null;
+          user_agent?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quote_acceptances_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quote_acceptances_quote_fk";
+            columns: ["organization_id", "quote_id"];
+            isOneToOne: false;
+            referencedRelation: "quotes";
+            referencedColumns: ["organization_id", "id"];
+          },
+        ];
+      };
+      quote_events: {
+        Row: {
+          actor_name: string | null;
+          at: string;
+          id: string;
+          kind: string;
+          message: string | null;
+          organization_id: string;
+          quote_id: string;
+          seen_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_name?: string | null;
+          at?: string;
+          id?: string;
+          kind: string;
+          message?: string | null;
+          organization_id: string;
+          quote_id: string;
+          seen_at?: string | null;
+        };
+        Update: {
+          actor_name?: string | null;
+          at?: string;
+          id?: string;
+          kind?: string;
+          message?: string | null;
+          organization_id?: string;
+          quote_id?: string;
+          seen_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quote_events_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quote_events_quote_fk";
+            columns: ["organization_id", "quote_id"];
+            isOneToOne: false;
+            referencedRelation: "quotes";
+            referencedColumns: ["organization_id", "id"];
+          },
+        ];
+      };
+      quote_settings: {
+        Row: {
+          created_at: string;
+          data: NonNullable<Json>;
+          organization_id: string;
+          schema_version: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          data: NonNullable<Json>;
+          organization_id: string;
+          schema_version?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          data?: NonNullable<Json>;
+          organization_id?: string;
+          schema_version?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quote_settings_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: true;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      quotes: {
+        Row: {
+          accepted_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          engine_version: string | null;
+          first_viewed_at: string | null;
+          id: string;
+          issued_at: string | null;
+          issued_by: string | null;
+          job_id: string;
+          logo_path: string | null;
+          number: number | null;
+          options: NonNullable<Json>;
+          organization_id: string;
+          reject_reason: string | null;
+          rejected_at: string | null;
+          snapshot: Json | null;
+          status: string;
+          superseded_at: string | null;
+          updated_at: string;
+          valid_until: string | null;
+          version: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          engine_version?: string | null;
+          first_viewed_at?: string | null;
+          id?: string;
+          issued_at?: string | null;
+          issued_by?: string | null;
+          job_id: string;
+          logo_path?: string | null;
+          number?: number | null;
+          options?: NonNullable<Json>;
+          organization_id: string;
+          reject_reason?: string | null;
+          rejected_at?: string | null;
+          snapshot?: Json | null;
+          status?: string;
+          superseded_at?: string | null;
+          updated_at?: string;
+          valid_until?: string | null;
+          version?: number | null;
+        };
+        Update: {
+          accepted_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          engine_version?: string | null;
+          first_viewed_at?: string | null;
+          id?: string;
+          issued_at?: string | null;
+          issued_by?: string | null;
+          job_id?: string;
+          logo_path?: string | null;
+          number?: number | null;
+          options?: NonNullable<Json>;
+          organization_id?: string;
+          reject_reason?: string | null;
+          rejected_at?: string | null;
+          snapshot?: Json | null;
+          status?: string;
+          superseded_at?: string | null;
+          updated_at?: string;
+          valid_until?: string | null;
+          version?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quotes_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "quotes_organization_id_fkey";
             columns: ["organization_id"];
             isOneToOne: false;
             referencedRelation: "organizations";
@@ -1310,7 +1581,23 @@ export type Database = {
         Returns: string;
       };
       duplicate_job: { Args: { p_job: string; p_title: string }; Returns: string };
+      emit_quote: {
+        Args: {
+          p_engine_version: string;
+          p_job_inputs?: Json;
+          p_job_result?: Json;
+          p_link_id: string;
+          p_logo_path: string;
+          p_options: Json;
+          p_quote: string;
+          p_snapshot: Json;
+          p_token_hash: string;
+          p_valid_until: string;
+        };
+        Returns: Json;
+      };
       job_purchases_token: { Args: { p_job: string }; Returns: string };
+      mark_quote_rejected: { Args: { p_quote: string; p_reason: string }; Returns: undefined };
       my_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1331,11 +1618,25 @@ export type Database = {
           user_id: string;
         }[];
       };
+      public_quote_accept: {
+        Args: { p_hash: string; p_ip: string; p_name: string; p_tax_id: string; p_ua: string };
+        Returns: Json;
+      };
+      public_quote_adjust: {
+        Args: { p_hash: string; p_message: string; p_name: string };
+        Returns: Json;
+      };
+      public_quote_view: { Args: { p_hash: string; p_track?: boolean }; Returns: Json };
       rate_limit_hit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
       };
+      renew_quote_link: {
+        Args: { p_link_id: string; p_quote: string; p_token_hash: string };
+        Returns: undefined;
+      };
       revoke_my_session: { Args: { p_session_id: string }; Returns: boolean };
+      revoke_quote_link: { Args: { p_quote: string }; Returns: undefined };
       save_job_purchases: {
         Args: { p_items: Json; p_job: string; p_token: string };
         Returns: string;

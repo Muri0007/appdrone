@@ -99,7 +99,9 @@
       "pending": "{count, plural, one {# passo pendente} other {# passos pendentes}}",
       "reviewed": "Tudo revisado",
       "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}",
-      "signOut": "Sair da conta"
+      "signOut": "Sair da conta",
+      "quote": "Modelo da proposta",
+      "quoteDetail": "Logotipo, cor, contato e termos"
     }
   },
   "errors": {
@@ -2071,7 +2073,8 @@
       "next": "Ver cenários",
       "explore": "Explorar",
       "extrasLink": "Imprevistos",
-      "scenariosLink": "Cenários"
+      "scenariosLink": "Cenários",
+      "quotesLink": "Propostas deste serviço"
     },
     "explain": {
       "title": "Por que este valor?",
@@ -2147,7 +2150,9 @@
       "removeConfirm": "Excluir mesmo",
       "removed": "Rascunho excluído.",
       "history": "Ver o histórico",
-      "none": "Nenhuma outra ação disponível."
+      "none": "Nenhuma outra ação disponível.",
+      "makeQuote": "Fazer proposta",
+      "makeQuoteOpening": "Abrindo a proposta…"
     },
     "history": {
       "title": "Histórico",
@@ -2253,6 +2258,423 @@
       "cell": "{row}, {col}: {value}, {state}",
       "cellJob": "{row}, {col}: {value}, {state} (este serviço)",
       "gridScroll": "Tabela: {name}. Role para os lados para ver todas as colunas."
+    }
+  },
+  "quotes": {
+    "doc": {
+      "application": "Aplicação aérea com drone (equipe, equipamentos, deslocamento e logística)",
+      "mapping": "Mapeamento da área",
+      "mappingYes": "Incluso no valor",
+      "mappingNo": "Não contratado",
+      "visit": "Visita técnica prévia",
+      "visitYes": "Inclusa no valor",
+      "visitNo": "Não contratada",
+      "monitoring": "Monitoramento pós-aplicação",
+      "monitoringYes": "Incluso no valor",
+      "monitoringNo": "Não contratado",
+      "products": "Produtos (defensivos e adjuvantes)",
+      "productsYes": "Fornecidos pela contratada e inclusos",
+      "productsNo": "Fornecidos pelo contratante",
+      "payment": "Prazo de {days} dias após a conclusão do serviço.",
+      "paymentForm": "Forma: {form}.",
+      "validity": "Esta proposta vale por {days} dias."
+    },
+    "whatsapp": "Olá, {client}! Segue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}: {url}",
+    "settings": {
+      "title": "Modelo da proposta",
+      "intro": "O que aparece em todas as propostas da empresa. Cada proposta guarda uma cópia do que valia quando você a emitiu: mudar aqui não altera propostas já emitidas.",
+      "save": "Salvar modelo",
+      "saved": "Modelo da proposta salvo.",
+      "logo": {
+        "title": "Logotipo",
+        "help": "PNG ou JPG, até 2 MB. É o mesmo logotipo do cadastro da empresa.",
+        "choose": "Escolher logotipo",
+        "change": "Trocar logotipo",
+        "remove": "Remover logotipo",
+        "uploading": "Enviando…",
+        "uploaded": "Logotipo atualizado.",
+        "removed": "Logotipo removido.",
+        "current": "Logotipo atual de {name}",
+        "empty": "Sem logotipo. A proposta sai só com o nome da empresa.",
+        "webp": "Este logotipo é WebP: aparece na página do cliente, mas não no PDF. Envie um PNG ou JPG para sair nos dois.",
+        "errors": {
+          "logoType": "Use uma imagem PNG, JPG ou WebP.",
+          "logoSize": "Imagem grande demais. Use até 2 MB.",
+          "notAllowed": "Só o titular e os administradores mudam o logotipo.",
+          "generic": "Não foi possível enviar o logotipo. Tente de novo em instantes."
+        }
+      },
+      "color": {
+        "title": "Cor da proposta",
+        "help": "Aparece no traço, no valor total e no botão. As seis cores têm contraste bom para ler."
+      },
+      "colors": {
+        "green": "Verde",
+        "blue": "Azul",
+        "teal": "Verde-água",
+        "brown": "Marrom",
+        "plum": "Ameixa",
+        "graphite": "Grafite"
+      },
+      "contact": {
+        "title": "Contato",
+        "phone": "Telefone ou WhatsApp",
+        "phoneHelp": "Aparece na proposta para o cliente ligar.",
+        "email": "E-mail de contato"
+      },
+      "conditions": {
+        "title": "Condições padrão",
+        "validity": "Validade",
+        "days": "dias",
+        "validityHelp": "Quantos dias a proposta vale depois de emitida. Você muda em cada proposta, se quiser.",
+        "payment": "Forma de pagamento",
+        "paymentHelp": "Por exemplo, Pix ou boleto. O prazo em dias vem dos Parâmetros da empresa.",
+        "footer": "Rodapé",
+        "footerHelp": "Frase curta no fim da proposta, como a cidade. Pode ficar em branco."
+      },
+      "terms": {
+        "title": "Termos",
+        "template": "Texto-modelo, revise. Estes termos vêm da planilha de exemplo. Leia, ajuste ao jeito da sua empresa e marque que revisou. O app não dá orientação jurídica nem agronômica.",
+        "empty": "Sem termos. A proposta sai sem esta parte.",
+        "termTitle": "Título do termo",
+        "termText": "Texto do termo",
+        "add": "Adicionar termo",
+        "remove": "Remover o termo {title}",
+        "reviewed": "Já revisei estes termos",
+        "reviewedHelp": "Tira o aviso de texto-modelo."
+      },
+      "preview": {
+        "title": "Como a proposta fica",
+        "totalLabel": "Valor total",
+        "sampleTotal": "R$ 0.000,00",
+        "accept": "Aceitar proposta",
+        "note": "Só o visual. A proposta de verdade usa os valores do serviço."
+      },
+      "errors": {
+        "required": "Preencha este campo.",
+        "tooLong": "Texto longo demais.",
+        "min": "Use pelo menos 1 dia.",
+        "max": "Use até {max} dias.",
+        "email": "E-mail inválido. Confira o @ e o final (por exemplo, .com).",
+        "tooMany": "Use no máximo {max} termos.",
+        "invalid": "Confira este campo.",
+        "generic": "Não foi possível salvar. Tente de novo em instantes."
+      }
+    },
+    "status": {
+      "draft": "Rascunho",
+      "issued": "Emitida",
+      "accepted": "Aceita",
+      "rejected": "Recusada",
+      "superseded": "Substituída",
+      "expired": "Expirada"
+    },
+    "errors": {
+      "generic": "Não foi possível concluir. Tente de novo em instantes.",
+      "notFound": "Não encontramos esta proposta. Ela pode ter sido removida.",
+      "notAllowed": "Você não tem permissão para isto.",
+      "jobLocked": "O serviço não aceita proposta nova nesta situação.",
+      "alreadyIssued": "Esta proposta já foi emitida em outro aparelho. Atualize a página.",
+      "clientRequired": "Escolha o cliente e a propriedade do serviço.",
+      "incomplete": "Faltam campos obrigatórios do serviço.",
+      "invalidOptions": "Confira a validade e os textos da proposta.",
+      "logoCopy": "Não foi possível copiar o logotipo. Tente de novo ou troque o logotipo em Modelo da proposta.",
+      "rateLimited": "Muitas tentativas. Espere alguns minutos.",
+      "emailOff": "O envio real de e-mail está desligado até você liberar. Copie o link ou use o WhatsApp.",
+      "emailInvalid": "Escreva um e-mail válido.",
+      "emailFailed": "Não foi possível enviar o e-mail. Copie o link ou use o WhatsApp.",
+      "alreadyRevoked": "O link já estava desativado.",
+      "superseded": "Esta versão foi substituída. Envie a versão mais nova.",
+      "tooOld": "A proposta venceu há muito tempo. Faça uma nova versão.",
+      "reasonRequired": "Conte o motivo (pelo menos 3 letras).",
+      "invalidTransition": "Esta proposta não pode mais ser marcada como recusada."
+    },
+    "view": {
+      "cnpj": "CNPJ {value}",
+      "cpf": "CPF {value}",
+      "number": "Proposta {number}, versão {version}",
+      "draftNumber": "Proposta nova (o número sai ao emitir)",
+      "issuedOn": "Data: {date}",
+      "for": "Para",
+      "area": "{area} ha",
+      "rate": "calda de {rate} L/ha",
+      "fieldDays": "Prazo estimado: {days, plural, one {# dia} other {# dias}} de campo",
+      "perHectare": "{price} por hectare",
+      "total": "Valor total",
+      "conditions": "Condições",
+      "payment": "Pagamento",
+      "validity": "Validade",
+      "notes": "Observações",
+      "stamp": {
+        "issued": "Válida até {date}",
+        "expired": "Expirada em {date}",
+        "accepted": "Aceita em {date} por {name}",
+        "acceptedPlain": "Aceita",
+        "rejected": "Recusada",
+        "rejectedOn": "Recusada em {date}",
+        "superseded": "Substituída por uma versão mais nova",
+        "revoked": "A empresa desativou este link",
+        "preview": "Prévia: ainda não emitida"
+      },
+      "page": "Página {page} de {pages}"
+    },
+    "list": {
+      "title": "Propostas deste serviço",
+      "back": "Voltar ao Resumo",
+      "empty": "Nenhuma proposta deste serviço. Faça a primeira em 1 minuto.",
+      "make": "Fazer proposta",
+      "newVersion": "Nova versão",
+      "opening": "Abrindo…",
+      "open": "Abrir",
+      "rowTitle": "Proposta {number}, versão {version}",
+      "draftTitle": "Proposta nova",
+      "total": "Total {value}",
+      "acceptedBy": "Aceita por {name} em {date}",
+      "issuedOn": "Emitida em {date}",
+      "validUntil": "válida até {date}",
+      "expiredOn": "expirou em {date}",
+      "rejectedOn": "Recusada em {date}",
+      "supersededOn": "Substituída em {date}",
+      "draftNote": "Ainda não emitida: o número sai ao emitir.",
+      "locked": "Este serviço está {status}: não aceita proposta nova.",
+      "errors": "Não foi possível abrir a proposta.",
+      "newAccepted": "Aceite novo",
+      "newAdjust": "Pedido de ajuste novo"
+    },
+    "editor": {
+      "title": "Proposta nova",
+      "tabEdit": "Editar",
+      "tabPreview": "Prévia",
+      "back": "Propostas do serviço",
+      "before": {
+        "title": "Antes de emitir",
+        "ok": "Tudo certo para emitir.",
+        "fix": "Resolver",
+        "review": "Revisar",
+        "jobStatus": "O serviço está {status}. Só serviços em Rascunho, Orçado ou Aprovado aceitam proposta.",
+        "client": "Escolha o cliente do serviço.",
+        "property": "Escolha a propriedade do serviço.",
+        "incomplete": "Faltam campos obrigatórios no serviço. Complete o Resumo para ter o preço.",
+        "gap": {
+          "drone": "Cadastre pelo menos um drone.",
+          "battery": "Cadastre o kit de baterias de cada drone.",
+          "vehicle": "Cadastre o veículo.",
+          "generator": "Cadastre o gerador ou marque que você não tem."
+        },
+        "examples": "{count, plural, one {# valor de exemplo entra no preço} other {# valores de exemplo entram no preço}}: {area}{names}.",
+        "areas": {
+          "settings": "Parâmetros da empresa",
+          "drones": "Drones",
+          "generator": "Gerador",
+          "vehicle": "Veículo",
+          "mapping": "Drone de mapeamento",
+          "ppe": "EPIs",
+          "support": "Equipamentos de apoio"
+        },
+        "warnLoss": "Este preço dá prejuízo. O app pede sua confirmação ao emitir. O cliente nunca vê isto.",
+        "warnBelow": "O preço está abaixo da margem que você deseja. O cliente não vê isto.",
+        "warnLogo": "O logotipo é WebP: aparece no link, mas não no PDF.",
+        "changeLogo": "Trocar logotipo"
+      },
+      "items": {
+        "title": "Itens que aparecem",
+        "help": "Escolha o que o cliente vê. O que está incluso vem do serviço.",
+        "show": "Mostrar {item}",
+        "now": "Neste serviço: {status}."
+      },
+      "conditions": {
+        "title": "Condições",
+        "validity": "Validade",
+        "days": "dias",
+        "payment": "Forma de pagamento",
+        "paymentHelp": "Por exemplo, Pix ou boleto. O prazo em dias vem dos Parâmetros.",
+        "notes": "Observações para o cliente",
+        "notesHelp": "Aparecem no fim da proposta. Até 500 letras."
+      },
+      "price": {
+        "line": "Preço: {price} por hectare, {total} no total.",
+        "change": "O preço muda no Resumo do serviço.",
+        "link": "Abrir o Resumo"
+      },
+      "emit": "Emitir proposta",
+      "emitting": "Emitindo…",
+      "emitHelp": "Resolva os itens de “Antes de emitir” para liberar.",
+      "emitted": "Proposta {number} emitida.",
+      "loss": {
+        "title": "Este preço dá prejuízo. Emitir mesmo assim?",
+        "body": "O custo total é maior que o valor da proposta. O cliente não vê custo nem lucro.",
+        "confirm": "Emitir mesmo assim",
+        "cancel": "Voltar"
+      },
+      "discard": "Descartar rascunho",
+      "discardAsk": "Descartar este rascunho? Nenhum número é gasto.",
+      "discardConfirm": "Descartar",
+      "discarded": "Rascunho descartado.",
+      "saving": "Salvando…",
+      "saved": "Rascunho salvo",
+      "noPreview": "A prévia aparece quando o serviço tiver todos os campos obrigatórios.",
+      "placeholder": {
+        "client": "(escolha o cliente)",
+        "property": "(escolha a propriedade)"
+      }
+    },
+    "issued": {
+      "title": "Proposta {number}, versão {version}",
+      "back": "Propostas do serviço",
+      "newVersion": "Nova versão",
+      "newVersionHelp": "Faz um rascunho com as mesmas escolhas. A versão emitida continua valendo até você emitir a nova.",
+      "frozen": "Esta proposta já foi emitida e não muda mais. O preço e os textos ficam como estavam no dia da emissão, mesmo que você mude Parâmetros ou equipamentos depois.",
+      "downloadPdf": "Baixar PDF",
+      "downloadPdfHelp": "Abre o PDF em A4 da proposta, pronto para imprimir ou enviar."
+    },
+    "share": {
+      "title": "Enviar ao cliente",
+      "intro": "O cliente abre o link no celular, sem criar conta, e aceita ou pede ajuste.",
+      "linkLabel": "Link da proposta",
+      "copy": "Copiar link",
+      "copied": "Link copiado.",
+      "copyFailed": "Não consegui copiar. Selecione o link e copie à mão.",
+      "whatsapp": "Enviar pelo WhatsApp",
+      "whatsappHelp": "Abre o seu WhatsApp com a mensagem pronta. Quem toca em enviar é você.",
+      "email": "Enviar por e-mail",
+      "emailTo": "E-mail do cliente",
+      "emailNote": "Recado (opcional)",
+      "emailSend": "Enviar e-mail",
+      "emailSending": "Enviando…",
+      "emailSent": "E-mail de teste enviado. Ele só aparece no Mailpit, nenhum cliente recebe.",
+      "emailOffNote": "O envio real de e-mail fica desligado até você liberar. Nesta tela o e-mail só cai na caixa de teste.",
+      "emailLocalNote": "Ambiente de teste: o e-mail cai no Mailpit, nenhum cliente recebe.",
+      "revoke": "Desativar link",
+      "revokeTitle": "Desativar o link?",
+      "revokeBody": "Quem abrir o link verá que ele foi desativado. A proposta continua guardada aqui e você pode gerar um link novo.",
+      "revokeConfirm": "Desativar link",
+      "revoked": "Link desativado.",
+      "renew": "Gerar link novo",
+      "renewed": "Link novo gerado. O anterior deixou de funcionar.",
+      "noLink": "Não há link ativo. Gere um link novo para enviar ao cliente.",
+      "supersededNote": "Esta versão foi substituída. O link dela avisa o cliente para pedir o link novo; envie a versão mais nova.",
+      "cancel": "Cancelar"
+    },
+    "reject": {
+      "action": "Marcar como recusada",
+      "title": "Marcar como recusada",
+      "body": "Use quando o cliente disse não. Fica registrado com o motivo e a proposta deixa de aceitar resposta.",
+      "reason": "Motivo",
+      "reasonHelp": "Pelo menos 3 letras. Só a sua equipe vê.",
+      "confirm": "Marcar como recusada",
+      "done": "Proposta marcada como recusada."
+    },
+    "history": {
+      "title": "O que aconteceu",
+      "empty": "Nada ainda.",
+      "new": "Novo",
+      "by": "por {name}",
+      "events": {
+        "issued": "Proposta emitida",
+        "viewed": "O cliente abriu a proposta",
+        "adjust_requested": "{name} pediu ajuste",
+        "accepted": "{name} aceitou a proposta",
+        "rejected": "Marcada como recusada",
+        "revoked": "Link desativado",
+        "link_renewed": "Link novo gerado",
+        "superseded": "Substituída por uma versão mais nova"
+      }
+    },
+    "notices": {
+      "title": "Novidades das propostas",
+      "accepted": "{name} aceitou a proposta {number}",
+      "adjust": "{name} pediu ajuste na proposta {number}",
+      "open": "Abrir proposta"
+    },
+    "pending": {
+      "accepted": "{name} aceitou a proposta {number} em {date}. Falta você aprovar o serviço.",
+      "see": "Ver proposta"
+    },
+    "mail": {
+      "clientSubject": "Proposta {number} da {company}",
+      "clientBody": "Olá, {client}!\n\nSegue a proposta {number} da {company}, no valor de {total}. Ela vale até {validUntil}.\n\nAbra pelo link: {url}",
+      "ownerAcceptedSubject": "{name} aceitou a proposta {number}",
+      "ownerAcceptedBody": "{name} aceitou a proposta {number} ({total}) em {date}.\n\nAbra a proposta: {url}",
+      "ownerAdjustSubject": "{name} pediu ajuste na proposta {number}",
+      "ownerAdjustBody": "{name} escreveu:\n\n{message}\n\nResponda emitindo uma versão nova: {url}"
+    }
+  },
+  "publicQuote": {
+    "metaTitle": "Proposta {number} · {company}",
+    "metaTitleFallback": "Proposta",
+    "barLabel": "O que você pode fazer com esta proposta",
+    "accept": "Aceitar proposta",
+    "adjust": "Pedir ajuste",
+    "pdf": "Baixar PDF",
+    "banner": {
+      "expired": "Esta proposta venceu e não pode mais ser aceita. Se ainda tem interesse, peça um ajuste ou fale com a empresa.",
+      "superseded": "A empresa fez uma versão mais nova desta proposta. Peça o link novo à empresa.",
+      "rejected": "A empresa marcou esta proposta como encerrada. Se precisar, fale com ela.",
+      "accepted": "Proposta aceita. A empresa já foi avisada. O comprovante fica guardado com a data e a hora."
+    },
+    "acceptForm": {
+      "title": "Aceitar a proposta {number} de {total}",
+      "name": "Nome completo",
+      "taxId": "CPF ou CNPJ",
+      "taxIdHelp": "Não é obrigatório. Pode escrever só os números.",
+      "agree": "Li e aceito esta proposta",
+      "agreeHelp": "Valor, itens incluídos e condições como estão neste documento.",
+      "notice": "Vamos guardar a data, a hora, o seu IP e o seu navegador como comprovante. Isto não é assinatura digital.",
+      "submit": "Aceitar proposta",
+      "sending": "Enviando…"
+    },
+    "adjustForm": {
+      "title": "Pedir ajuste",
+      "description": "Conte o que precisa mudar. A empresa recebe o seu pedido e responde com uma proposta nova.",
+      "name": "Seu nome",
+      "message": "O que precisa mudar",
+      "messageHelp": "Até 500 letras. Faltam {left}.",
+      "submit": "Enviar pedido",
+      "sending": "Enviando…",
+      "sent": "Pedido enviado. A empresa vai responder com uma proposta nova."
+    },
+    "fieldErrors": {
+      "name": {
+        "required": "Escreva seu nome completo.",
+        "tooLong": "O nome passou de 120 letras."
+      },
+      "taxId": {
+        "invalid": "CPF ou CNPJ inválido. Confira os números ou deixe em branco."
+      },
+      "agree": {
+        "required": "Marque a caixa para aceitar."
+      },
+      "message": {
+        "required": "Escreva o que precisa mudar (pelo menos 3 letras).",
+        "tooLong": "A mensagem passou de 500 letras."
+      }
+    },
+    "errors": {
+      "offline": "Sem internet. O aceite só vale quando enviado. Tente de novo.",
+      "offlineAdjust": "Sem internet. O pedido só vale quando enviado. Tente de novo.",
+      "notFound": "Este link não existe mais. Peça um novo à empresa.",
+      "revoked": "A empresa desativou este link. Peça um novo.",
+      "expired": "Esta proposta venceu e não pode mais ser aceita.",
+      "superseded": "A empresa fez uma versão mais nova. Peça o link novo.",
+      "closed": "Esta proposta não aceita mais respostas.",
+      "tooMany": "Muitas tentativas. Espere alguns minutos.",
+      "generic": "Não foi possível enviar agora. Tente de novo em instantes."
+    },
+    "already": "Esta proposta já foi aceita por {name} em {date}.",
+    "states": {
+      "notFound": {
+        "title": "Link não encontrado",
+        "body": "Confira o endereço ou peça um novo à empresa."
+      },
+      "revoked": {
+        "title": "Link desativado",
+        "body": "{company} desativou este link. Peça um novo."
+      },
+      "revokedAnon": "A empresa desativou este link. Peça um novo.",
+      "tooMany": {
+        "title": "Muitas tentativas",
+        "body": "Espere alguns minutos e tente de novo."
+      }
     }
   }
 }

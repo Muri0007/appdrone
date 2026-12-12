@@ -19,12 +19,28 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Proposta pública: o endereço carrega o token, então nada de guardar em cache nem de repassar a outros sites.
+      {
+        source: "/p/:token",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
   },
   poweredByHeader: false,
   experimental: {
     // Logotipo da empresa vai até 2 MB (bucket org-logos); o padrão das server actions é 1 MB.
     serverActions: { bodySizeLimit: "3mb" },
+  },
+  // O PDF da proposta lê as fontes de src/assets/fonts em tempo de execução: elas precisam ir junto com a função.
+  outputFileTracingIncludes: {
+    "/servicos/[id]/propostas/[q]/pdf": ["./src/assets/fonts/**"],
+    "/p/[token]/pdf": ["./src/assets/fonts/**"],
   },
   devIndicators: false,
   turbopack: {

@@ -85,7 +85,7 @@ GitHub CLI: `"/c/Program Files/GitHub CLI/gh.exe"` (já logado). Ver CI: `gh run
 ## Staging (pendente – última tarefa da F1)
 1. Criar projeto Supabase "agrocusto-staging" (região São Paulo, `sa-east-1`) e aplicar as migrações (`supabase link` + `supabase db push`).
 2. Criar projeto na Vercel ligado ao repositório, região de funções `gru1`.
-3. Variáveis na Vercel (Preview): `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
+3. Variáveis na Vercel (Preview): `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `QUOTE_LINK_SECRET` (valor novo e aleatório para cada ambiente; trocar invalida os links de proposta já enviados).
 4. Nada pago é criado sem confirmação do dono (CLAUDE.md §9).
 
 ## Problemas conhecidos

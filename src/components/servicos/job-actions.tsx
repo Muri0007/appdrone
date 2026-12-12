@@ -28,7 +28,11 @@ import {
   removeJobAction,
 } from "@/server/actions/jobs";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { formatQuoteNumber } from "@/domain/quotes/share";
+import { formatDateTime } from "@/lib/format";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { StartQuoteButton } from "@/components/quotes/start-quote-button";
 import { FieldWithHelp, TextArea } from "@/components/ui/field";
 import { useJobWorkspace } from "./job-workspace";
 
@@ -192,6 +196,64 @@ export function MoveProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Aceite do cliente que ainda espera a aprovação do serviço (F6 T6.7). */
+export type PendingAcceptance = { quoteId: string; number: number; name: string; at: string };
+const PendingCtx = React.createContext<PendingAcceptance | null>(null);
+export const PendingAcceptanceProvider = PendingCtx.Provider;
+const usePendingApproval = (): PendingAcceptance | null => {
+  const ws = useJobWorkspace();
+  const pending = React.useContext(PendingCtx);
+  return pending && ws.job.status === "quoted" && !ws.job.archived ? pending : null;
+};
+
+/** Em Rascunho e Orçado o passo principal é a proposta; "Marcar como orçado" e "Aprovar" ficam em "Mais ações". */
+const quoteFirst = (status: JobStatus) => status === "draft" || status === "quoted";
+
+/** Botão principal do Resumo: "Fazer proposta" (Rascunho e Orçado) ou o próximo passo da situação. */
+export function PrimaryAction() {
+  const ws = useJobWorkspace();
+  const pending = usePendingApproval();
+  if (ws.job.archived) return null;
+  // O cliente já aceitou: o passo principal deixa de ser "Fazer proposta" e passa a ser aprovar o serviço.
+  if (pending) return <AdvanceButton />;
+  if (quoteFirst(ws.job.status)) {
+    return <StartQuoteButton mode="start" jobId={ws.job.id} before={ws.settle} size="field" />;
+  }
+  return <AdvanceButton />;
+}
+
+/** Faixa do topo do serviço: o cliente aceitou a proposta e falta aprovar o serviço (aceite não aprova sozinho). */
+export function PendingApprovalBanner() {
+  const ws = useJobWorkspace();
+  const pending = usePendingApproval();
+  const { request, busy } = useMoves();
+  const t = useTranslations("jobs.actions");
+  const tq = useTranslations("quotes.pending");
+  if (!pending) return null;
+  const approve = availableTransitions(ws.job.status, ws.role).find((tr) => tr.to === "approved");
+  return (
+    <Notice tone="ok" data-testid="pending-approval">
+      <p className="font-bold">
+        {tq("accepted", {
+          name: pending.name,
+          number: formatQuoteNumber(pending.number),
+          date: formatDateTime(pending.at),
+        })}
+      </p>
+      <div className="flex flex-wrap gap-3">
+        {approve ? (
+          <Button type="button" variant="primary" disabled={busy} onClick={() => request(approve)}>
+            {t(`move.${keyOf(approve)}` as "move.quoted_approved")}
+          </Button>
+        ) : null}
+        <Button asChild variant="secondary">
+          <Link href={`/servicos/${ws.job.id}/propostas/${pending.quoteId}`}>{tq("see")}</Link>
+        </Button>
+      </div>
+    </Notice>
+  );
+}
+
 /** Botão principal do Resumo: o próximo passo da situação (orçar, aprovar, começar, concluir, fechar). */
 export function AdvanceButton() {
   const ws = useJobWorkspace();
@@ -224,7 +286,7 @@ export function MoreActions() {
   const [confirmRemove, setConfirmRemove] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const others = availableTransitions(ws.job.status, ws.role).filter(
-    (tr) => !isForward(tr.from, tr.to),
+    (tr) => !isForward(tr.from, tr.to) || quoteFirst(ws.job.status),
   );
 
   async function after(

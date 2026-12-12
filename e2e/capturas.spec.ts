@@ -105,7 +105,8 @@ test("capturas da F5", async ({ page }) => {
 
   await giveJobClient(ANA.orgId, base.split("/").pop()!);
   await page.goto(`${base}/resultado`);
-  await page.getByRole("button", { name: "Marcar como orçado" }).click();
+  await page.getByRole("button", { name: "Mais ações" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Marcar como orçado" }).click();
   await expect(page.getByText("Situação mudada para Orçado.")).toBeVisible();
   await page.waitForTimeout(900);
   await page.getByRole("button", { name: "Mais ações" }).click();

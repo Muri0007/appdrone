@@ -30,6 +30,12 @@ async function fillExample(page: Page) {
 
 const jobId = (page: Page) => /\/servicos\/([0-9a-f-]{36})/.exec(page.url())![1];
 /** Espera a tela recarregar com a situação nova (o toast aparece antes do recarregamento). */
+/** Muda a situação pelo "Mais ações" (no Resumo, o botão principal é "Fazer proposta"). */
+async function moveVia(page: Page, label: string) {
+  await page.getByRole("button", { name: "Mais ações" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: label }).click();
+}
+
 const expectStatus = (page: Page, label: string) =>
   expect(page.getByRole("heading", { level: 1 }).locator("..")).toContainText(label);
 const moreActions = (page: Page) => page.getByRole("button", { name: "Mais ações" });
@@ -153,17 +159,18 @@ test.describe("titular (Ana)", () => {
     await page.getByRole("link", { name: "Resumo" }).click();
 
     // Sem cliente e propriedade, não dá para orçar: o aviso leva à escolha.
-    await page.getByRole("button", { name: "Marcar como orçado" }).click();
+    // (O botão principal do Resumo é "Fazer proposta"; orçar e aprovar ficam em "Mais ações".)
+    await moveVia(page, "Marcar como orçado");
     await expect(page.getByRole("alert").filter({ hasText: /cliente/i })).toBeVisible();
     await expect(page.getByRole("link", { name: "Escolher cliente e propriedade" })).toBeVisible();
 
     await giveJobClient(ANA.orgId, jobId(page));
     await page.reload();
-    await page.getByRole("button", { name: "Marcar como orçado" }).click();
+    await moveVia(page, "Marcar como orçado");
     await expect(page.getByText("Situação mudada para Orçado.")).toBeVisible();
     await expectStatus(page, "Orçado");
 
-    await page.getByRole("button", { name: "Aprovar o serviço" }).click();
+    await moveVia(page, "Aprovar o serviço");
     await expect(page.getByText("Situação mudada para Aprovado.")).toBeVisible();
     await expectStatus(page, "Aprovado");
     await page.getByRole("button", { name: "Começar o serviço" }).click();

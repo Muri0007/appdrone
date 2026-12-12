@@ -19,7 +19,7 @@ export default async function Page() {
   const t = await getTranslations("pages.more");
   const { user, membership } = await requireMember();
   const orgs = (await getMemberships(user.id)).map((m) => ({ id: m.orgId, name: m.orgName }));
-  const items = ["parameters", "equipment", "account", "team", "plans"] as const;
+  const items = ["parameters", "equipment", "quote", "account", "team", "plans"] as const;
   // Em que pé está cada cadastro (mesma regra do checklist do Início).
   const steps = await loadChecklist(membership.orgId);
   const settings = steps.find((s) => s.id === "settings");
@@ -73,6 +73,8 @@ export default async function Page() {
               href="/mais/equipamentos"
               trailing={equipmentBadge}
             />
+          ) : k === "quote" ? (
+            <ListRow key={k} title={t(k)} detail={t("quoteDetail")} href="/mais/proposta" />
           ) : k === "account" ? (
             <ListRow key={k} title={t(k)} detail={t("accountDetail")} href="/mais/conta" />
           ) : (
