@@ -1,6 +1,12 @@
 # Changelog
 
 ## [Não lançado]
+### F7 – Modo campo (em andamento)
+- Plano aprovado (`docs/F7-PLANO.md`: 19 decisões, recomendações seguidas; sem CSV real do app do drone por enquanto).
+- T7.0: prova de conceito do modo sem internet: service worker (Serwist), manifest e casca própria do `/campo` sem dado
+  pessoal no HTML; no build de produção a tela recarrega sem internet (`e2e/campo-offline.spec.ts`). Peso: `sw.js` 11 KB
+  comprimido, 1,7 MB de arquivos guardados no aparelho; Dexie + hooks 33 KB comprimidos (entra na T7.2).
+
 ### F6 – Proposta ao cliente (em andamento)
 - Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).
 - T6.0/T6.5: PDF A4 de uma página feito no servidor (`@react-pdf/renderer`, fontes embutidas, logotipo PNG/JPG, número de

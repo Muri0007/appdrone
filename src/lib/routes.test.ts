@@ -11,6 +11,8 @@ describe("rotas públicas e protegidas", () => {
     "/convite/abc",
     "/p/abc",
     "/p/abc/pdf",
+    "/serwist/sw.js",
+    "/manifest.webmanifest",
     "/termos",
   ])("%s é pública", (p) => expect(isPublicPath(p)).toBe(true));
   it.each([

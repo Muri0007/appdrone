@@ -1,4 +1,4 @@
-# F7 – Plano e revisão de design (aguardando aprovação)
+# F7 – Plano e revisão de design (aprovado em 12/12/2026: recomendações seguidas)
 
 Fase: modo campo (diário, aplicações, importação do app do drone, fotos e fila offline). Base: `docs/fases/F07-modo-campo.md`,
 `CLAUDE.md`, `docs/DOMINIO.md`, `docs/DESIGN.md` (direção A, "campo amarelo", §7 "Hoje no campo"), `docs/MODELO-DADOS.md`,

@@ -14,6 +14,9 @@ const PUBLIC_PREFIXES = [
   "/termos",
   "/privacidade",
   "/dev", // galeria de componentes: só existe em desenvolvimento (404 em produção)
+  // Modo campo (F7): o service worker e o manifest não têm dado de ninguém.
+  "/serwist",
+  "/manifest.webmanifest",
 ] as const;
 
 function matches(pathname: string, prefix: string) {

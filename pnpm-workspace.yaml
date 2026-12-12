@@ -4,6 +4,7 @@ allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
   supabase: true
+  esbuild: false
 minimumReleaseAgeExclude:
   - "@supabase/cli-darwin-arm64@3.6.0"
   - "@supabase/cli-darwin-x64@3.6.0"
