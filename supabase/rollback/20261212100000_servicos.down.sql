@@ -1,5 +1,7 @@
 -- Desfaz 20261212100000_servicos.sql. ATENÇÃO: apaga os serviços, compras, imprevistos, fotos de cálculo, histórico e modelos.
 -- Os registros de auditoria já gravados ficam (por isso a restrição volta como `not valid`: não confere as linhas antigas).
+drop function if exists public.save_job_purchases(uuid, text, jsonb);
+drop function if exists public.job_purchases_token(uuid);
 drop function if exists public.duplicate_job(uuid, text);
 drop function if exists public.create_job(uuid, text, uuid, uuid, text, numeric, jsonb, jsonb);
 drop function if exists public.change_job_status(uuid, text, text, jsonb, jsonb, text);

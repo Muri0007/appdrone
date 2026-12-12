@@ -6,6 +6,9 @@ import type { JobPurchase } from "@/engine";
 
 export type PurchaseRecord = JobPurchase & { id: string; position: number; updatedAt: string };
 
+/** Modelo de lista de compras salvo pela empresa. */
+export type PurchaseTemplate = { id: string; name: string; items: JobPurchase[] };
+
 type Row = Record<string, unknown>;
 const round4 = (n: number) => Math.round(n * 1e4) / 1e4;
 

@@ -11,6 +11,7 @@ import * as React from "react";
 export function YesNo({
   id,
   name,
+  label,
   value,
   onChange,
   disabled,
@@ -19,6 +20,8 @@ export function YesNo({
 }: {
   id: string;
   name: string;
+  /** Pergunta, para quem usa leitor de tela. */
+  label: string;
   value: boolean | null;
   onChange: (v: boolean) => void;
   disabled?: boolean;
@@ -34,6 +37,7 @@ export function YesNo({
     <div
       role="radiogroup"
       id={id}
+      aria-label={label}
       aria-describedby={describedBy}
       aria-invalid={invalid || undefined}
       className="grid max-w-xs grid-cols-2 gap-2"

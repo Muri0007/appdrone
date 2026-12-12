@@ -26,7 +26,7 @@ export function StepStrip() {
       n: i + 1,
       href: `${base}/editar/${STEP_SLUGS[id]}`,
       sub: ws.summary
-        ? t("perHa", {
+        ? t("perHaShort", {
             value: formatMoney(ws.summary.stages.find((s) => s.key === id)?.perHa ?? 0),
           })
         : ws.stageMissing[id] > 0

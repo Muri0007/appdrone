@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { computeJob } from "@/engine";
 import { exampleEquipment, exampleJob, exampleSettings } from "@/domain/calc/examples";
 import { calculateJob } from "./calc";
 import { exampleJobData, newJobDraft, type NewJobContext } from "./defaults";
 import { missingFields, shapeDraft } from "./draft";
 import { purchaseFromRow, purchaseToRow, purchasesForEngine } from "./rows";
 import { buildSnapshot, calcSource, parseSnapshot } from "./snapshot";
-import { priceDrift, summaryOf } from "./summary";
+import { priceDrift, pricePartsOf, summaryOf } from "./summary";
 import { autoTitle, monthLabel } from "./title";
 
 const ctx = (over: Partial<NewJobContext> = {}): NewJobContext => ({
@@ -259,5 +260,23 @@ describe("erros do banco → código da tela", () => {
     expect(jobErrorOf({ code: "42501" })).toBe("notAllowed");
     expect(jobErrorOf({ code: "23505" })).toBe("alreadyExists");
     expect(jobErrorOf({ code: "xx" })).toBe("generic");
+  });
+});
+
+describe("para onde vai cada hectare", () => {
+  it("as partes fecham com o preço praticado", () => {
+    const result = computeJob({ job: exampleJob }, exampleSettings, exampleEquipment);
+    const parts = pricePartsOf(result, exampleJob.before.areaHa);
+    const total = parts.reduce((acc, x) => acc + x.perHa, 0);
+    expect(total).toBeCloseTo(result.pricing.adoptedPricePerHa, 2);
+    expect(parts.map((x) => x.key)).toEqual([
+      "before",
+      "during",
+      "after",
+      "contingency",
+      "deductions",
+      "pilot",
+      "profit",
+    ]);
   });
 });

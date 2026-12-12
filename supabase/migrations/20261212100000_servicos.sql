@@ -561,6 +561,82 @@ begin
 end;
 $$;
 
+-- ───────────────────────── Compras: salvar a lista inteira de uma vez ─────────────────────────
+-- Versão da lista (quantas linhas e a última mudança): o salvamento automático confere para não pisar em outro aparelho.
+create function public.job_purchases_token(p_job uuid)
+returns text
+language sql stable set search_path = ''
+as $$
+  select count(*)::text || ':' || coalesce(max(updated_at)::text, '')
+  from public.job_purchases where job_id = p_job and deleted_at is null;
+$$;
+
+-- A tela manda a lista inteira (ids criados no aparelho); a função compara com o que existe: remove o que saiu
+-- (exclusão suave), muda o que mudou e cria o que é novo, tudo ou nada. Roda com o papel de quem chama (RLS e travas valem).
+create function public.save_job_purchases(p_job uuid, p_token text, p_items jsonb)
+returns text
+language plpgsql set search_path = ''
+as $$
+declare
+  v_org uuid;
+  v_ids uuid[];
+  r record;
+begin
+  if jsonb_typeof(p_items) is distinct from 'array'
+     or exists (select 1 from jsonb_array_elements(p_items) e where jsonb_typeof(e) <> 'object' or e->>'id' is null) then
+    raise exception 'lista de compras inválida' using errcode = '22023', hint = 'invalid';
+  end if;
+  if jsonb_array_length(p_items) > 100 then
+    raise exception 'limite de 100 linhas atingido' using errcode = 'check_violation', hint = 'limit_reached';
+  end if;
+  select organization_id into v_org from public.jobs where id = p_job and deleted_at is null;
+  if v_org is null then
+    raise exception 'serviço não encontrado' using errcode = 'P0002', hint = 'not_found';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('save_job_purchases' || p_job::text, 0));
+  if public.job_purchases_token(p_job) is distinct from p_token then
+    raise exception 'a lista mudou em outro aparelho' using errcode = '40001', hint = 'conflict';
+  end if;
+
+  select coalesce(array_agg((e->>'id')::uuid), '{}') into v_ids from jsonb_array_elements(p_items) e;
+
+  update public.job_purchases set deleted_at = now()
+  where job_id = p_job and deleted_at is null and id <> all (v_ids);
+
+  for r in
+    select (e.value->>'id')::uuid as id,
+           (e.ordinality - 1)::smallint as position,
+           btrim(e.value->>'name') as name,
+           e.value->>'category' as category,
+           e.value->>'basis' as basis,
+           round((e.value->>'quantity')::numeric, 4) as quantity,
+           coalesce(btrim(e.value->>'unit'), '') as unit,
+           round((e.value->>'unitPrice')::numeric, 4) as unit_price,
+           coalesce((e.value->>'include')::boolean, true) as included,
+           round((e.value->>'actualAmount')::numeric, 4) as actual_amount
+    from jsonb_array_elements(p_items) with ordinality as e(value, ordinality)
+  loop
+    update public.job_purchases p
+    set position = r.position, name = r.name, category = r.category, basis = r.basis, quantity = r.quantity,
+        unit = r.unit, unit_price = r.unit_price, included = r.included, actual_amount = r.actual_amount, deleted_at = null
+    where p.id = r.id and p.job_id = p_job
+      and (p.position, p.name, p.category, p.basis, p.quantity, p.unit, p.unit_price, p.included, p.actual_amount, p.deleted_at)
+          is distinct from (r.position, r.name, r.category, r.basis, r.quantity, r.unit, r.unit_price, r.included, r.actual_amount,
+                            null::timestamptz);
+    if not found and not exists (select 1 from public.job_purchases p where p.id = r.id) then
+      insert into public.job_purchases (id, organization_id, job_id, position, name, category, basis, quantity, unit, unit_price,
+                                        included, actual_amount)
+      values (r.id, v_org, p_job, r.position, r.name, r.category, r.basis, r.quantity, r.unit, r.unit_price, r.included, r.actual_amount);
+    end if;
+  end loop;
+
+  return public.job_purchases_token(p_job);
+end;
+$$;
+
+revoke execute on function public.job_purchases_token(uuid), public.save_job_purchases(uuid, text, jsonb) from public, anon;
+grant execute on function public.job_purchases_token(uuid), public.save_job_purchases(uuid, text, jsonb) to authenticated;
+
 revoke execute on function public.change_job_status(uuid, text, text, jsonb, jsonb, text),
   public.create_job(uuid, text, uuid, uuid, text, numeric, jsonb, jsonb), public.duplicate_job(uuid, text) from public, anon;
 grant execute on function public.change_job_status(uuid, text, text, jsonb, jsonb, text),

@@ -46,7 +46,7 @@ export function JobField({ stage, def }: { stage: StepId; def: FieldDef }) {
   const disabled = !ws.editable;
   const set = (v: unknown) => ws.setField([stage, def.key], v);
   const label = tf(`${def.key}.label` as never);
-  const help = tf(`${def.key}.help` as never);
+  const help = tf.has(`${def.key}.help` as never) ? tf(`${def.key}.help` as never) : undefined;
 
   if (def.kind === "yesNo") {
     return (
@@ -56,6 +56,7 @@ export function JobField({ stage, def }: { stage: StepId; def: FieldDef }) {
             <YesNo
               {...a11y}
               name={id}
+              label={label}
               value={value as boolean | null}
               onChange={set}
               disabled={disabled}

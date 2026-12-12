@@ -54,7 +54,7 @@ export function StatusBadge({ status }: { status: "ok" | "below_target" | "loss"
     <span
       data-status={status}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-app border-2 px-2 py-1 text-sm font-bold text-ink",
+        "inline-flex w-fit items-center gap-1.5 rounded-app border-2 px-2 py-1 text-sm font-bold text-ink",
         cls,
       )}
     >
@@ -109,6 +109,16 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   );
 }
 
+function StageRow({ label, total, perHa }: { label: string; total: string; perHa: string }) {
+  return (
+    <div className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-line py-1.5 last:border-b-0">
+      <dt className="text-ink">{label}</dt>
+      <dd className="text-right text-ink tabular">{total}</dd>
+      <dd className="col-span-2 text-right text-sm text-ink tabular">{perHa}</dd>
+    </div>
+  );
+}
+
 /** A conta do serviço: painel da direita no computador e folha "Ver conta" no celular. */
 export function ResultBody({ onNavigate }: { onNavigate?: () => void }) {
   const ws = useJobWorkspace();
@@ -132,15 +142,17 @@ export function ResultBody({ onNavigate }: { onNavigate?: () => void }) {
       <h3 className="mt-1 text-base">{tp("stages")}</h3>
       <dl>
         {s.stages.map((st) => (
-          <Row
+          <StageRow
             key={st.key}
             label={ts(st.key)}
-            value={`${formatMoney(st.cost)} · ${ts("perHa", { value: formatMoney(st.perHa) })}`}
+            total={formatMoney(st.cost)}
+            perHa={ts("perHaShort", { value: formatMoney(st.perHa) })}
           />
         ))}
-        <Row
+        <StageRow
           label={tp("contingency")}
-          value={`${formatMoney(s.contingency)} · ${ts("perHa", { value: formatMoney(s.contingencyPerHa) })}`}
+          total={formatMoney(s.contingency)}
+          perHa={ts("perHaShort", { value: formatMoney(s.contingencyPerHa) })}
         />
       </dl>
     </div>

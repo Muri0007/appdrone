@@ -38,6 +38,8 @@ export type JobRecord = {
   inputsUpdatedAt: string;
   scenarios: unknown;
   purchases: PurchaseRecord[];
+  /** Versão da lista de compras que a tela carregou (confere no salvamento). */
+  purchasesToken: string;
 };
 
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
@@ -66,7 +68,7 @@ export async function loadJob(orgId: string, id: string): Promise<JobRecord | nu
   if (error) throw new Error(`Falha ao ler o serviço: ${error.message}`);
   if (!job || !isJobStatus(job.status)) return null;
 
-  const [inputs, purchases, client, property] = await Promise.all([
+  const [inputs, purchases, client, property, token] = await Promise.all([
     db.from("job_inputs").select("data, scenarios, updated_at").eq("job_id", id).maybeSingle(),
     db
       .from("job_purchases")
@@ -81,8 +83,9 @@ export async function loadJob(orgId: string, id: string): Promise<JobRecord | nu
     job.property_id
       ? db.from("properties").select("name").eq("id", job.property_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
+    db.rpc("job_purchases_token", { p_job: id }),
   ]);
-  for (const r of [inputs, purchases, client, property]) {
+  for (const r of [inputs, purchases, client, property, token]) {
     if (r.error) throw new Error(`Falha ao ler o serviço: ${r.error.message}`);
   }
   if (!inputs.data) return null;
@@ -106,6 +109,7 @@ export async function loadJob(orgId: string, id: string): Promise<JobRecord | nu
     inputsUpdatedAt: inputs.data.updated_at,
     scenarios: inputs.data.scenarios,
     purchases: (purchases.data ?? []).map((r) => purchaseFromRow(r as Row)),
+    purchasesToken: token.data ?? "0:",
   };
 }
 

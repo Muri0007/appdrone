@@ -275,6 +275,13 @@ describe("campos que dependem de Sim/Não", () => {
     ]);
   });
 
+  it("preço a praticar em branco vale 0 (automático): não é campo que falta", () => {
+    const d = example();
+    d.marketPricePerHa = null;
+    expect(paths(d)).toEqual([]);
+    expect(completeData(d)?.marketPricePerHa).toBe(0);
+  });
+
   it("erro por campo diz se está vazio ou com valor ruim", () => {
     const d = example();
     d.before.distanceKm = null;

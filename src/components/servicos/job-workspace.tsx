@@ -14,7 +14,7 @@ import { autoTitle } from "@/domain/jobs/title";
 import { canEditInputs, isFrozen, type JobRole, type JobStatus } from "@/domain/jobs/status";
 import { summaryOf, type JobSummary, type StageKey } from "@/domain/jobs/summary";
 import type { CompanySettings, Equipment } from "@/engine";
-import { saveJobAction } from "@/server/actions/jobs";
+import { saveJobAction, savePurchasesAction } from "@/server/actions/jobs";
 import { useShellStatus, type SaveState } from "@/components/shell/shell-status";
 
 export type WorkspaceJob = {
@@ -45,6 +45,8 @@ export type WorkspaceProps = {
   draft: JobDraft;
   inputsUpdatedAt: string;
   purchases: PurchaseRecord[];
+  /** Versão da lista de compras que o servidor tinha ao carregar. */
+  purchasesToken: string;
   settings: CompanySettings;
   equipment: Equipment;
   /** Valendo a foto da aprovação. */
@@ -70,6 +72,12 @@ type Workspace = {
   setField: (path: readonly (string | number)[], value: unknown) => void;
   patchDraft: (fn: (d: JobDraft) => JobDraft) => void;
   purchases: PurchaseRecord[];
+  /** Troca a lista de compras (salva sozinha). */
+  patchPurchases: (fn: (p: PurchaseRecord[]) => PurchaseRecord[]) => void;
+  /** O previsto das compras pode mudar (até "Aprovado"); depois só o realizado. */
+  purchasesEditable: boolean;
+  /** O realizado das compras pode ser informado (a partir de "Em andamento", até fechar). */
+  actualsEditable: boolean;
   settings: CompanySettings;
   equipment: Equipment;
   frozen: boolean;
@@ -96,7 +104,7 @@ type Workspace = {
   conflict: boolean;
   locked: boolean;
   /** Foi detectado um rascunho deste aparelho que não chegou ao servidor. */
-  recovery: { draft: JobDraft; header: JobHeader } | null;
+  recovery: { draft: JobDraft; header: JobHeader; purchases: PurchaseRecord[] } | null;
   applyRecovery: () => void;
   discardRecovery: () => void;
   /** Preço gravado × preço de hoje (aviso de parâmetro que mudou). */
@@ -136,6 +144,7 @@ export function JobWorkspace(props: WorkspaceProps) {
   const setShellJob = shell.setJob;
 
   const [draft, setDraft] = React.useState(props.draft);
+  const [purchases, setPurchasesState] = React.useState(props.purchases);
   const [header, setHeaderState] = React.useState(props.header);
   const [attempted, setAttempted] = React.useState<StageKey[]>([]);
   const [conflict, setConflict] = React.useState(false);
@@ -146,11 +155,14 @@ export function JobWorkspace(props: WorkspaceProps) {
 
   const editable = canEditInputs(job.status) && !locked;
   const headerEditable = !isFrozen(job.status) && !locked;
+  const purchasesEditable = editable;
+  const actualsEditable = !editable && headerEditable;
 
   // ── salvamento automático ──
   const token = React.useRef(props.inputsUpdatedAt);
-  const latest = React.useRef({ draft, header });
-  const dirty = React.useRef({ draft: false, header: false });
+  const listToken = React.useRef(props.purchasesToken);
+  const latest = React.useRef({ draft, header, purchases });
+  const dirty = React.useRef({ draft: false, header: false, purchases: false });
   const inFlight = React.useRef(false);
   const again = React.useRef(false);
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -162,7 +174,12 @@ export function JobWorkspace(props: WorkspaceProps) {
     try {
       window.localStorage.setItem(
         backupKey(job.id),
-        JSON.stringify({ ...latest.current, base: token.current, at: Date.now() }),
+        JSON.stringify({
+          ...latest.current,
+          base: token.current,
+          listBase: listToken.current,
+          at: Date.now(),
+        }),
       );
     } catch {
       // armazenamento cheio ou bloqueado: segue sem cópia local
@@ -190,77 +207,128 @@ export function JobWorkspace(props: WorkspaceProps) {
     }
     const sendDraft = dirty.current.draft && editable;
     const sendHeader = dirty.current.header && headerEditable;
-    if (!sendDraft && !sendHeader) return;
+    const sendList = dirty.current.purchases && (editable || actualsEditable);
+    if (!sendDraft && !sendHeader && !sendList) return;
     inFlight.current = true;
     setShellSave("saving");
-    dirty.current = { draft: false, header: false };
     const sent = latest.current;
-    const restore = () => {
-      dirty.current = {
-        draft: dirty.current.draft || sendDraft,
-        header: dirty.current.header || sendHeader,
-      };
+    dirty.current = {
+      draft: dirty.current.draft && !sendDraft,
+      header: dirty.current.header && !sendHeader,
+      purchases: dirty.current.purchases && !sendList,
+    };
+    const failed = { draft: false, header: false, purchases: false };
+    let conflictFound = false;
+    let lockedFound = false;
+    let otherError = false;
+    const classify = (error: string) => {
+      if (error === "conflict") conflictFound = true;
+      else if (error === "locked" || error === "closed") lockedFound = true;
+      else otherError = true;
     };
     try {
-      const res = await saveJobAction({
-        id: job.id,
-        expectedUpdatedAt: token.current,
-        ...(sendDraft ? { draft: sent.draft } : {}),
-        ...(sendHeader
-          ? {
-              header: {
-                title: sent.header.title,
-                cropTarget: sent.header.cropTarget || null,
-                clientId: sent.header.clientId,
-                propertyId: sent.header.propertyId,
-                plannedStart: sent.header.plannedStart,
-              },
-            }
-          : {}),
-      });
-      if (res.status === "success") {
-        token.current = res.inputsUpdatedAt;
-        retries.current = 0;
-        setStoredPrice(res.copies.pricePerHa);
-        if (!dirty.current.draft && !dirty.current.header) {
-          clearBackup();
-          setShellSave("saved");
+      if (sendDraft || sendHeader) {
+        const res = await saveJobAction({
+          id: job.id,
+          expectedUpdatedAt: token.current,
+          ...(sendDraft ? { draft: sent.draft } : {}),
+          ...(sendHeader
+            ? {
+                header: {
+                  title: sent.header.title,
+                  cropTarget: sent.header.cropTarget || null,
+                  clientId: sent.header.clientId,
+                  propertyId: sent.header.propertyId,
+                  plannedStart: sent.header.plannedStart,
+                },
+              }
+            : {}),
+        });
+        if (res.status === "success") {
+          token.current = res.inputsUpdatedAt;
+          setStoredPrice(res.copies.pricePerHa);
+        } else {
+          failed.draft = sendDraft;
+          failed.header = sendHeader;
+          classify(res.error);
         }
-      } else if (res.error === "conflict") {
-        restore();
-        stopped.current = true;
-        setConflict(true);
-        setShellSave("error");
-      } else if (res.error === "locked" || res.error === "closed") {
-        stopped.current = true;
-        setLocked(true);
-        setShellSave("error");
-      } else {
-        restore();
-        writeBackup();
-        setShellSave("error");
-        schedule(RETRY_MS[Math.min(retries.current++, RETRY_MS.length - 1)]);
+      }
+      if (sendList && !conflictFound && !lockedFound) {
+        const items = sent.purchases
+          .filter((p) => p.name.trim() !== "")
+          .map((p) => ({
+            id: p.id,
+            name: p.name.trim(),
+            category: p.category,
+            basis: p.basis,
+            quantity: p.quantity,
+            unit: p.unit,
+            unitPrice: p.unitPrice,
+            include: p.include,
+            actualAmount: p.actualAmount,
+          }));
+        const res = await savePurchasesAction({ id: job.id, token: listToken.current, items });
+        if (res.status === "success") {
+          listToken.current = res.token;
+          setStoredPrice(res.copies.pricePerHa);
+        } else {
+          failed.purchases = true;
+          classify(res.error);
+        }
       }
     } catch {
       // sem rede: guarda neste aparelho e tenta de novo
-      restore();
+      failed.draft = failed.draft || sendDraft;
+      failed.header = failed.header || sendHeader;
+      failed.purchases = failed.purchases || sendList;
+      otherError = true;
+    }
+    inFlight.current = false;
+    dirty.current = {
+      draft: dirty.current.draft || failed.draft,
+      header: dirty.current.header || failed.header,
+      purchases: dirty.current.purchases || failed.purchases,
+    };
+    const pending = dirty.current.draft || dirty.current.header || dirty.current.purchases;
+    if (conflictFound) {
+      stopped.current = true;
+      setConflict(true);
+      setShellSave("error");
+    } else if (lockedFound) {
+      stopped.current = true;
+      setLocked(true);
+      setShellSave("error");
+    } else if (otherError) {
       writeBackup();
       setShellSave(navigator.onLine ? "error" : "offline");
       schedule(RETRY_MS[Math.min(retries.current++, RETRY_MS.length - 1)]);
-    } finally {
-      inFlight.current = false;
-      if (again.current || dirty.current.draft || dirty.current.header) {
-        again.current = false;
-        if (!stopped.current && retries.current === 0) schedule(300);
+    } else {
+      retries.current = 0;
+      if (!pending) {
+        clearBackup();
+        setShellSave("saved");
       }
     }
-  }, [clearBackup, editable, headerEditable, job.id, schedule, setShellSave, writeBackup]);
+    if (!conflictFound && !lockedFound && !otherError && (again.current || pending)) {
+      again.current = false;
+      schedule(300);
+    }
+  }, [
+    actualsEditable,
+    clearBackup,
+    editable,
+    headerEditable,
+    job.id,
+    schedule,
+    setShellSave,
+    writeBackup,
+  ]);
   React.useEffect(() => {
     saveRef.current = flush;
   }, [flush]);
 
   const touch = React.useCallback(
-    (what: "draft" | "header") => {
+    (what: "draft" | "header" | "purchases") => {
       dirty.current[what] = true;
       latest.current = { ...latest.current };
       setShellSave("saving");
@@ -285,6 +353,17 @@ export function JobWorkspace(props: WorkspaceProps) {
     (path: readonly (string | number)[], value: unknown) =>
       patchDraft((d) => setIn(d, path, value)),
     [patchDraft],
+  );
+  const patchPurchases = React.useCallback(
+    (fn: (p: PurchaseRecord[]) => PurchaseRecord[]) => {
+      setPurchasesState((prev) => {
+        const next = fn(prev).map((p, i) => ({ ...p, position: i }));
+        latest.current = { ...latest.current, purchases: next };
+        return next;
+      });
+      touch("purchases");
+    },
+    [touch],
   );
   const createdOn = job.createdOn;
   const setHeader = React.useCallback(
@@ -314,28 +393,47 @@ export function JobWorkspace(props: WorkspaceProps) {
       try {
         const raw = window.localStorage.getItem(backupKey(job.id));
         if (!raw) return;
-        const b = JSON.parse(raw) as { draft: JobDraft; header: JobHeader; base: string };
+        const b = JSON.parse(raw) as {
+          draft: JobDraft;
+          header: JobHeader;
+          purchases: PurchaseRecord[];
+          base: string;
+          listBase: string;
+        };
         const same =
           JSON.stringify(b.draft) === JSON.stringify(props.draft) &&
-          sameHeader(b.header, props.header);
-        if (b.base !== props.inputsUpdatedAt || same) {
+          sameHeader(b.header, props.header) &&
+          JSON.stringify(b.purchases) === JSON.stringify(props.purchases);
+        if (b.base !== props.inputsUpdatedAt || b.listBase !== props.purchasesToken || same) {
           window.localStorage.removeItem(backupKey(job.id));
         } else {
-          setRecovery({ draft: b.draft, header: b.header });
+          setRecovery({ draft: b.draft, header: b.header, purchases: b.purchases });
         }
       } catch {
         // cópia ilegível: ignora
       }
     }, 0);
     return () => clearTimeout(id);
-  }, [job.id, props.draft, props.header, props.inputsUpdatedAt]);
+  }, [
+    job.id,
+    props.draft,
+    props.header,
+    props.purchases,
+    props.inputsUpdatedAt,
+    props.purchasesToken,
+  ]);
 
   const applyRecovery = React.useCallback(() => {
     if (!recovery) return;
     setDraft(recovery.draft);
     setHeaderState(recovery.header);
-    latest.current = { draft: recovery.draft, header: recovery.header };
-    dirty.current = { draft: true, header: true };
+    setPurchasesState(recovery.purchases);
+    latest.current = {
+      draft: recovery.draft,
+      header: recovery.header,
+      purchases: recovery.purchases,
+    };
+    dirty.current = { draft: true, header: true, purchases: true };
     setRecovery(null);
     schedule(200);
   }, [recovery, schedule]);
@@ -421,7 +519,10 @@ export function JobWorkspace(props: WorkspaceProps) {
     draft,
     setField,
     patchDraft,
-    purchases: props.purchases,
+    purchases,
+    patchPurchases,
+    purchasesEditable,
+    actualsEditable,
     settings,
     equipment,
     frozen: props.frozen,

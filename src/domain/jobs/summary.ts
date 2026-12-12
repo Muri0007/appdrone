@@ -80,3 +80,27 @@ export type JobListItem = {
   /** `true` = falta campo obrigatório (não há preço calculado). */
   incomplete: boolean;
 };
+
+export type PricePartKey =
+  "before" | "during" | "after" | "contingency" | "deductions" | "pilot" | "profit";
+
+/**
+ * Para onde vai cada hectare do preço praticado: custo de cada etapa, contingência, impostos e taxas, parte do piloto e
+ * lucro do dono. Só divide os valores que o motor já calculou pela área (sem fórmula nova); a soma fecha com o preço
+ * praticado (conferido em teste).
+ */
+export function pricePartsOf(
+  result: JobResult,
+  areaHa: number,
+): { key: PricePartKey; perHa: number }[] {
+  const p = result.pricing;
+  return [
+    { key: "before", perHa: p.stages.before.perHa },
+    { key: "during", perHa: p.stages.during.perHa },
+    { key: "after", perHa: p.stages.after.perHa },
+    { key: "contingency", perHa: p.contingencyPerHa },
+    { key: "deductions", perHa: p.deductions / areaHa },
+    { key: "pilot", perHa: p.pilotEarnings / areaHa },
+    { key: "profit", perHa: p.ownerProfit / areaHa },
+  ];
+}

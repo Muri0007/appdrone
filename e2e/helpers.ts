@@ -269,3 +269,14 @@ export async function resetServicos(orgId: string): Promise<void> {
   if (!res.ok)
     throw new Error(`Limpar purchase_templates falhou: ${res.status} ${await res.text()}`);
 }
+
+/** Muda alguns parâmetros da empresa sem mexer nos equipamentos nem nos serviços. */
+export async function updateSettings(orgId: string, patch: object): Promise<void> {
+  const read = await adminRest(`org_settings?organization_id=eq.${orgId}&select=data`);
+  const [row] = (await read.json()) as { data: object }[];
+  const res = await adminRest(`org_settings?organization_id=eq.${orgId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ data: { ...row.data, ...patch } }),
+  });
+  if (!res.ok) throw new Error(`Mudar parâmetros falhou: ${res.status} ${await res.text()}`);
+}

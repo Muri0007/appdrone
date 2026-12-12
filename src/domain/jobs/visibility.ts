@@ -27,6 +27,8 @@ export const isVisible = (d: JobDraft, path: string) => VISIBLE_WHEN[path]?.(d) 
 export function fillHidden(d: JobDraft): JobDraft {
   let out: JobDraft | null = null;
   const edit = () => (out ??= structuredClone(d));
+  // "Preço a praticar" em branco = automático (o sugerido, arredondado para cima), igual a 0.
+  if (d.marketPricePerHa === null) edit().marketPricePerHa = 0;
   for (const path of Object.keys(VISIBLE_WHEN)) {
     if (isVisible(d, path)) continue;
     const [section, key] = path.split(".") as ["before" | "after", string];

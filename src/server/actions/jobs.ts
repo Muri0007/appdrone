@@ -222,6 +222,70 @@ export async function saveJobAction(input: unknown): Promise<SaveJobResult> {
   };
 }
 
+// ───────────────────────── Compras ─────────────────────────
+const purchasesInput = z.object({
+  id: z.uuid(),
+  /** Versão da lista que a tela carregou (confere conflito entre aparelhos). */
+  token: z.string().max(100),
+  items: z.array(jobPurchaseSchema.extend({ id: z.uuid() })).max(100),
+});
+export type SavePurchasesResult =
+  { status: "success"; token: string; copies: JobCopiesView; missing: number } | Fail;
+
+/** Salva a lista de compras inteira (a ordem é a da lista) e atualiza o preço guardado no serviço. */
+export async function savePurchasesAction(input: unknown): Promise<SavePurchasesResult> {
+  const { membership } = await requireMember();
+  const request = purchasesInput.safeParse(input);
+  if (!request.success) return fail("generic");
+  const { id, token, items } = request.data;
+  const orgId = membership.orgId;
+  const db = await createClient();
+
+  const { data: newToken, error } = await db.rpc("save_job_purchases", {
+    p_job: id,
+    p_token: token,
+    p_items: items as unknown as Json,
+  });
+  if (error) {
+    if (error.hint === "conflict") {
+      const { data: current } = await db.rpc("job_purchases_token", { p_job: id });
+      return fail("conflict", { currentUpdatedAt: current ?? null });
+    }
+    return fail(jobErrorOf(error));
+  }
+
+  const job = await loadJob(orgId, id);
+  if (!job) return fail("notFound");
+  const ctx = await loadCalcContext(orgId, job);
+  const calc = calculateJob({
+    draft: job.draft,
+    purchases: purchasesForEngine(job.purchases),
+    settings: ctx.settings,
+    equipment: ctx.equipment,
+  });
+  const copies = jobCopies(calc, job.draft.before.areaHa);
+  const { error: copyError } = await db
+    .from("jobs")
+    .update(copies as never)
+    .eq("id", id)
+    .eq("organization_id", orgId);
+  if (copyError) return fail(jobErrorOf(copyError));
+  revalidatePath("/servicos");
+  return {
+    status: "success",
+    token: newToken ?? job.purchasesToken,
+    copies: {
+      areaHa: copies.area_ha,
+      pricePerHa: copies.price_per_ha,
+      adoptedPricePerHa: copies.adopted_price_per_ha,
+      totalCost: copies.total_cost,
+      priceStatus: copies.price_status,
+      engineVersion: copies.engine_version,
+    },
+    missing: calc.ok ? 0 : calc.missing.length,
+  };
+}
+
 // ───────────────────────── Mudar a situação ─────────────────────────
 const statusInput = z.object({
   id: z.uuid(),

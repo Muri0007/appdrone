@@ -1310,6 +1310,7 @@ export type Database = {
         Returns: string;
       };
       duplicate_job: { Args: { p_job: string; p_title: string }; Returns: string };
+      job_purchases_token: { Args: { p_job: string }; Returns: string };
       my_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1335,6 +1336,10 @@ export type Database = {
         Returns: boolean;
       };
       revoke_my_session: { Args: { p_session_id: string }; Returns: boolean };
+      save_job_purchases: {
+        Args: { p_items: Json; p_job: string; p_token: string };
+        Returns: string;
+      };
     };
     Enums: {
       org_role: "owner" | "admin" | "member";

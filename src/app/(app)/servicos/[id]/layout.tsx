@@ -28,7 +28,7 @@ export default async function JobLayout({ children, params }: LayoutProps<"/serv
 
   return (
     <JobWorkspace
-      key={`${job.id}:${job.inputsUpdatedAt}:${job.status}`}
+      key={`${job.id}:${job.inputsUpdatedAt}:${job.purchasesToken}:${job.status}`}
       job={{
         id: job.id,
         title: job.title,
@@ -46,6 +46,7 @@ export default async function JobLayout({ children, params }: LayoutProps<"/serv
       draft={job.draft}
       inputsUpdatedAt={job.inputsUpdatedAt}
       purchases={job.purchases}
+      purchasesToken={job.purchasesToken}
       settings={ctx.settings}
       equipment={ctx.equipment}
       frozen={ctx.frozen}
