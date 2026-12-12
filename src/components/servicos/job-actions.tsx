@@ -29,6 +29,7 @@ import {
 } from "@/server/actions/jobs";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { StartQuoteButton } from "@/components/quotes/start-quote-button";
 import { FieldWithHelp, TextArea } from "@/components/ui/field";
 import { useJobWorkspace } from "./job-workspace";
 
@@ -192,6 +193,19 @@ export function MoveProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Em Rascunho e Orçado o passo principal é a proposta; "Marcar como orçado" e "Aprovar" ficam em "Mais ações". */
+const quoteFirst = (status: JobStatus) => status === "draft" || status === "quoted";
+
+/** Botão principal do Resumo: "Fazer proposta" (Rascunho e Orçado) ou o próximo passo da situação. */
+export function PrimaryAction() {
+  const ws = useJobWorkspace();
+  if (ws.job.archived) return null;
+  if (quoteFirst(ws.job.status)) {
+    return <StartQuoteButton mode="start" jobId={ws.job.id} before={ws.settle} size="field" />;
+  }
+  return <AdvanceButton />;
+}
+
 /** Botão principal do Resumo: o próximo passo da situação (orçar, aprovar, começar, concluir, fechar). */
 export function AdvanceButton() {
   const ws = useJobWorkspace();
@@ -224,7 +238,7 @@ export function MoreActions() {
   const [confirmRemove, setConfirmRemove] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const others = availableTransitions(ws.job.status, ws.role).filter(
-    (tr) => !isForward(tr.from, tr.to),
+    (tr) => !isForward(tr.from, tr.to) || quoteFirst(ws.job.status),
   );
 
   async function after(

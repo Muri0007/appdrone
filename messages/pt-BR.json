@@ -2073,7 +2073,8 @@
       "next": "Ver cenários",
       "explore": "Explorar",
       "extrasLink": "Imprevistos",
-      "scenariosLink": "Cenários"
+      "scenariosLink": "Cenários",
+      "quotesLink": "Propostas deste serviço"
     },
     "explain": {
       "title": "Por que este valor?",
@@ -2149,7 +2150,9 @@
       "removeConfirm": "Excluir mesmo",
       "removed": "Rascunho excluído.",
       "history": "Ver o histórico",
-      "none": "Nenhuma outra ação disponível."
+      "none": "Nenhuma outra ação disponível.",
+      "makeQuote": "Fazer proposta",
+      "makeQuoteOpening": "Abrindo a proposta…"
     },
     "history": {
       "title": "Histórico",
@@ -2357,6 +2360,159 @@
         "invalid": "Confira este campo.",
         "generic": "Não foi possível salvar. Tente de novo em instantes."
       }
+    },
+    "status": {
+      "draft": "Rascunho",
+      "issued": "Emitida",
+      "accepted": "Aceita",
+      "rejected": "Recusada",
+      "superseded": "Substituída",
+      "expired": "Expirada"
+    },
+    "errors": {
+      "generic": "Não foi possível concluir. Tente de novo em instantes.",
+      "notFound": "Não encontramos esta proposta. Ela pode ter sido removida.",
+      "notAllowed": "Você não tem permissão para isto.",
+      "jobLocked": "O serviço não aceita proposta nova nesta situação.",
+      "alreadyIssued": "Esta proposta já foi emitida em outro aparelho. Atualize a página.",
+      "clientRequired": "Escolha o cliente e a propriedade do serviço.",
+      "incomplete": "Faltam campos obrigatórios do serviço.",
+      "invalidOptions": "Confira a validade e os textos da proposta.",
+      "logoCopy": "Não foi possível copiar o logotipo. Tente de novo ou troque o logotipo em Modelo da proposta.",
+      "rateLimited": "Muitas tentativas. Espere alguns minutos."
+    },
+    "view": {
+      "cnpj": "CNPJ {value}",
+      "cpf": "CPF {value}",
+      "number": "Proposta {number}, versão {version}",
+      "draftNumber": "Proposta nova (o número sai ao emitir)",
+      "issuedOn": "Data: {date}",
+      "for": "Para",
+      "area": "{area} ha",
+      "rate": "calda de {rate} L/ha",
+      "fieldDays": "Prazo estimado: {days, plural, one {# dia} other {# dias}} de campo",
+      "perHectare": "{price} por hectare",
+      "total": "Valor total",
+      "conditions": "Condições",
+      "payment": "Pagamento",
+      "validity": "Validade",
+      "notes": "Observações",
+      "stamp": {
+        "issued": "Válida até {date}",
+        "expired": "Expirada em {date}",
+        "accepted": "Aceita em {date} por {name}",
+        "acceptedPlain": "Aceita",
+        "rejected": "Recusada",
+        "rejectedOn": "Recusada em {date}",
+        "superseded": "Substituída por uma versão mais nova",
+        "revoked": "A empresa desativou este link",
+        "preview": "Prévia: ainda não emitida"
+      }
+    },
+    "list": {
+      "title": "Propostas deste serviço",
+      "back": "Voltar ao Resumo",
+      "empty": "Nenhuma proposta deste serviço. Faça a primeira em 1 minuto.",
+      "make": "Fazer proposta",
+      "newVersion": "Nova versão",
+      "opening": "Abrindo…",
+      "open": "Abrir",
+      "rowTitle": "Proposta {number}, versão {version}",
+      "draftTitle": "Proposta nova",
+      "total": "Total {value}",
+      "acceptedBy": "Aceita por {name} em {date}",
+      "issuedOn": "Emitida em {date}",
+      "validUntil": "válida até {date}",
+      "expiredOn": "expirou em {date}",
+      "rejectedOn": "Recusada em {date}",
+      "supersededOn": "Substituída em {date}",
+      "draftNote": "Ainda não emitida: o número sai ao emitir.",
+      "locked": "Este serviço está {status}: não aceita proposta nova.",
+      "errors": "Não foi possível abrir a proposta."
+    },
+    "editor": {
+      "title": "Proposta nova",
+      "tabEdit": "Editar",
+      "tabPreview": "Prévia",
+      "back": "Propostas do serviço",
+      "before": {
+        "title": "Antes de emitir",
+        "ok": "Tudo certo para emitir.",
+        "fix": "Resolver",
+        "review": "Revisar",
+        "jobStatus": "O serviço está {status}. Só serviços em Rascunho, Orçado ou Aprovado aceitam proposta.",
+        "client": "Escolha o cliente do serviço.",
+        "property": "Escolha a propriedade do serviço.",
+        "incomplete": "Faltam campos obrigatórios no serviço. Complete o Resumo para ter o preço.",
+        "gap": {
+          "drone": "Cadastre pelo menos um drone.",
+          "battery": "Cadastre o kit de baterias de cada drone.",
+          "vehicle": "Cadastre o veículo.",
+          "generator": "Cadastre o gerador ou marque que você não tem."
+        },
+        "examples": "{count, plural, one {# valor de exemplo entra no preço} other {# valores de exemplo entram no preço}}: {area}{names}.",
+        "areas": {
+          "settings": "Parâmetros da empresa",
+          "drones": "Drones",
+          "generator": "Gerador",
+          "vehicle": "Veículo",
+          "mapping": "Drone de mapeamento",
+          "ppe": "EPIs",
+          "support": "Equipamentos de apoio"
+        },
+        "warnLoss": "Este preço dá prejuízo. O app pede sua confirmação ao emitir. O cliente nunca vê isto.",
+        "warnBelow": "O preço está abaixo da margem que você deseja. O cliente não vê isto.",
+        "warnLogo": "O logotipo é WebP: aparece no link, mas não no PDF.",
+        "changeLogo": "Trocar logotipo"
+      },
+      "items": {
+        "title": "Itens que aparecem",
+        "help": "Escolha o que o cliente vê. O que está incluso vem do serviço.",
+        "show": "Mostrar {item}",
+        "now": "Neste serviço: {status}."
+      },
+      "conditions": {
+        "title": "Condições",
+        "validity": "Validade",
+        "days": "dias",
+        "payment": "Forma de pagamento",
+        "paymentHelp": "Por exemplo, Pix ou boleto. O prazo em dias vem dos Parâmetros.",
+        "notes": "Observações para o cliente",
+        "notesHelp": "Aparecem no fim da proposta. Até 500 letras."
+      },
+      "price": {
+        "line": "Preço: {price} por hectare, {total} no total.",
+        "change": "O preço muda no Resumo do serviço.",
+        "link": "Abrir o Resumo"
+      },
+      "emit": "Emitir proposta",
+      "emitting": "Emitindo…",
+      "emitHelp": "Resolva os itens de “Antes de emitir” para liberar.",
+      "emitted": "Proposta {number} emitida.",
+      "loss": {
+        "title": "Este preço dá prejuízo. Emitir mesmo assim?",
+        "body": "O custo total é maior que o valor da proposta. O cliente não vê custo nem lucro.",
+        "confirm": "Emitir mesmo assim",
+        "cancel": "Voltar"
+      },
+      "discard": "Descartar rascunho",
+      "discardAsk": "Descartar este rascunho? Nenhum número é gasto.",
+      "discardConfirm": "Descartar",
+      "discarded": "Rascunho descartado.",
+      "saving": "Salvando…",
+      "saved": "Rascunho salvo",
+      "noPreview": "A prévia aparece quando o serviço tiver todos os campos obrigatórios.",
+      "placeholder": {
+        "client": "(escolha o cliente)",
+        "property": "(escolha a propriedade)"
+      }
+    },
+    "issued": {
+      "title": "Proposta {number}, versão {version}",
+      "back": "Propostas do serviço",
+      "newVersion": "Nova versão",
+      "newVersionHelp": "Faz um rascunho com as mesmas escolhas. A versão emitida continua valendo até você emitir a nova.",
+      "frozen": "Esta proposta já foi emitida e não muda mais. O preço e os textos ficam como estavam no dia da emissão, mesmo que você mude Parâmetros ou equipamentos depois."
     }
   }
 }

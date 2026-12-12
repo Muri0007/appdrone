@@ -4,6 +4,7 @@
  * não pode sair com número inventado (critério de aceite da F4). Preço abaixo do mínimo não bloqueia: é decisão do dono.
  */
 import { HREF } from "@/domain/cadastros/checklist";
+import type { JobGap } from "@/domain/jobs/readiness";
 import type { JobStatus } from "@/domain/jobs/status";
 import { jobAcceptsQuote } from "./status";
 
@@ -17,8 +18,10 @@ export type EmitBlocker =
   | { kind: "jobStatus" }
   | { kind: "client" }
   | { kind: "property" }
-  | { kind: "area" }
-  | { kind: "price" }
+  /** Faltam campos obrigatórios do serviço (o Resumo mostra quais). */
+  | { kind: "incomplete" }
+  /** Falta cadastrar drone, kit de baterias, veículo ou gerador. */
+  | { kind: "gap"; gap: JobGap; href: string }
   | ({ kind: "examples" } & ExampleUse);
 
 export type EmitWarning = { kind: "loss" } | { kind: "belowTarget" } | { kind: "logoFormat" };
@@ -66,15 +69,56 @@ export function examplesInUse(i: {
   return uses;
 }
 
+/** O que `marksOf` precisa do cadastro (o `EquipmentState` do servidor serve como está). */
+type Flags = { flags: readonly string[] };
+export type MarksSource = {
+  settings: Flags & { noGenerator: boolean };
+  drones: { id: string; values: { name: string }; flags: readonly string[]; kit: Flags | null }[];
+  generator: Flags | null;
+  vehicle: Flags | null;
+  mapping: Flags | null;
+  ppe: Flags[];
+  support: Flags[];
+};
+
+const total = (rows: Flags[]) => rows.reduce((n, r) => n + r.flags.length, 0);
+
+/** Conta os valores de exemplo que cada cadastro ainda tem. */
+export function marksOf(s: MarksSource): ExampleMarks {
+  return {
+    settings: s.settings.flags.length,
+    noGenerator: s.settings.noGenerator,
+    drones: s.drones.map((d) => ({
+      id: d.id,
+      name: d.values.name,
+      flags: d.flags.length,
+      kitFlags: d.kit ? d.kit.flags.length : 0,
+    })),
+    generator: s.generator ? s.generator.flags.length : null,
+    vehicle: s.vehicle ? s.vehicle.flags.length : null,
+    mappingDrone: s.mapping ? s.mapping.flags.length : null,
+    ppe: total(s.ppe),
+    support: total(s.support),
+  };
+}
+
 export type EmitCheckInput = {
   job: {
     status: JobStatus;
     clientId: string | null;
     propertyId: string | null;
-    areaHa: number | null;
-    adoptedPricePerHa: number | null;
+    /** O motor consegue calcular o serviço (área e preço saem do cálculo). */
+    calculable: boolean;
   };
+  gaps?: JobGap[];
   examples: ExampleUse[];
+};
+
+const GAP_HREF: Record<JobGap, string> = {
+  drone: HREF.drones,
+  battery: HREF.drones,
+  vehicle: HREF.vehicle,
+  generator: HREF.generator,
 };
 
 export function emitBlockers(i: EmitCheckInput): EmitBlocker[] {
@@ -82,8 +126,8 @@ export function emitBlockers(i: EmitCheckInput): EmitBlocker[] {
   if (!jobAcceptsQuote(i.job.status)) out.push({ kind: "jobStatus" });
   if (!i.job.clientId) out.push({ kind: "client" });
   if (!i.job.propertyId) out.push({ kind: "property" });
-  if (i.job.areaHa === null || !(i.job.areaHa > 0)) out.push({ kind: "area" });
-  if (i.job.adoptedPricePerHa === null) out.push({ kind: "price" });
+  if (!i.job.calculable) out.push({ kind: "incomplete" });
+  for (const gap of i.gaps ?? []) out.push({ kind: "gap", gap, href: GAP_HREF[gap] });
   for (const e of i.examples) out.push({ kind: "examples", ...e });
   return out;
 }

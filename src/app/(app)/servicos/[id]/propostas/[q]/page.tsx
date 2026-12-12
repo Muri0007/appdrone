@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { z } from "zod";
+import { QuoteDocumentView } from "@/components/quotes/quote-document";
+import { QuoteEditor } from "@/components/quotes/quote-editor";
+import { QuoteStatusBadge } from "@/components/quotes/quote-status";
+import { StartQuoteButton } from "@/components/quotes/start-quote-button";
+import { todayBR } from "@/domain/quotes/dates";
+import { parseQuoteOptions } from "@/domain/quotes/options";
+import { formatQuoteNumber } from "@/domain/quotes/share";
+import { canStartNewVersion, displayStatus } from "@/domain/quotes/status";
+import { requireMember } from "@/server/auth/organization";
+import { planEmission, previewSourceOf } from "@/server/quotes/emission";
+import { listJobQuotes, loadQuote, signedLogoUrl } from "@/server/quotes/quotes";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("quotes.editor");
+  return { title: t("title") };
+}
+
+/**
+ * Uma proposta do serviço. Rascunho: editor com prévia e "Antes de emitir". Emitida (e as demais situações): o
+ * documento como o cliente vê, congelado, e as ações da versão.
+ */
+export default async function QuotePage({ params }: PageProps<"/servicos/[id]/propostas/[q]">) {
+  const { id, q } = await params;
+  if (!z.uuid().safeParse(id).success || !z.uuid().safeParse(q).success) notFound();
+  const { membership } = await requireMember();
+  const quote = await loadQuote(membership.orgId, id, q);
+  if (!quote) notFound();
+  const tl = await getTranslations("quotes.list");
+
+  const back = (
+    <Link
+      href={`/servicos/${id}/propostas`}
+      className="-ml-2 inline-flex min-h-touch items-center self-start px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+    >
+      {tl("title")}
+    </Link>
+  );
+
+  if (quote.status === "draft") {
+    const plan = await planEmission(membership.orgId, id);
+    if (!plan) notFound();
+    const t = await getTranslations("quotes.editor");
+    return (
+      <div className="flex flex-col gap-4">
+        {back}
+        <h2 className="flex flex-wrap items-center gap-3 text-xl">
+          {t("title")}
+          <QuoteStatusBadge status="draft" />
+        </h2>
+        <QuoteEditor
+          jobId={id}
+          jobStatus={plan.job.status}
+          quoteId={quote.id}
+          options={parseQuoteOptions(quote.options, plan.template.settings)}
+          settings={plan.template.settings}
+          company={plan.template.company}
+          logoUrl={plan.template.logoUrl}
+          preview={previewSourceOf(plan)}
+          blockers={plan.blockers}
+          warnings={plan.warnings}
+        />
+      </div>
+    );
+  }
+
+  const t = await getTranslations("quotes.issued");
+  const [all, plan, logoUrl] = await Promise.all([
+    listJobQuotes(membership.orgId, id),
+    planEmission(membership.orgId, id),
+    signedLogoUrl(quote.logoPath),
+  ]);
+  const shown = displayStatus(quote.status, quote.validUntil, todayBR());
+  const canNew =
+    plan !== null &&
+    canStartNewVersion(
+      shown,
+      plan.job.status,
+      all.some((x) => x.status === "draft"),
+    );
+  const number = quote.number ?? 0;
+  const version = quote.version ?? 1;
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      {back}
+      <h2 className="flex flex-wrap items-center gap-3 text-xl">
+        {t("title", { number: formatQuoteNumber(number), version })}
+        <QuoteStatusBadge status={shown} />
+      </h2>
+      <p className="max-w-prose rounded-app border-2 border-line-strong p-3">{t("frozen")}</p>
+      {quote.document ? (
+        <QuoteDocumentView
+          document={quote.document}
+          number={number}
+          version={version}
+          state={shown}
+          acceptance={quote.acceptance}
+          closedAt={quote.rejectedAt ?? quote.supersededAt}
+          logoUrl={logoUrl}
+        />
+      ) : null}
+      {canNew ? (
+        <div className="flex flex-col items-start gap-2 border-t border-line pt-4">
+          <StartQuoteButton mode="newVersion" jobId={id} quoteId={quote.id} variant="secondary" />
+          <p className="max-w-prose text-sm">{t("newVersionHelp")}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}

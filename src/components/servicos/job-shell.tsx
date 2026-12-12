@@ -88,10 +88,15 @@ export function JobShell({ children }: { children: React.ReactNode }) {
   const ws = useJobWorkspace();
   const t = useTranslations("jobs");
   // As grades de Cenários são largas: nessa tela o painel do lado sai (o preço segue no topo) e a página usa a largura toda.
-  const wide = usePathname().endsWith("/cenarios");
+  const pathname = usePathname();
+  const wide = pathname.endsWith("/cenarios");
+  // Propostas têm tela própria (editor com prévia): sem faixa de etapas nem painel da conta.
+  const slim = pathname.includes("/propostas");
   return (
     <MoveProvider>
-      <div className={wide ? undefined : "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"}>
+      <div
+        className={wide || slim ? undefined : "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"}
+      >
         <div className="min-w-0">
           <div className="mb-4 flex flex-col items-start gap-2">
             <Link
@@ -112,11 +117,11 @@ export function JobShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <Banners />
-          <StepStrip />
+          {slim ? null : <StepStrip />}
           <div className="pt-6 pb-32 lg:pb-8">{children}</div>
         </div>
-        {wide ? null : <ResultPanel />}
-        <ResultBar />
+        {wide || slim ? null : <ResultPanel />}
+        {slim ? null : <ResultBar />}
       </div>
     </MoveProvider>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emitBlockers, emitWarnings, examplesInUse, type ExampleMarks } from "./blockers";
+import { emitBlockers, emitWarnings, examplesInUse, marksOf, type ExampleMarks } from "./blockers";
 import { isLikelyBot, formatQuoteNumber, whatsappPhone, whatsappUrl } from "./share";
 
 const clean: ExampleMarks = {
@@ -61,33 +61,68 @@ describe("valores de exemplo que o serviço usa", () => {
   });
 });
 
+describe("contagem de exemplos por cadastro", () => {
+  it("soma as marcas de cada cadastro; sem cadastro = nulo", () => {
+    const f = (...flags: string[]) => ({ flags });
+    expect(
+      marksOf({
+        settings: { flags: ["a", "b", "c"], noGenerator: true },
+        drones: [
+          { id: "d1", values: { name: "T70P" }, flags: ["x"], kit: f("k1", "k2") },
+          { id: "d2", values: { name: "T50" }, flags: [], kit: null },
+        ],
+        generator: null,
+        vehicle: f("v"),
+        mapping: f(),
+        ppe: [f("p1"), f("p2", "p3")],
+        support: [],
+      }),
+    ).toEqual({
+      settings: 3,
+      noGenerator: true,
+      drones: [
+        { id: "d1", name: "T70P", flags: 1, kitFlags: 2 },
+        { id: "d2", name: "T50", flags: 0, kitFlags: 0 },
+      ],
+      generator: null,
+      vehicle: 1,
+      mappingDrone: 0,
+      ppe: 3,
+      support: 0,
+    });
+  });
+});
+
 describe("o que impede de emitir", () => {
-  const ok = {
-    status: "draft" as const,
-    clientId: "c",
-    propertyId: "p",
-    areaHa: 200,
-    adoptedPricePerHa: 120,
-  };
+  const ok = { status: "draft" as const, clientId: "c", propertyId: "p", calculable: true };
   it("serviço completo e sem exemplo: pode emitir", () => {
     expect(emitBlockers({ job: ok, examples: [] })).toEqual([]);
     expect(emitBlockers({ job: { ...ok, status: "approved" }, examples: [] })).toEqual([]);
   });
   it("cada falta aparece, na ordem", () => {
-    const kinds = emitBlockers({
-      job: {
-        status: "in_progress",
-        clientId: null,
-        propertyId: null,
-        areaHa: null,
-        adoptedPricePerHa: null,
-      },
+    const blockers = emitBlockers({
+      job: { status: "in_progress", clientId: null, propertyId: null, calculable: false },
+      gaps: ["battery", "generator"],
       examples: use({ settings: 2 }),
-    }).map((b) => b.kind);
-    expect(kinds).toEqual(["jobStatus", "client", "property", "area", "price", "examples"]);
+    });
+    expect(blockers.map((b) => b.kind)).toEqual([
+      "jobStatus",
+      "client",
+      "property",
+      "incomplete",
+      "gap",
+      "gap",
+      "examples",
+    ]);
+    expect(blockers.filter((b) => b.kind === "gap")).toEqual([
+      { kind: "gap", gap: "battery", href: "/mais/equipamentos/drones" },
+      { kind: "gap", gap: "generator", href: "/mais/equipamentos/gerador" },
+    ]);
   });
-  it("área zero ou negativa também falta", () => {
-    expect(emitBlockers({ job: { ...ok, areaHa: 0 }, examples: [] })).toEqual([{ kind: "area" }]);
+  it("serviço que o motor não calcula (campo obrigatório vazio) bloqueia", () => {
+    expect(emitBlockers({ job: { ...ok, calculable: false }, examples: [] })).toEqual([
+      { kind: "incomplete" },
+    ]);
   });
   it("avisos que não bloqueiam", () => {
     expect(emitWarnings({ priceStatus: "ok", logoPath: "a/logo.png" })).toEqual([]);
