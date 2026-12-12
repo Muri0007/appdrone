@@ -1846,7 +1846,26 @@
       "dronesHelp": "Escolha de 1 a 3. A área é dividida entre eles pela produtividade de cada um.",
       "dronesRemoved": "Um drone deste serviço foi removido dos cadastros e saiu da lista. Confira os drones usados.",
       "optional": "opcional",
-      "ppeMode": "Como contar os EPIs"
+      "ppeMode": "Como contar os EPIs",
+      "newClientTitle": "Novo cliente",
+      "newPropertyTitle": "Nova propriedade",
+      "newName": "Nome",
+      "create": "Cadastrar",
+      "cancel": "Cancelar",
+      "noOptionClient": "Sem cliente ainda",
+      "noOptionProperty": "Sem propriedade",
+      "chooseClient": "Escolha o cliente",
+      "chooseProperty": "Escolha a propriedade",
+      "newProperty": "Nova propriedade",
+      "suggestArea": "Usar {area} ha da propriedade",
+      "needClientFirst": "Escolha o cliente para ver as propriedades dele.",
+      "productName": "Produto",
+      "productDose": "Dose por ha",
+      "productUnit": "Unidade",
+      "productPrice": "Preço por unidade",
+      "dronePicked": "{count} de 3 escolhidos",
+      "droneLimit": "Você já escolheu 3 drones.",
+      "droneOrder": "Escolhido em {n}º lugar"
     },
     "choices": {
       "ppeMode": {
@@ -1874,12 +1893,23 @@
       "price": "Preço sugerido por hectare",
       "minimum": "Preço mínimo (lucro zero)",
       "days": "Dias de campo",
-      "unavailable": "Preencha os campos obrigatórios para ver o preço."
+      "unavailable": "Preencha os campos obrigatórios para ver o preço.",
+      "tooBig": "Algum número está grande demais para a conta. Confira os valores.",
+      "lossShort": "Prejuízo",
+      "belowShort": "Abaixo da margem"
     },
     "panel": {
       "title": "Resultado",
       "stageCosts": "Custos desta etapa",
-      "stageTotal": "Total da etapa"
+      "stageTotal": "Total da etapa",
+      "price": "Preço a praticar",
+      "suggested": "Preço sugerido",
+      "direct": "Custo direto",
+      "contingency": "Contingência",
+      "stages": "Por etapa",
+      "status": "Situação da margem",
+      "hours": "Horas de voo",
+      "empty": "Quando os campos obrigatórios estiverem preenchidos, a conta aparece aqui."
     },
     "save": {
       "conflict": "Este serviço mudou em outro aparelho.",
@@ -1915,6 +1945,56 @@
       "onlyDraft": "Só rascunho pode ser excluído.",
       "nameRequired": "Dê um nome ao serviço.",
       "alreadyExists": "Já existe um item com este nome."
+    },
+    "header": {
+      "back": "Serviços",
+      "archivedChip": "Arquivado",
+      "menu": "Mais ações"
+    },
+    "list": {
+      "new": "Novo serviço",
+      "emptyTitle": "Nenhum serviço ainda",
+      "emptyBody": "Crie o primeiro serviço para ver quanto custa e quanto cobrar por hectare.",
+      "noResultsTitle": "Nenhum serviço encontrado",
+      "noResultsBody": "Tire algum filtro ou mude a busca.",
+      "clearFilters": "Limpar filtros",
+      "searchLabel": "Buscar serviço",
+      "searchPlaceholder": "Buscar por nome, cliente ou propriedade",
+      "searchClear": "Limpar a busca",
+      "statusLabel": "Situação",
+      "statusAll": "Todas",
+      "monthLabel": "Mês",
+      "archivedLabel": "Mostrar arquivados",
+      "listLabel": "Serviços",
+      "showMore": "Mostrar mais",
+      "showing": "Mostrando {shown} serviços",
+      "incomplete": "Faltam campos",
+      "noClient": "Sem cliente",
+      "archivedTag": "Arquivado",
+      "ha": "{value} ha",
+      "startOn": "início {date}",
+      "createdOn": "criado em {date}",
+      "missingEquipment": "Para criar o primeiro serviço, cadastre antes: {items}.",
+      "goEquipment": "Ir para os equipamentos",
+      "count": "{count, plural, one {1 serviço} other {# serviços}}",
+      "priceNote": "{price} por ha"
+    },
+    "gaps": {
+      "drone": "um drone",
+      "battery": "o kit de baterias do drone",
+      "vehicle": "o veículo",
+      "generator": "o gerador (ou marque Não tenho)"
+    },
+    "new": {
+      "title": "Novo serviço",
+      "intro": "Comece com o que você já sabe. O resto você completa depois: o serviço fica salvo como rascunho.",
+      "create": "Criar serviço",
+      "creating": "Criando…",
+      "fromLast": "Os valores começam iguais aos do seu último serviço.",
+      "fromSheet": "Como é o primeiro serviço, os valores começam com os da planilha. Ajuste ao seu caso.",
+      "equipmentTitle": "Antes do primeiro serviço, cadastre os equipamentos",
+      "equipmentBody": "Sem eles a conta usaria peças de exemplo sem avisar. Falta cadastrar: {items}.",
+      "cropPlaceholder": "Ex.: soja"
     }
   }
 }

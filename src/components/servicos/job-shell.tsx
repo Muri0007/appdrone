@@ -1,0 +1,114 @@
+"use client";
+
+import { ArrowLeft, Lock } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import * as React from "react";
+import { formatMoney } from "@/lib/format";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ResultBar, ResultPanel } from "./result-bar";
+import { StatusChip } from "./status-chip";
+import { StepStrip } from "./step-strip";
+import { useJobWorkspace } from "./job-workspace";
+
+/** Avisos do topo do serviço: só aparecem quando há o que dizer. */
+function Banners() {
+  const ws = useJobWorkspace();
+  const t = useTranslations("jobs");
+  const ts = useTranslations("jobs.status");
+  const router = useRouter();
+  return (
+    <div className="flex flex-col gap-3 empty:hidden">
+      {ws.conflict ? (
+        <Notice tone="confirm">
+          <p className="font-bold">{t("save.conflict")}</p>
+          <Button
+            type="button"
+            variant="secondary"
+            className="self-start"
+            onClick={() => router.refresh()}
+          >
+            {t("save.seeNew")}
+          </Button>
+        </Notice>
+      ) : null}
+      {ws.recovery ? (
+        <Notice tone="confirm">
+          <p className="font-bold">{t("save.recover")}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button type="button" variant="secondary" onClick={ws.applyRecovery}>
+              {t("save.recoverAction")}
+            </Button>
+            <Button type="button" variant="quiet" onClick={ws.discardRecovery}>
+              {t("save.discard")}
+            </Button>
+          </div>
+        </Notice>
+      ) : null}
+      {ws.drift && !ws.conflict ? (
+        <Notice tone="confirm">
+          <p>
+            {t("drift.message", { from: formatMoney(ws.drift.from), to: formatMoney(ws.drift.to) })}
+          </p>
+          <Button type="button" variant="secondary" className="self-start" onClick={ws.acceptDrift}>
+            {t("drift.update")}
+          </Button>
+        </Notice>
+      ) : null}
+      {ws.frozen ? (
+        <p className="flex items-start gap-2 rounded-app border-2 border-line-strong p-3 text-ink">
+          <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <span>{t("save.frozenNote")}</span>
+        </p>
+      ) : null}
+      {!ws.editable && !ws.locked ? (
+        <p className="flex items-start gap-2 rounded-app border-2 border-line-strong p-3 text-ink">
+          <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <span>
+            {t(ws.headerEditable ? "save.locked" : "save.frozen", { status: ts(ws.job.status) })}
+          </span>
+        </p>
+      ) : null}
+      {ws.job.archived ? (
+        <p className="flex items-start gap-2 rounded-app border-2 border-line-strong p-3 text-ink">
+          <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <span>{t("save.archived")}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Moldura do serviço aberto: cabeçalho, avisos, faixa de etapas, conteúdo e a conta (painel ou barra). */
+export function JobShell({ children }: { children: React.ReactNode }) {
+  const ws = useJobWorkspace();
+  const t = useTranslations("jobs");
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
+      <div className="min-w-0">
+        <div className="mb-4 flex flex-col items-start gap-2">
+          <Link
+            href="/servicos"
+            className="-ml-2 inline-flex min-h-touch items-center gap-1 px-2 font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+          >
+            <ArrowLeft className="size-4" aria-hidden />
+            {t("header.back")}
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="text-2xl md:text-3xl">{ws.header.title || ws.job.title}</h1>
+            <StatusChip status={ws.job.status} />
+          </div>
+        </div>
+        <Banners />
+        <div className="mt-3">
+          <StepStrip />
+        </div>
+        <div className="pt-6 pb-32 lg:pb-8">{children}</div>
+      </div>
+      <ResultPanel />
+      <ResultBar />
+    </div>
+  );
+}

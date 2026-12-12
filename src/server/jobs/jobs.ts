@@ -3,7 +3,7 @@ import { escapeLike, normalizeSearch } from "@/domain/cadastros/client-rows";
 import { completeData, normalizeDraft, type JobData, type JobDraft } from "@/domain/jobs/draft";
 import { purchaseFromRow, purchasesForEngine, type PurchaseRecord } from "@/domain/jobs/rows";
 import { calcSource, parseSnapshot, type JobSnapshot } from "@/domain/jobs/snapshot";
-import type { JobCopiesView } from "@/domain/jobs/summary";
+import type { JobCopiesView, JobListItem } from "@/domain/jobs/summary";
 import { isJobStatus, usesApprovedSnapshot, type JobStatus } from "@/domain/jobs/status";
 import { jobGaps, type JobGap } from "@/domain/jobs/readiness";
 import type { CompanySettings, Equipment, JobPurchase } from "@/engine";
@@ -191,21 +191,7 @@ export type JobFilters = {
   limit: number;
 };
 
-export type JobListItem = {
-  id: string;
-  title: string;
-  status: JobStatus;
-  clientName: string | null;
-  areaHa: number | null;
-  pricePerHa: number | null;
-  totalCost: number | null;
-  priceStatus: "ok" | "below_target" | "loss" | null;
-  plannedStart: string | null;
-  createdAt: string;
-  archived: boolean;
-  /** `true` = falta campo obrigatório (não há preço calculado). */
-  incomplete: boolean;
-};
+export type { JobListItem };
 
 export type JobList = { items: JobListItem[]; hasMore: boolean; hasAny: boolean };
 

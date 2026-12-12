@@ -10,6 +10,7 @@ import {
 } from "@/domain/jobs/draft";
 import { calculateJob, type JobCalc } from "@/domain/jobs/calc";
 import { purchasesForEngine, type PurchaseRecord } from "@/domain/jobs/rows";
+import { autoTitle } from "@/domain/jobs/title";
 import { canEditInputs, isFrozen, type JobRole, type JobStatus } from "@/domain/jobs/status";
 import { summaryOf, type JobSummary, type StageKey } from "@/domain/jobs/summary";
 import type { CompanySettings, Equipment } from "@/engine";
@@ -19,6 +20,8 @@ import { useShellStatus, type SaveState } from "@/components/shell/shell-status"
 export type WorkspaceJob = {
   id: string;
   title: string;
+  /** Dia em que o serviço foi criado (AAAA-MM-DD): o nome automático usa o mês. */
+  createdOn: string;
   status: JobStatus;
   archived: boolean;
 };
@@ -75,6 +78,8 @@ type Workspace = {
   noMappingDrone: boolean;
   role: JobRole;
   registry: Registry;
+  addClient: (c: Registry["clients"][number]) => void;
+  addProperty: (p: Registry["properties"][number]) => void;
   dronesRemoved: boolean;
   /** As entradas podem ser editadas (antes de "Em andamento"). */
   editable: boolean;
@@ -85,9 +90,9 @@ type Workspace = {
   missing: MissingField[];
   stageMissing: Record<StageKey | "purchases", number>;
   issueOf: (path: string) => FieldIssue | null;
-  /** Mostrar "obrigatório" nos campos vazios (depois de tentar avançar). */
-  showErrors: boolean;
-  setShowErrors: (v: boolean) => void;
+  /** Mostrar "obrigatório" nos campos vazios de uma etapa (depois de tentar avançar nela). */
+  shows: (stage: StageKey) => boolean;
+  markAttempted: (stage: StageKey) => void;
   conflict: boolean;
   locked: boolean;
   /** Foi detectado um rascunho deste aparelho que não chegou ao servidor. */
@@ -96,6 +101,8 @@ type Workspace = {
   discardRecovery: () => void;
   /** Preço gravado × preço de hoje (aviso de parâmetro que mudou). */
   drift: { from: number; to: number } | null;
+  /** Aceita o preço novo: grava de novo para o serviço guardar a conta de hoje. */
+  acceptDrift: () => void;
   flush: () => Promise<void>;
 };
 
@@ -130,10 +137,11 @@ export function JobWorkspace(props: WorkspaceProps) {
 
   const [draft, setDraft] = React.useState(props.draft);
   const [header, setHeaderState] = React.useState(props.header);
-  const [showErrors, setShowErrors] = React.useState(false);
+  const [attempted, setAttempted] = React.useState<StageKey[]>([]);
   const [conflict, setConflict] = React.useState(false);
   const [locked, setLocked] = React.useState(false);
   const [storedPrice, setStoredPrice] = React.useState(props.storedPricePerHa);
+  const [registry, setRegistry] = React.useState(props.registry);
   const [recovery, setRecovery] = React.useState<Workspace["recovery"]>(null);
 
   const editable = canEditInputs(job.status) && !locked;
@@ -278,16 +286,26 @@ export function JobWorkspace(props: WorkspaceProps) {
       patchDraft((d) => setIn(d, path, value)),
     [patchDraft],
   );
+  const createdOn = job.createdOn;
   const setHeader = React.useCallback(
     (patch: Partial<JobHeader>) => {
       setHeaderState((prev) => {
         const next = { ...prev, ...patch };
+        // O nome automático acompanha cliente, propriedade e cultura enquanto a pessoa não o trocou à mão.
+        const nameOf = (h: JobHeader) =>
+          autoTitle({
+            clientName: registry.clients.find((c) => c.id === h.clientId)?.name,
+            propertyName: registry.properties.find((x) => x.id === h.propertyId)?.name,
+            crop: h.cropTarget,
+            date: createdOn,
+          });
+        if (!("title" in patch) && prev.title === nameOf(prev)) next.title = nameOf(next);
         latest.current = { ...latest.current, header: next };
         return next;
       });
       touch("header");
     },
-    [touch],
+    [touch, registry, createdOn],
   );
 
   // Cópia deste aparelho que não chegou ao servidor (sem internet, aba fechada).
@@ -388,7 +406,7 @@ export function JobWorkspace(props: WorkspaceProps) {
   React.useEffect(() => {
     setShellJob({
       name: header.title || job.title,
-      pricePerHa: summary?.suggestedPricePerHa ?? null,
+      pricePerHa: summary?.adoptedPricePerHa ?? null,
     });
   }, [header.title, job.title, setShellJob, summary]);
   React.useEffect(() => () => setShellJob(null), [setShellJob]);
@@ -411,7 +429,9 @@ export function JobWorkspace(props: WorkspaceProps) {
     noGenerator: props.noGenerator,
     noMappingDrone: props.noMappingDrone,
     role,
-    registry: props.registry,
+    registry,
+    addClient: (c) => setRegistry((r) => ({ ...r, clients: [...r.clients, c] })),
+    addProperty: (p) => setRegistry((r) => ({ ...r, properties: [...r.properties, p] })),
     dronesRemoved: props.dronesRemoved,
     editable,
     headerEditable,
@@ -420,14 +440,18 @@ export function JobWorkspace(props: WorkspaceProps) {
     missing,
     stageMissing,
     issueOf,
-    showErrors,
-    setShowErrors,
+    shows: (stage) => attempted.includes(stage),
+    markAttempted: (stage) => setAttempted((a) => (a.includes(stage) ? a : [...a, stage])),
     conflict,
     locked,
     recovery,
     applyRecovery,
     discardRecovery,
     drift,
+    acceptDrift: () => {
+      touch("draft");
+      void flush();
+    },
     flush,
   };
   void t;

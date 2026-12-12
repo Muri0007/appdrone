@@ -1,5 +1,6 @@
 /** Números que a barra e o painel de resultado mostram, tirados do resultado do motor (F5 T5.3). Sem cálculo novo. */
 import type { JobResult } from "@/engine";
+import type { JobStatus } from "./status";
 
 export type StageKey = "before" | "during" | "after";
 
@@ -61,4 +62,21 @@ export type JobCopiesView = {
   totalCost: number | null;
   priceStatus: "ok" | "below_target" | "loss" | null;
   engineVersion: string | null;
+};
+
+/** Uma linha da lista de serviços. */
+export type JobListItem = {
+  id: string;
+  title: string;
+  status: JobStatus;
+  clientName: string | null;
+  areaHa: number | null;
+  pricePerHa: number | null;
+  totalCost: number | null;
+  priceStatus: "ok" | "below_target" | "loss" | null;
+  plannedStart: string | null;
+  createdAt: string;
+  archived: boolean;
+  /** `true` = falta campo obrigatório (não há preço calculado). */
+  incomplete: boolean;
 };
