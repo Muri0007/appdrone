@@ -100,7 +100,7 @@ export default async function QuotePage({ params }: PageProps<"/servicos/[id]/pr
   const number = quote.number ?? 0;
   const version = quote.version ?? 1;
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       {back}
       <h2 className="flex flex-wrap items-center gap-3 text-xl">
         {t("title", { number: formatQuoteNumber(number), version })}

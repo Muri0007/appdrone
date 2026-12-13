@@ -1,4 +1,5 @@
-import { ChevronRight, Circle } from "lucide-react";
+import { cn } from "cn";
+import { Check, ChevronRight, Circle } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
@@ -30,16 +31,29 @@ export async function SetupChecklist({ steps, canEdit }: { steps: Step[]; canEdi
       </h2>
       <p className="mt-1 max-w-prose text-ink">{t("intro")}</p>
       {canEdit ? null : <p className="mt-1 max-w-prose text-ink">{tForm("readOnly")}</p>}
-      <ul aria-label={t("listLabel")} className="mt-4 divide-y divide-line border-y border-line">
-        {steps.map((step) => {
+      <ul aria-label={t("listLabel")} className="mt-4 grid gap-3 md:grid-cols-2">
+        {steps.map((step, index) => {
           const done = isStepDone(step);
           return (
-            <li key={step.id}>
+            <li
+              key={step.id}
+              className="animate-rise"
+              style={{ animationDelay: `${index * 80}ms` }}
+            >
               <Link
                 href={step.href}
-                className="flex min-h-14 items-center gap-3 px-1 py-2 hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700"
+                className="flex h-full min-h-16 items-center gap-3 rounded-site bg-brand-50 p-3 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               >
-                <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span
+                  aria-hidden
+                  className={cn(
+                    "grid size-11 shrink-0 place-items-center rounded-site",
+                    done ? "bg-sprout" : "bg-input",
+                  )}
+                >
+                  {done ? <Check className="size-6" /> : <Circle className="size-6" />}
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
                   <span className="font-bold text-pretty text-ink">{t(`steps.${step.id}`)}</span>
                   <span className="shrink-0">
                     {step.status.kind === "examples" ? (

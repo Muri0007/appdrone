@@ -1,6 +1,24 @@
 # Changelog
 
 ## [Não lançado]
+- Visual: conteúdo, topo e telas de entrada centralizados no computador (pedido do dono).
+### F7 – Modo campo (em andamento)
+- Plano aprovado (`docs/F7-PLANO.md`: 19 decisões, recomendações seguidas; sem CSV real do app do drone por enquanto).
+- T7.0: prova de conceito do modo sem internet: service worker (Serwist), manifest e casca própria do `/campo` sem dado
+  pessoal no HTML; no build de produção a tela recarrega sem internet (`e2e/campo-offline.spec.ts`). Peso: `sw.js` 11 KB
+  comprimido, 1,7 MB de arquivos guardados no aparelho; Dexie + hooks 33 KB comprimidos (entra na T7.2).
+- T7.1: migração `campo` (diário, aplicações, lotes e mapeamentos de importação, anexos, bucket privado e a função de envio
+  `apply_field_op`, que não duplica e devolve conflito); o primeiro lançamento põe o serviço aprovado em andamento;
+  `100-campo.test.sql`; o motor passa a exportar o resumo das aplicações (nenhum número muda).
+- T7.2: núcleo sem internet: banco no aparelho (um por usuário), fila que envia em ordem e não duplica, mescla por campo
+  no conflito, rotas `/api/campo/pacote` e `/api/campo/sync` (sessão, origem, tamanho e 60 pedidos/min), indicador de envio
+  no campo e aviso ao sair com lançamento não enviado.
+- T7.3: tela "Hoje no campo": número do dia e régua do serviço, lançar o dia, aplicação e imprevisto sem internet,
+  lista com o estado de cada lançamento, telas de conflito e de recusa (nada é apagado sozinho), aviso de que fora
+  do Campo é preciso internet, duas colunas e painel lateral no computador.
+- Novo visual "Talhão vivo" (escolha do dono, ADR-0019) no "Hoje no campo", no "Início" e no menu: mapa do talhão animado,
+  botão amarelo em relevo, blocos coloridos.
+
 ### F6 – Proposta ao cliente (em andamento)
 - Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).
 - T6.0/T6.5: PDF A4 de uma página feito no servidor (`@react-pdf/renderer`, fontes embutidas, logotipo PNG/JPG, número de

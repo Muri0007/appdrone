@@ -153,7 +153,7 @@ export function OnboardingWizard({ needsTerms }: { needsTerms: boolean }) {
       </aside>
 
       <main id="conteudo" className="px-4 pt-5 pb-16 md:px-8 lg:pt-16">
-        <div className="mb-6 flex items-center justify-between gap-4 lg:hidden">
+        <div className="mx-auto mb-6 flex w-full max-w-[440px] items-center justify-between gap-4 lg:hidden">
           <Logo name={tApp("name")} />
           <SignOutButton label={t("signOut")} />
         </div>
@@ -162,7 +162,7 @@ export function OnboardingWizard({ needsTerms }: { needsTerms: boolean }) {
           action={f.formAction}
           onSubmit={onSubmit}
           noValidate
-          className="flex max-w-[440px] flex-col gap-6"
+          className="mx-auto flex w-full max-w-[440px] flex-col gap-6"
         >
           <div className="flex flex-col gap-3">
             {step > 0 ? (

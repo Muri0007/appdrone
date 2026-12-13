@@ -30,7 +30,9 @@
     "more": "Mais",
     "account": "Conta",
     "main": "Navegação principal",
-    "skip": "Pular para o conteúdo"
+    "skip": "Pular para o conteúdo",
+    "needsInternet": "precisa de internet",
+    "offlineOnlyField": "Sem internet, só o Campo abre."
   },
   "shell": {
     "noJob": "Abra um serviço para ver o preço por hectare",
@@ -66,7 +68,8 @@
           "optedOut": "Não tenho",
           "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
         }
-      }
+      },
+      "hero": "{done} de {total} passos prontos"
     },
     "jobs": {
       "title": "Serviços",
@@ -2674,6 +2677,138 @@
       "tooMany": {
         "title": "Muitas tentativas",
         "body": "Espere alguns minutos e tente de novo."
+      }
+    }
+  },
+  "campo": {
+    "sync": {
+      "allSent": "Tudo enviado",
+      "pending": "{count, plural, one {1 lançamento para enviar} other {# lançamentos para enviar}}",
+      "sending": "Enviando {current} de {total}…",
+      "offlinePending": "{count, plural, one {Sem internet. 1 lançamento guardado neste aparelho.} other {Sem internet. # lançamentos guardados neste aparelho.}}",
+      "offline": "Sem internet. Pode continuar lançando.",
+      "needsYou": "{count, plural, one {1 lançamento precisa de você} other {# lançamentos precisam de você}}",
+      "signedOut": "{count, plural, one {Entre de novo para enviar. 1 lançamento guardado neste aparelho.} other {Entre de novo para enviar. # lançamentos guardados neste aparelho.}}",
+      "error": "Não consegui enviar. Vou tentar de novo.",
+      "sendNow": "Enviar agora"
+    },
+    "signOut": {
+      "title": "Há lançamentos sem enviar",
+      "warning": "{count, plural, one {Há 1 lançamento que ainda não foi enviado. Se sair, ele some deste aparelho.} other {Há # lançamentos que ainda não foram enviados. Se sair, eles somem deste aparelho.}}",
+      "stay": "Continuar aqui",
+      "discard": "Sair e apagar"
+    },
+    "today": {
+      "job": "Serviço",
+      "today": "Hoje, {date}",
+      "noEntryToday": "Hoje ainda não tem lançamento.",
+      "progress": "{done} de {planned} ha",
+      "progressNoArea": "{done} ha lançados",
+      "logDay": "Lançar o dia",
+      "application": "Aplicação",
+      "extra": "Imprevisto",
+      "pending": "Pendente",
+      "sent": "Enviado",
+      "conflict": "Escolha um valor",
+      "rejected": "Não aceito",
+      "loading": "Baixando seus serviços para o campo…",
+      "offlineFirstTitle": "Abra esta tela com internet uma vez",
+      "offlineFirstText": "Os serviços precisam ser baixados antes de você lançar sem internet.",
+      "noJobTitle": "Nenhum serviço aprovado ainda",
+      "noJobText": "Aprove um serviço para lançar o diário e as aplicações por aqui.",
+      "seeJobs": "Ver serviços",
+      "oldPending": "Há lançamentos de {date} sem enviar. Conecte-se à internet.",
+      "diaryLine": "Diário, {hectares} ha",
+      "applicationLine": "{what}, {hectares} ha",
+      "applicationNoName": "Aplicação",
+      "extraLine": "{description}, {amount}",
+      "open": "Abrir {name}",
+      "hectaresToday": "ha hoje",
+      "inService": "{done} de {planned} ha"
+    },
+    "form": {
+      "save": "Salvar",
+      "remove": "Excluir",
+      "removeConfirm": "Excluir mesmo",
+      "more": "Mais detalhes",
+      "outOfRange": "Confira o valor: está fora do limite."
+    },
+    "log": {
+      "title": "Lançar o dia",
+      "editTitle": "Editar o dia",
+      "fieldDay": "Dia de campo",
+      "hectares": "Hectares de hoje",
+      "hectaresRequired": "Informe os hectares do dia."
+    },
+    "app": {
+      "title": "Nova aplicação",
+      "editTitle": "Editar aplicação",
+      "areaRequired": "Informe a área aplicada.",
+      "computed": "Calda aplicada: {spray} L. Produto usado: {product}."
+    },
+    "extra": {
+      "title": "Novo imprevisto",
+      "editTitle": "Editar imprevisto"
+    },
+    "fields": {
+      "day": "Dia",
+      "is_field_day": "Dia de campo",
+      "is_travel_day": "Dia de deslocamento",
+      "hectares": "Hectares",
+      "spray_flight_h": "Horas de voo pulverizando",
+      "mapping_flight_h": "Horas de voo mapeando",
+      "crew_hours": "Horas da equipe em campo",
+      "battery_cycles": "Ciclos de bateria",
+      "generator_diesel_l": "Combustível do gerador (L)",
+      "vehicle_diesel_l": "Combustível do veículo (L)",
+      "km": "Quilômetros rodados",
+      "weather": "Clima",
+      "notes": "Observação",
+      "plot": "Talhão",
+      "product": "Produto",
+      "dose_per_ha": "Dose (L ou kg por ha)",
+      "spray_l_ha": "Calda (L por ha)",
+      "area_ha": "Área aplicada (ha)",
+      "flights": "Voos",
+      "flight_h": "Horas de voo",
+      "height_m": "Altura (m)",
+      "speed_ms": "Velocidade (m/s)",
+      "swath_m": "Faixa (m)",
+      "temp_c": "Temperatura (°C)",
+      "humidity_pct": "Umidade (%)",
+      "wind_kmh": "Vento (km/h)",
+      "occurred_on": "Data",
+      "description": "O que foi",
+      "amount": "Valor",
+      "category": "Categoria",
+      "stage": "Etapa",
+      "note": "Observação"
+    },
+    "weather": {
+      "none": "Não anotado",
+      "good": "Bom",
+      "strong_wind": "Vento forte",
+      "rain": "Chuva",
+      "stopped_weather": "Parado por causa do clima"
+    },
+    "problem": {
+      "conflictTitle": "Dois valores para o mesmo campo",
+      "onServer": "No servidor: {value}",
+      "onDevice": "No seu celular: {value}",
+      "keepServer": "Manter o do servidor",
+      "useMine": "Usar o do celular",
+      "apply": "Confirmar escolhas",
+      "deletedText": "Este lançamento foi apagado em outro aparelho.",
+      "changedText": "Este lançamento mudou em outro aparelho depois que você o apagou.",
+      "rejectedTitle": "Este lançamento não foi aceito",
+      "discard": "Descartar",
+      "empty": "vazio",
+      "edit": "Corrigir",
+      "reasons": {
+        "job_not_open": "O serviço foi fechado ou cancelado.",
+        "not_found": "O serviço ou o lançamento não existe mais.",
+        "invalid": "Algum valor não é aceito. Abra, corrija e salve de novo.",
+        "duplicate": "Este lançamento já existe."
       }
     }
   }

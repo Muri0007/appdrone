@@ -1,3 +1,4 @@
+import { SignOutButton } from "@/components/campo/sign-out-button";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ChangeEmailForm } from "@/components/account/change-email-form";
@@ -6,7 +7,6 @@ import { RevokeDeviceButton, SignOutOthersButton } from "@/components/account/de
 import { NameForm } from "@/components/account/name-form";
 import { SensitiveDialog } from "@/components/account/sensitive-dialog";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
 import { List, ListRow } from "@/components/ui/list";
 import { Notice } from "@/components/ui/notice";
 import { formatDateTime } from "@/lib/format";
@@ -128,9 +128,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/mais/con
                 trailing={
                   d.current ? (
                     <form action={signOutAction}>
-                      <Button type="submit" variant="secondary">
-                        {t("devices.signOutThis")}
-                      </Button>
+                      <SignOutButton variant="secondary">{t("devices.signOutThis")}</SignOutButton>
                     </form>
                   ) : (
                     <RevokeDeviceButton id={d.id} name={d.name} />

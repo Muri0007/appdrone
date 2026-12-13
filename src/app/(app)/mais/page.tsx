@@ -1,9 +1,9 @@
+import { SignOutButton } from "@/components/campo/sign-out-button";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/page-header";
 import { OrgSwitcher } from "@/components/shell/org-switcher";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { List, ListRow } from "@/components/ui/list";
 import { signOutAction } from "@/server/actions/auth";
 import { isStepDone, pendingSteps, stepExamples } from "@/domain/cadastros/checklist";
@@ -83,9 +83,9 @@ export default async function Page() {
         )}
       </List>
       <form action={signOutAction} className="mt-8">
-        <Button type="submit" variant="secondary" className="w-full md:w-auto">
+        <SignOutButton variant="secondary" className="w-full md:w-auto">
           {t("signOut")}
-        </Button>
+        </SignOutButton>
       </form>
     </>
   );

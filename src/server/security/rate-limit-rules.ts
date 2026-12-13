@@ -29,6 +29,8 @@ export const RATE_LIMITS = {
   "email-change": [{ scope: "user", limit: 5, windowSeconds: 60 * 60 }],
   "account-delete": [{ scope: "user", limit: 5, windowSeconds: 60 * 60 }],
   // Página pública da proposta (F6): quem erra o endereço muitas vezes, quem tenta aceitar/pedir ajuste em excesso.
+  // Modo campo (F7): envio da fila e pacote do aparelho.
+  "field-sync": [{ scope: "user", limit: 60, windowSeconds: 60 }],
   "quote-miss": [{ scope: "ip", limit: 60, windowSeconds: 10 * 60 }],
   "quote-email": [{ scope: "user", limit: 20, windowSeconds: 60 * 60 }],
   "quote-file": [{ scope: "ip", limit: 40, windowSeconds: 10 * 60 }],

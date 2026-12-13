@@ -29,5 +29,8 @@ export const AUDIT_ACTIONS = [
   "quote.rejected",
   "quote.draft_removed",
   "quote_settings.updated",
+  "field.removed",
+  "import.created",
+  "import.undone",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

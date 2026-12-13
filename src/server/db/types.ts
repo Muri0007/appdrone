@@ -3,6 +3,76 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      attachments: {
+        Row: {
+          bytes: number;
+          created_at: string;
+          deleted_at: string | null;
+          height: number | null;
+          id: string;
+          job_id: string;
+          kind: string;
+          mime: string;
+          note: string;
+          organization_id: string;
+          storage_path: string;
+          taken_on: string;
+          updated_at: string;
+          uploaded_by: string | null;
+          width: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          bytes: number;
+          created_at?: string;
+          deleted_at?: string | null;
+          height?: number | null;
+          id?: string;
+          job_id: string;
+          kind: string;
+          mime: string;
+          note?: string;
+          organization_id: string;
+          storage_path: string;
+          taken_on: string;
+          updated_at?: string;
+          uploaded_by?: string | null;
+          width?: number | null;
+        };
+        Update: {
+          bytes?: number;
+          created_at?: string;
+          deleted_at?: string | null;
+          height?: number | null;
+          id?: string;
+          job_id?: string;
+          kind?: string;
+          mime?: string;
+          note?: string;
+          organization_id?: string;
+          storage_path?: string;
+          taken_on?: string;
+          updated_at?: string;
+          uploaded_by?: string | null;
+          width?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "attachments_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "attachments_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       audit_log: {
         Row: {
           action: string;
@@ -262,6 +332,246 @@ export type Database = {
           },
         ];
       };
+      field_applications: {
+        Row: {
+          area_ha: number | null;
+          created_at: string;
+          created_by: string | null;
+          day: string;
+          deleted_at: string | null;
+          dose_per_ha: number | null;
+          edited_at: string | null;
+          flight_h: number | null;
+          flights: number | null;
+          height_m: number | null;
+          humidity_pct: number | null;
+          id: string;
+          import_batch_id: string | null;
+          job_id: string;
+          notes: string;
+          organization_id: string;
+          plot: string;
+          product: string;
+          source: string;
+          source_hash: string | null;
+          speed_ms: number | null;
+          spray_l_ha: number | null;
+          swath_m: number | null;
+          temp_c: number | null;
+          updated_at: string;
+          version: number;
+          wind_kmh: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          area_ha?: number | null;
+          created_at?: string;
+          created_by?: string | null;
+          day: string;
+          deleted_at?: string | null;
+          dose_per_ha?: number | null;
+          edited_at?: string | null;
+          flight_h?: number | null;
+          flights?: number | null;
+          height_m?: number | null;
+          humidity_pct?: number | null;
+          id?: string;
+          import_batch_id?: string | null;
+          job_id: string;
+          notes?: string;
+          organization_id: string;
+          plot?: string;
+          product?: string;
+          source?: string;
+          source_hash?: string | null;
+          speed_ms?: number | null;
+          spray_l_ha?: number | null;
+          swath_m?: number | null;
+          temp_c?: number | null;
+          updated_at?: string;
+          version?: number;
+          wind_kmh?: number | null;
+        };
+        Update: {
+          area_ha?: number | null;
+          created_at?: string;
+          created_by?: string | null;
+          day?: string;
+          deleted_at?: string | null;
+          dose_per_ha?: number | null;
+          edited_at?: string | null;
+          flight_h?: number | null;
+          flights?: number | null;
+          height_m?: number | null;
+          humidity_pct?: number | null;
+          id?: string;
+          import_batch_id?: string | null;
+          job_id?: string;
+          notes?: string;
+          organization_id?: string;
+          plot?: string;
+          product?: string;
+          source?: string;
+          source_hash?: string | null;
+          speed_ms?: number | null;
+          spray_l_ha?: number | null;
+          swath_m?: number | null;
+          temp_c?: number | null;
+          updated_at?: string;
+          version?: number;
+          wind_kmh?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "field_applications_batch_fk";
+            columns: ["organization_id", "import_batch_id"];
+            isOneToOne: false;
+            referencedRelation: "import_batches";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "field_applications_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "field_applications_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      field_logs: {
+        Row: {
+          battery_cycles: number;
+          created_at: string;
+          created_by: string | null;
+          crew_hours: number;
+          day: string;
+          deleted_at: string | null;
+          generator_diesel_l: number;
+          hectares: number;
+          id: string;
+          is_field_day: boolean;
+          is_travel_day: boolean;
+          job_id: string;
+          km: number;
+          mapping_flight_h: number;
+          notes: string;
+          organization_id: string;
+          spray_flight_h: number;
+          updated_at: string;
+          vehicle_diesel_l: number;
+          version: number;
+          weather: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          battery_cycles?: number;
+          created_at?: string;
+          created_by?: string | null;
+          crew_hours?: number;
+          day: string;
+          deleted_at?: string | null;
+          generator_diesel_l?: number;
+          hectares?: number;
+          id?: string;
+          is_field_day?: boolean;
+          is_travel_day?: boolean;
+          job_id: string;
+          km?: number;
+          mapping_flight_h?: number;
+          notes?: string;
+          organization_id: string;
+          spray_flight_h?: number;
+          updated_at?: string;
+          vehicle_diesel_l?: number;
+          version?: number;
+          weather?: string | null;
+        };
+        Update: {
+          battery_cycles?: number;
+          created_at?: string;
+          created_by?: string | null;
+          crew_hours?: number;
+          day?: string;
+          deleted_at?: string | null;
+          generator_diesel_l?: number;
+          hectares?: number;
+          id?: string;
+          is_field_day?: boolean;
+          is_travel_day?: boolean;
+          job_id?: string;
+          km?: number;
+          mapping_flight_h?: number;
+          notes?: string;
+          organization_id?: string;
+          spray_flight_h?: number;
+          updated_at?: string;
+          vehicle_diesel_l?: number;
+          version?: number;
+          weather?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "field_logs_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "field_logs_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      field_sync_ops: {
+        Row: {
+          applied_at: string;
+          entity_id: string;
+          kind: string;
+          op_id: string;
+          organization_id: string;
+          result: NonNullable<Json>;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          applied_at?: string;
+          entity_id: string;
+          kind: string;
+          op_id: string;
+          organization_id: string;
+          result: NonNullable<Json>;
+          user_id?: string;
+        };
+        Update: {
+          applied_at?: string;
+          entity_id?: string;
+          kind?: string;
+          op_id?: string;
+          organization_id?: string;
+          result?: NonNullable<Json>;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "field_sync_ops_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       generators: {
         Row: {
           created_at: string;
@@ -318,6 +628,112 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "generators_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      import_batches: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          file_name: string;
+          id: string;
+          job_id: string;
+          mapping: NonNullable<Json>;
+          organization_id: string;
+          rows_duplicate: number;
+          rows_imported: number;
+          rows_invalid: number;
+          rows_total: number;
+          undone_at: string | null;
+          undone_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          file_name: string;
+          id?: string;
+          job_id: string;
+          mapping: NonNullable<Json>;
+          organization_id: string;
+          rows_duplicate?: number;
+          rows_imported?: number;
+          rows_invalid?: number;
+          rows_total?: number;
+          undone_at?: string | null;
+          undone_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          file_name?: string;
+          id?: string;
+          job_id?: string;
+          mapping?: NonNullable<Json>;
+          organization_id?: string;
+          rows_duplicate?: number;
+          rows_imported?: number;
+          rows_invalid?: number;
+          rows_total?: number;
+          undone_at?: string | null;
+          undone_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "import_batches_job_fk";
+            columns: ["organization_id", "job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["organization_id", "id"];
+          },
+          {
+            foreignKeyName: "import_batches_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      import_mappings: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          mapping: NonNullable<Json>;
+          name: string;
+          organization_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          mapping: NonNullable<Json>;
+          name: string;
+          organization_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          mapping?: NonNullable<Json>;
+          name?: string;
+          organization_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "import_mappings_organization_id_fkey";
             columns: ["organization_id"];
             isOneToOne: false;
             referencedRelation: "organizations";
@@ -443,6 +859,7 @@ export type Database = {
           organization_id: string;
           stage: string;
           updated_at: string;
+          version: number;
         };
         ComputedFields: never;
         Insert: {
@@ -459,6 +876,7 @@ export type Database = {
           organization_id: string;
           stage: string;
           updated_at?: string;
+          version?: number;
         };
         Update: {
           amount?: number;
@@ -474,6 +892,7 @@ export type Database = {
           organization_id?: string;
           stage?: string;
           updated_at?: string;
+          version?: number;
         };
         Relationships: [
           {
@@ -1552,6 +1971,7 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      apply_field_op: { Args: { op: Json }; Returns: Json };
       change_job_status: {
         Args: {
           p_engine_version?: string;

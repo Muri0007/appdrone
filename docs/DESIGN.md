@@ -81,6 +81,10 @@ resultado) com A4 sem corte. Relatório interno só para a empresa.
 **Painel (F9).** Números grandes com pouco ruído; gráficos de barras e linhas simples com as cores do papel de cada dado.
 **Login e cadastro (F2), planos (F10).** Formulários curtos, um passo por tela no celular, erros que dizem o que fazer.
 
+**Centralização (pedido do dono em 12/12/2026).** A coluna de conteúdo (até 880 px), o topo e as telas de entrada ficam
+centralizados no espaço ao lado da barra lateral; o texto dentro da coluna continua alinhado à esquerda. Substitui o
+"alinhado à esquerda" do F2-PLANO §5.3.
+
 ## 8. Página de venda (nova fase F13)
 - **Primeira dobra:** uma **calculadora real e simples** (hectares, diesel, diária) que devolve o preço por hectare ao vivo,
   sobre um talhão em SVG com faixas de voo desenhadas **uma vez** ao carregar. É o momento memorável; o resto fica quieto.
@@ -110,3 +114,13 @@ textos finais da página de venda (propor e me submeter).
 ## 12. Onde este documento entra na ordem de trabalho
 Leitura: 3º arquivo, depois de `CLAUDE.md` e `docs/DOMINIO.md` (item 0.1 do `CLAUDE.md`). Execução: F0 confirma nome, logotipo e licenças; F1 implementa os
 tokens e componentes; F2, F4 a F10 e F13 aplicam as diretrizes tela a tela; F11 audita a aderência. Regra do plugin: item 7.2 do `CLAUDE.md`.
+
+## 10. Estilo "Talhão vivo" (escolhido pelo dono em 12/12/2026, ADR-0019)
+O dono achou o app sem cor e sem movimento e escolheu este estilo entre três maquetes. **Vale sobre as seções 2 e 6**
+nas telas do app; **proposta, PDF e relatórios continuam como na seção 7** (são o que o cliente final recebe).
+- **Assinatura:** o talhão com o drone percorrendo as faixas e pintando o que já foi feito (`field-map.tsx`). Um por tela.
+- **Cores novas:** `field` (painel do talhão), `sprout` (área feita, item ativo, "enviado"), `press` (base do botão amarelo).
+- **Botão principal** nas telas já convertidas: amarelo, cantos de 16 px, relevo que afunda ao toque. Continua um por tela.
+- **Listas:** blocos arredondados com um ícone colorido por tipo, no lugar de linhas finas.
+- **Movimento:** o mapa se desenha quando o número muda e as listas entram em sequência. Respeita "reduzir movimento".
+- **Onde já vale:** "Hoje no campo", "Início" e o menu. As outras telas mudam depois que o dono conferir estas.

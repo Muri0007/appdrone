@@ -23,6 +23,11 @@
   --alert: #b3261e; /* alerta, erro, divergência */
   --ok: #0f6b3a; /* confirmado, salvo */
 
+  /* Estilo "Talhão vivo" (DESIGN §10, ADR-0017) */
+  --field: #12452e; /* fundo do painel do talhão */
+  --sprout: #c9f26b; /* área feita e item ativo do menu */
+  --press: #b89400; /* base do botão amarelo */
+
   /* Forma (DESIGN §6) */
   --radius-app: 4px;
   --radius-doc: 2px;
