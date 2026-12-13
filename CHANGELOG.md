@@ -16,6 +16,8 @@
 - T7.3: tela "Hoje no campo": número do dia e régua do serviço, lançar o dia, aplicação e imprevisto sem internet,
   lista com o estado de cada lançamento, telas de conflito e de recusa (nada é apagado sozinho), aviso de que fora
   do Campo é preciso internet, duas colunas e painel lateral no computador.
+- Novo visual "Talhão vivo" (escolha do dono, ADR-0019) no "Hoje no campo", no "Início" e no menu: mapa do talhão animado,
+  botão amarelo em relevo, blocos coloridos.
 
 ### F6 – Proposta ao cliente (em andamento)
 - Plano e revisão de design aprovados (`docs/F6-PLANO.md`: 18 decisões, recomendações seguidas).

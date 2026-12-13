@@ -39,21 +39,21 @@ export function BottomNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex h-16 flex-col items-center justify-center gap-1 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-700 aria-disabled:opacity-50",
-                  active && "font-bold text-brand-900",
+                  active && "font-bold",
                 )}
               >
                 <span
-                  aria-hidden
                   className={cn(
-                    "absolute inset-x-3 top-0 h-[3px] rounded-b-[2px]",
-                    active ? "bg-brand-700" : "bg-transparent",
+                    "grid h-8 w-14 place-items-center rounded-full transition-colors",
+                    active && "bg-sprout",
                   )}
-                />
-                <Icon
-                  className={cn("size-6", active ? "text-brand-700" : "text-ink")}
-                  strokeWidth={active ? 2.25 : 1.75}
-                  aria-hidden
-                />
+                >
+                  <Icon
+                    className="size-6 text-ink"
+                    strokeWidth={active ? 2.25 : 1.75}
+                    aria-hidden
+                  />
+                </span>
                 {t(key)}
                 {!online && key !== "field" ? (
                   <span className="sr-only">, {t("needsInternet")}</span>
@@ -85,22 +85,11 @@ export function SideNav() {
                 {...blocked(key)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-12 items-center gap-3 px-5 text-base text-ink outline-none hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700 aria-disabled:opacity-50",
-                  active && "bg-paper font-bold text-brand-900",
+                  "relative mx-3 flex min-h-12 items-center gap-3 rounded-site px-3 text-base text-ink outline-none hover:bg-brand-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700 aria-disabled:opacity-50",
+                  active && "bg-sprout font-bold hover:bg-sprout",
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-y-1.5 left-0 w-1 rounded-r-[2px]",
-                    active ? "bg-brand-700" : "bg-transparent",
-                  )}
-                />
-                <Icon
-                  className={cn("size-5", active ? "text-brand-700" : "text-ink")}
-                  strokeWidth={active ? 2.25 : 1.75}
-                  aria-hidden
-                />
+                <Icon className="size-5 text-ink" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
                 <span className="flex flex-col">
                   {t(key)}
                   {!online && key !== "field" ? (

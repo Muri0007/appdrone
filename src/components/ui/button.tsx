@@ -16,6 +16,9 @@ export const buttonVariants = cva(
           "border-brand-700 bg-brand-700 text-paper hover:border-brand-900 hover:bg-brand-900",
         secondary:
           "border-line-strong bg-paper text-brand-900 hover:border-brand-700 hover:bg-brand-50",
+        /* Ação principal no estilo "Talhão vivo": amarelo, com relevo que afunda ao toque. */
+        action:
+          "rounded-site border-input bg-input text-ink shadow-[0_6px_0_var(--press)] active:translate-y-1 active:shadow-[0_2px_0_var(--press)]",
         quiet: "border-transparent bg-transparent text-brand-700 hover:bg-brand-50",
         danger: "border-alert bg-paper text-alert hover:bg-alert-soft",
       },

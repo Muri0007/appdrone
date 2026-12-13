@@ -68,7 +68,8 @@
           "optedOut": "Não tenho",
           "examples": "{count, plural, one {# valor de exemplo} other {# valores de exemplo}}"
         }
-      }
+      },
+      "hero": "{done} de {total} passos prontos"
     },
     "jobs": {
       "title": "Serviços",
@@ -2721,7 +2722,9 @@
       "applicationLine": "{what}, {hectares} ha",
       "applicationNoName": "Aplicação",
       "extraLine": "{description}, {amount}",
-      "open": "Abrir {name}"
+      "open": "Abrir {name}",
+      "hectaresToday": "ha hoje",
+      "inService": "{done} de {planned} ha"
     },
     "form": {
       "save": "Salvar",

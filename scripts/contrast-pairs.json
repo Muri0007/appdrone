@@ -8,6 +8,9 @@
     "line-strong-on-paper": ["ink", 0.55, "paper"]
   },
   "pairs": [
+    { "fg": "paper", "bg": "field", "kind": "text", "use": "texto no painel do talhão" },
+    { "fg": "sprout", "bg": "field", "kind": "text", "use": "número do dia no painel" },
+    { "fg": "ink", "bg": "sprout", "kind": "text", "use": "item ativo do menu e etiqueta Enviado" },
     { "fg": "ink", "bg": "paper", "kind": "text", "use": "texto corrido" },
     { "fg": "ink", "bg": "paper-2", "kind": "text", "use": "texto no topo e na lateral" },
     { "fg": "ink", "bg": "brand-50", "kind": "text", "use": "linhas alternadas, áreas suaves" },

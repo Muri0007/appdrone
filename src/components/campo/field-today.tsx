@@ -6,7 +6,15 @@
  */
 import { cn } from "cn";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Check, CircleAlert, CloudUpload, Plus, Sprout } from "lucide-react";
+import {
+  Check,
+  CircleAlert,
+  CloudUpload,
+  Droplet,
+  Plus,
+  Sprout,
+  TriangleAlert,
+} from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -14,6 +22,7 @@ import { type Entry, type EntryStatus, todayView } from "@/domain/campo/today";
 import { shortDay, todayISO } from "@/lib/campo/date";
 import type { LocalOp } from "@/lib/campo/db";
 import { formatMoney, formatNumber } from "@/lib/format";
+import { FieldMap } from "@/components/field-map";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { FieldWithHelp } from "@/components/ui/field";
@@ -28,10 +37,17 @@ type Sheet = { type: "log" | "application" | "extra" | "problem"; entry: Entry |
 const OLD_AFTER_MS = 3 * 86_400_000;
 
 const status: Record<EntryStatus, { Icon: typeof Check; cls: string }> = {
-  sent: { Icon: Check, cls: "text-ok" },
-  pending: { Icon: CloudUpload, cls: "bg-confirm-soft border border-confirm text-ink px-2" },
-  conflict: { Icon: CircleAlert, cls: "bg-alert-soft border border-alert text-alert px-2" },
-  rejected: { Icon: CircleAlert, cls: "bg-alert-soft border border-alert text-alert px-2" },
+  sent: { Icon: Check, cls: "bg-sprout text-ink" },
+  pending: { Icon: CloudUpload, cls: "bg-confirm-soft text-ink" },
+  conflict: { Icon: CircleAlert, cls: "bg-alert-soft text-alert" },
+  rejected: { Icon: CircleAlert, cls: "bg-alert-soft text-alert" },
+};
+
+/* Cada tipo de lançamento tem sua cor e seu desenho. */
+const kinds = {
+  field_log: { Icon: Sprout, cls: "bg-sprout text-ink" },
+  application: { Icon: Droplet, cls: "bg-drone-soft text-ink" },
+  extra: { Icon: TriangleAlert, cls: "bg-confirm-soft text-ink" },
 };
 
 const ha = (v: number) => formatNumber(v, { max: 2 });
@@ -111,7 +127,6 @@ export function FieldToday() {
   const open = (entry: Entry) =>
     setSheet({ type: opOf(entry) ? "problem" : sheetOf(entry), entry });
   const close = () => setSheet(null);
-  const percent = job.areaHa ? Math.min(100, (view.doneHa / job.areaHa) * 100) : 0;
   const problem = sheet?.type === "problem" && sheet.entry ? opOf(sheet.entry) : undefined;
 
   const line = (e: Entry) => {
@@ -130,9 +145,9 @@ export function FieldToday() {
   const addButton = (type: "application" | "extra", main: boolean) => (
     <Button
       type="button"
-      variant={main ? "primary" : "secondary"}
+      variant={main ? "action" : "secondary"}
       className={cn(
-        "text-lg",
+        "rounded-site text-lg",
         main ? "col-span-2 min-h-16" : "min-h-14",
         // Depois do dia lançado, o outro botão fica sozinho na linha.
         view.todayLog && "col-span-2",
@@ -173,38 +188,43 @@ export function FieldToday() {
           </p>
         ) : null}
 
-        <section aria-live="polite" className="flex flex-col gap-2">
-          <h2 className="font-sans text-lg font-normal">{t("today", { date: shortDay(today) })}</h2>
+        <section
+          aria-live="polite"
+          className="flex flex-col gap-1 rounded-site bg-field px-5 pt-5 pb-2 text-paper"
+        >
+          <h2 className="font-sans text-lg font-normal text-paper">
+            {t("today", { date: shortDay(today) })}
+          </h2>
           {view.dayHa === null ? (
-            <p className="font-bold">{t("noEntryToday")}</p>
+            <p className="text-xl font-bold">{t("noEntryToday")}</p>
           ) : (
-            <p
-              data-testid="day-number"
-              className="font-display text-[3.5rem] leading-none font-bold text-brand-900 tabular"
-            >
-              {ha(view.dayHa)} ha
+            <p className="flex items-baseline gap-2">
+              <span
+                data-testid="day-number"
+                className="font-display text-[4rem] leading-none font-bold text-sprout tabular"
+              >
+                {ha(view.dayHa)} ha
+              </span>
             </p>
           )}
+          <p className="tabular">
+            {job.areaHa
+              ? t("progress", { done: ha(view.doneHa), planned: ha(job.areaHa) })
+              : t("progressNoArea", { done: ha(view.doneHa) })}
+          </p>
           {job.areaHa ? (
-            <>
-              {/* Contorno = previsto; preenchido = lançado (DESIGN, "régua do serviço"). */}
-              <div aria-hidden className="h-4 rounded-app border-2 border-brand-700">
-                <div className="h-full bg-brand-700" style={{ width: `${percent}%` }} />
-              </div>
-              <p className="tabular">
-                {t("progress", { done: ha(view.doneHa), planned: ha(job.areaHa) })}
-              </p>
-            </>
-          ) : (
-            <p className="tabular">{t("progressNoArea", { done: ha(view.doneHa) })}</p>
-          )}
+            <FieldMap
+              fraction={view.doneHa / job.areaHa}
+              label={t("progress", { done: ha(view.doneHa), planned: ha(job.areaHa) })}
+            />
+          ) : null}
         </section>
 
         <div className="grid grid-cols-2 gap-3">
           {view.todayLog ? null : (
             <Button
               type="button"
-              variant="primary"
+              variant="action"
               size="field"
               className="col-span-2 min-h-16"
               onClick={() => setSheet({ type: "log", entry: null })}
@@ -218,29 +238,44 @@ export function FieldToday() {
       </div>
 
       {view.entries.length > 0 ? (
-        <ul className="divide-y divide-line border-y border-line">
-          {view.entries.map((e) => {
+        <ul className="flex flex-col gap-3">
+          {view.entries.map((e, index) => {
             const { Icon, cls } = status[e.status];
+            const kind = kinds[e.kind];
             return (
-              <li key={e.key}>
+              <li
+                key={e.key}
+                className="animate-rise"
+                style={{ animationDelay: `${index * 80}ms` }}
+              >
                 <button
                   type="button"
                   onClick={() => open(e)}
                   aria-label={t("open", { name: line(e) })}
-                  className="flex min-h-16 w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 py-2 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-700"
+                  className="flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-site bg-brand-50 p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 >
-                  <span className="min-w-0 flex-1 break-words">
-                    {e.day === today ? "" : `${shortDay(e.day)}: `}
-                    {line(e)}
-                  </span>
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-app text-base font-bold",
-                      cls,
+                      "grid size-11 shrink-0 place-items-center rounded-site",
+                      kind.cls,
                     )}
                   >
-                    <Icon className="size-4" aria-hidden />
-                    {t(e.status)}
+                    <kind.Icon className="size-6" aria-hidden />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                    <span className="font-bold break-words">
+                      {e.day === today ? "" : `${shortDay(e.day)}: `}
+                      {line(e)}
+                    </span>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-full px-3 text-base font-bold",
+                        cls,
+                      )}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                      {t(e.status)}
+                    </span>
                   </span>
                 </button>
               </li>
